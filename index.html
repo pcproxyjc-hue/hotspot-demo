@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Q4目标拆解</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--pink:#fb7299;--blue:#00aeec;--purple:#7b68ee;--bg:#0d0d0d;--card:#161616;--border:#2a2a2a;--gray:#555}
+html{scroll-snap-type:y mandatory;scroll-behavior:smooth;overflow-y:scroll;height:100vh}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;background:var(--bg);color:#e0e0e0}
+section{min-height:100vh;scroll-snap-align:start;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:40px 24px;position:relative}
+
+/* 动画 */
+.r{opacity:0;transform:translateY(30px);transition:all 0.7s cubic-bezier(0.16,1,0.3,1)}
+.r.active{opacity:1;transform:translateY(0)}
+.r2{opacity:0;transform:translateY(30px);transition:all 0.7s cubic-bezier(0.16,1,0.3,1) 0.25s}
+.r2.active{opacity:1;transform:translateY(0)}
+.r3{opacity:0;transform:translateY(30px);transition:all 0.7s cubic-bezier(0.16,1,0.3,1) 0.5s}
+.r3.active{opacity:1;transform:translateY(0)}
+
+/* 步进器 */
+.stepper{position:fixed;right:20px;bottom:20px;z-index:100;display:flex;flex-direction:column;gap:7px}
+.dot{width:7px;height:7px;border-radius:50%;background:#333;transition:all 0.3s;cursor:pointer}
+.dot.active{background:var(--pink);transform:scale(1.5)}
+.slabel{position:fixed;right:36px;bottom:20px;color:#444;font-size:0.7rem;z-index:100}
+.hint{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);color:#333;font-size:0.7rem;animation:b 2s infinite}
+@keyframes b{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(6px)}}
+
+/* 通用 */
+.title{font-size:1.8rem;color:#fff;font-weight:700;margin-bottom:6px;text-align:center}
+.sub{font-size:0.85rem;color:#666;margin-bottom:36px;text-align:center}
+.num-big{font-size:3rem;font-weight:700;line-height:1}
+.num-label{font-size:0.8rem;color:#666;margin-top:4px}
+
+/* Step1: 公式 */
+.formula-box{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:40px;max-width:600px;text-align:center}
+.formula-line{font-size:1.3rem;color:#ccc;font-family:monospace;line-height:2.2}
+.formula-blue{color:var(--blue);font-weight:600}
+.formula-pink{color:var(--pink);font-weight:600}
+.formula-result{font-size:1.5rem;color:#fff;font-weight:700;margin-top:16px;padding-top:16px;border-top:1px solid var(--border)}
+
+/* Step2: 目标数字 */
+.target-grid{display:flex;gap:24px;max-width:800px}
+.target-card{flex:1;text-align:center;padding:32px 20px;border-radius:16px;border:1px solid}
+.target-card.blue{border-color:var(--blue);background:linear-gradient(135deg,#0e1d2a,#0a1219)}
+.target-card.pink{border-color:var(--pink);background:linear-gradient(135deg,#2a1015,#1a0a0d)}
+.target-card.purple{border-color:var(--purple);background:linear-gradient(135deg,#1d1528,#120c1a)}
+.target-card .label{font-size:0.75rem;color:#888;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px}
+.target-card .base{font-size:0.8rem;color:#555;margin-bottom:6px}
+.target-card .target{font-size:2rem;font-weight:700}
+.target-card .yoy{font-size:0.8rem;margin-top:6px}
+.target-card.blue .target{color:var(--blue)}
+.target-card.pink .target{color:var(--pink)}
+.target-card.purple .target{color:var(--purple)}
+
+/* Step3: 增量拆解 */
+.split-container{max-width:760px;width:100%}
+.split-top{display:flex;gap:0;margin-bottom:24px}
+.split-box{flex:1;text-align:center;padding:20px;border:1px solid}
+.split-box.left{border-color:var(--blue);background:#0e1d2a22;border-radius:12px 0 0 12px}
+.split-box.right{border-color:var(--pink);background:#2a101522;border-radius:0 12px 12px 0;border-left:none}
+.split-box .val{font-size:1.8rem;font-weight:700}
+.split-box.left .val{color:var(--blue)}
+.split-box.right .val{color:var(--pink)}
+.split-box .desc{font-size:0.8rem;color:#777;margin-top:4px}
+
+/* Step4: 渠道 */
+.ch-table{max-width:760px;width:100%}
+.ch-row{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #1a1a1a}
+.ch-name{width:90px;font-size:0.85rem;color:#ccc;flex-shrink:0}
+.ch-bar-bg{flex:1;height:24px;background:#1c1c1c;border:1px solid #333;border-radius:6px;overflow:hidden;position:relative}
+.ch-bar{height:100%;border-radius:5px;transition:width 1s cubic-bezier(0.16,1,0.3,1);width:0}
+.ch-bar.blue{background:linear-gradient(90deg,#00aeec,#00d4ff)}
+.ch-bar.gray{background:linear-gradient(90deg,#444,#555)}
+.ch-val{width:100px;font-size:0.8rem;color:#999;text-align:right;flex-shrink:0}
+.ch-val .yoy{font-size:0.7rem;color:var(--blue)}
+
+/* Step5: 留存分配 */
+.lt-grid{display:flex;gap:16px;max-width:800px;width:100%}
+.lt-card{flex:1;padding:28px 20px;border-radius:14px;border:1px solid;text-align:center}
+.lt-card.ops{border-color:var(--pink)44;background:#1a0d12}
+.lt-card.algo{border-color:var(--blue)44;background:#0d1a22}
+.lt-card.prod{border-color:var(--purple)44;background:#15101a}
+.lt-card .team{font-size:0.85rem;font-weight:600;margin-bottom:8px}
+.lt-card.ops .team{color:var(--pink)}
+.lt-card.algo .team{color:var(--blue)}
+.lt-card.prod .team{color:var(--purple)}
+.lt-card .lt-val{font-size:1.6rem;font-weight:700;color:#fff;margin-bottom:12px}
+.lt-card .da-val{font-size:0.85rem;color:#888;margin-bottom:14px}
+.lt-card ul{list-style:none;text-align:left}
+.lt-card li{font-size:0.78rem;color:#999;margin-bottom:6px;padding-left:12px;position:relative;line-height:1.5}
+.lt-card li::before{content:"";position:absolute;left:0;top:8px;width:3px;height:3px;border-radius:50%}
+.lt-card.ops li::before{background:var(--pink)}
+.lt-card.algo li::before{background:var(--blue)}
+.lt-card.prod li::before{background:var(--purple)}
+
+/* Step6: 品类 */
+.cat-grid{max-width:780px;width:100%}
+.cat-row{display:flex;align-items:center;gap:10px;padding:7px 0}
+.cat-name{width:80px;font-size:0.8rem;color:#bbb;flex-shrink:0;text-align:right}
+.cat-bar-bg{flex:1;height:20px;background:#1c1c1c;border:1px solid #2a2a2a;border-radius:5px;overflow:hidden}
+.cat-bar{height:100%;border-radius:5px;transition:width 1.2s cubic-bezier(0.16,1,0.3,1);width:0}
+.cat-val{width:70px;font-size:0.75rem;color:#666;flex-shrink:0}
+.cat-tag{width:56px;font-size:0.65rem;flex-shrink:0;text-align:center;padding:2px 6px;border-radius:4px}
+.cat-tag.head{background:#00aeec22;color:var(--blue)}
+.cat-tag.waist{background:#7b68ee22;color:var(--purple)}
+.cat-tag.tail{background:#333;color:#555}
+
+/* Step7: 爆款 */
+.burst-grid{display:flex;gap:16px;max-width:700px;width:100%}
+.burst-card{flex:1;text-align:center;padding:28px 16px;border-radius:14px;background:var(--card);border:1px solid var(--border)}
+.burst-card .tier{font-size:0.8rem;color:#888;margin-bottom:8px}
+.burst-card .num{font-size:2.2rem;font-weight:700;color:var(--pink)}
+.burst-card .from{font-size:0.75rem;color:#555;margin-top:4px}
+.burst-card .contrib{font-size:0.75rem;color:var(--blue);margin-top:8px}
+
+/* Step8: S级时间线 */
+.timeline{max-width:760px;width:100%;position:relative}
+.tl-item{display:flex;gap:16px;margin-bottom:10px;align-items:center}
+.tl-date{width:72px;font-size:0.75rem;color:#666;text-align:right;flex-shrink:0}
+.tl-dot{width:8px;height:8px;border-radius:50%;background:var(--pink);flex-shrink:0}
+.tl-dot.big{width:12px;height:12px;box-shadow:0 0 12px var(--pink)}
+.tl-line{width:1px;height:100%;background:#222;position:absolute;left:92px;top:0}
+.tl-content{font-size:0.82rem;color:#ccc}
+.tl-content .dau{font-size:0.7rem;color:#555}
+.tl-content.s{color:var(--pink);font-weight:600}
+
+/* 收尾 */
+.closer{text-align:center;padding:40px 20px}
+.closer .big{font-size:2.2rem;color:#fff;font-weight:700;line-height:1.4}
+.closer .pink{color:var(--pink)}
+
+/* ===== 移动端适配 ===== */
+@media (max-width:768px){
+  section{padding:30px 16px}
+  .title{font-size:1.3rem}
+  .sub{font-size:0.75rem;margin-bottom:24px}
+  .s1-title{font-size:2rem}
+  .s1-sub{font-size:0.95rem}
+  .s1-compare{flex-direction:column;gap:0}
+  .s1-card{border-radius:12px}
+  .s1-card.bad{border-radius:12px;margin-bottom:8px}
+  .s1-card.good{border-radius:12px;border-left:1px solid var(--pink)}
+  .s2-cards{flex-direction:column;gap:10px}
+  .s2-arrow{transform:rotate(90deg);font-size:1.2rem}
+  .s2-card{padding:24px 20px}
+  .detail-title{font-size:1.6rem}
+  .target-grid{flex-direction:column;gap:12px}
+  .target-card{padding:24px 16px}
+  .target-card .target{font-size:1.6rem}
+  .split-top{flex-direction:column;gap:0}
+  .split-box{border-radius:12px;margin-bottom:8px}
+  .split-box.left{border-radius:12px}
+  .split-box.right{border-radius:12px;border-left:1px solid var(--pink)}
+  .ch-name{width:64px;font-size:0.75rem}
+  .ch-val{width:80px;font-size:0.72rem}
+  .lt-grid{flex-direction:column;gap:10px}
+  .lt-card{padding:22px 18px}
+  .cat-name{width:56px;font-size:0.72rem}
+  .cat-val{width:62px;font-size:0.68rem}
+  .cat-tag{display:none}
+  .burst-grid{flex-direction:column;gap:10px}
+  .burst-card{padding:22px 14px}
+  .tl-date{width:52px;font-size:0.68rem}
+  .tl-content{font-size:0.75rem}
+  .tl-content .dau{font-size:0.65rem}
+  .formula-box{padding:24px 16px}
+  .formula-line{font-size:0.95rem}
+  .formula-result{font-size:1.1rem}
+  .closer .big{font-size:1.5rem}
+  .sys-card{padding:18px 16px}
+  .sys-card li{font-size:0.75rem}
+  #sankey{height:340px!important}
+  .s6-title{font-size:1.2rem}
+  .reaction-box{max-width:100%}
+  .r-node{padding:10px 14px;font-size:0.78rem}
+  .stepper{right:12px;bottom:12px}
+  .slabel{right:28px;bottom:12px;font-size:0.65rem}
+  .system-grid{grid-template-columns:1fr}
+  .how-grid{grid-template-columns:1fr}
+  .signal-row{flex-direction:column;gap:8px}
+  .signal-card{padding:16px}
+  .amplify{flex-direction:column;gap:12px}
+  .amplify-out{flex-direction:column}
+  .inflow-container{flex-direction:column;gap:8px}
+  .inflow-arrow{transform:rotate(90deg)}
+  .s2-card{padding:22px 16px}
+  .detail-flow{gap:10px}
+  .detail-step{padding:12px 16px}
+  .detail-step p{font-size:0.85rem}
+  .chain-vis{gap:4px}
+  .chain-node{padding:8px 12px;font-size:0.78rem}
+  .judge-yes{flex-wrap:wrap;gap:8px}
+}
+</style>
+</head>
+<body>
+
+<div class="stepper" id="stepper"></div>
+<div class="slabel" id="slabel">1 / 8</div>
+
+<!-- Step 1: 公式 -->
+<section>
+  <div class="title r">Q4用增目标拆解</div>
+  <div class="sub r2">DAU净增-LT30 = 10s DAU × LT30净增 / 30</div>
+  <div class="formula-box r2">
+    <div class="formula-line"><span class="formula-pink">143.3万</span> = <span class="formula-blue">3,500万</span> × <span class="formula-pink">1.23</span> / 30</div>
+    <div class="formula-result">规模因子 × 留存因子 = 北极星</div>
+  </div>
+  <div class="r3" style="margin-top:28px;font-size:0.85rem;color:#888;text-align:center;max-width:500px;line-height:1.7">
+    两个因子都能做功：规模端靠渠道分发和品类供给；留存端靠品类结构、分发策略、产品工具
+  </div>
+  <div class="hint">↓</div>
+</section>
+
+<!-- Step 2: 目标 -->
+<section>
+  <div class="title r">Q4目标</div>
+  <div class="sub r2">vs 25Q4基线</div>
+  <div class="target-grid">
+    <div class="target-card blue r2">
+      <div class="label">10s DAU</div>
+      <div class="base">25Q4：2,399万</div>
+      <div class="target">3,500万</div>
+      <div class="yoy" style="color:var(--blue)">YoY +45.9%</div>
+    </div>
+    <div class="target-card purple r2">
+      <div class="label">LT30净增</div>
+      <div class="base">25Q4：0.82</div>
+      <div class="target">1.23</div>
+      <div class="yoy" style="color:var(--purple)">+50%</div>
+    </div>
+    <div class="target-card pink r3">
+      <div class="label">DAU净增-LT30</div>
+      <div class="base">25Q4：65.3万</div>
+      <div class="target">143.3万</div>
+      <div class="yoy" style="color:var(--pink)">YoY +119%</div>
+    </div>
+  </div>
+  <div class="r3" style="margin-top:28px;font-size:0.85rem;color:#888;max-width:480px;text-align:center;line-height:1.7">
+    10s DAU按历史渗透峰值拍3,500万，反推LT30=1.23<br>留存贡献(47.8万) &gt; 规模贡献(30.1万)，重心在留存提升
+  </div>
+  <div class="hint">↓</div>
+</section>
+
+<!-- Step 3: 增量拆解 -->
+<section>
+  <div class="title r">增量78万拆解</div>
+  <div class="sub r2">统一量纲：DAU净增-LT30 万/天</div>
+  <div class="split-container">
+    <div class="split-top r2">
+      <div class="split-box left">
+        <div class="val">30.1万</div>
+        <div class="desc">规模贡献<br>10s DAU 2,399→3,500万<br>LT30不变(0.82)</div>
+      </div>
+      <div class="split-box right">
+        <div class="val">47.8万</div>
+        <div class="desc">留存贡献<br>LT30 0.82→1.23<br>10s DAU不变(3,500万)</div>
+      </div>
+    </div>
+    <div class="r3" style="text-align:center;font-size:0.85rem;color:#666;margin-top:8px">
+      留存贡献 &gt; 规模贡献——Q4达标的核心在留存效率提升50%
+    </div>
+  </div>
+  <div class="hint">↓</div>
+</section>
+
+<!-- Step 4: 渠道拆解 -->
+<section>
+  <div class="title r">规模贡献30.1万 → 渠道拆解</div>
+  <div class="sub r2">做功3渠道 vs 自然6渠道</div>
+  <div class="ch-table r2" id="chTable">
+    <div class="ch-row"><div class="ch-name" style="color:var(--blue)">天马</div><div class="ch-bar-bg"><div class="ch-bar blue" data-w="71%"></div></div><div class="ch-val">2,478万<br><span class="yoy">+51.7%</span></div></div>
+    <div class="ch-row"><div class="ch-name" style="color:var(--blue)">搜索</div><div class="ch-bar-bg"><div class="ch-bar blue" data-w="12%"></div></div><div class="ch-val">434万<br><span class="yoy">+58.4%</span></div></div>
+    <div class="ch-row"><div class="ch-name" style="color:var(--blue)">Push</div><div class="ch-bar-bg"><div class="ch-bar blue" data-w="2%"></div></div><div class="ch-val">70万<br><span class="yoy">+67.5%</span></div></div>
+    <div class="ch-row"><div class="ch-name" style="color:#555">自然6渠道</div><div class="ch-bar-bg"><div class="ch-bar gray" data-w="15%"></div></div><div class="ch-val">518万<br><span style="color:#555">平推</span></div></div>
+    <div class="ch-row" style="border-top:1px solid #333;margin-top:8px;padding-top:12px"><div class="ch-name" style="color:#fff;font-weight:600">合计</div><div class="ch-bar-bg"></div><div class="ch-val" style="color:#fff;font-weight:600">3,500万</div></div>
+  </div>
+  <div class="r3" style="margin-top:20px;font-size:0.8rem;color:#666;text-align:center">
+    天马占做功渠道83%，搜索是第二引擎，市场牵引回流是补缺口的关键
+  </div>
+  <div class="hint">↓</div>
+</section>
+
+<!-- Step 5: 留存分配 -->
+<section>
+  <div class="title r">留存贡献47.8万 → 团队拆解</div>
+  <div class="sub r2">运营 : 产品 : 算法 = 2 : 1 : 2</div>
+  <div class="lt-grid">
+    <div class="lt-card ops r2">
+      <div class="team">@运营</div>
+      <div class="lt-val">+0.164</div>
+      <div class="da-val">19.1万 DAU净增</div>
+      <ul>
+        <li>供给侧改善70%：系列化/直播/当事人/AIGC</li>
+        <li>品类结构30%：高留存品类多做</li>
+        <li>体裁：二创/盘点/切片≥63%</li>
+      </ul>
+    </div>
+    <div class="lt-card algo r2">
+      <div class="team">@算法</div>
+      <div class="lt-val">+0.164</div>
+      <div class="da-val">19.1万 DAU净增</div>
+      <ul>
+        <li>高留存加权 / 低留存追打</li>
+        <li>兴趣加推：延续关系</li>
+        <li>加热恢复：推得出去</li>
+      </ul>
+    </div>
+    <div class="lt-card prod r3">
+      <div class="team">@产品</div>
+      <div class="lt-val">+0.082</div>
+      <div class="da-val">9.6万 DAU净增</div>
+      <ul>
+        <li>热议页面："继续看"路径</li>
+        <li>竞猜：回来的理由</li>
+        <li>热点钩子：连续剧信号</li>
+      </ul>
+    </div>
+  </div>
+  <div class="hint">↓</div>
+</section>
+
+<!-- Step 6: 品类（方法说明，不列具体比例） -->
+<section>
+  <div class="title r">品类拆解方法</div>
+  <div class="sub r2">去重系数0.32 ｜ 品类加总 = 3,500 / 0.32 = 10,938万</div>
+  <div class="r2" style="max-width:680px;width:100%">
+    <div style="background:var(--card);border:1px solid var(--blue)44;border-radius:14px;padding:24px;margin-bottom:16px">
+      <h4 style="color:var(--blue);font-size:0.95rem;margin-bottom:12px">Step 1：季节性预估</h4>
+      <p style="font-size:0.85rem;color:#999;line-height:1.7">在H1实际占比基础上，按Q4各品类的季节特征调整权重</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+        <span style="font-size:0.75rem;padding:4px 10px;border-radius:6px;background:var(--blue)22;color:var(--blue)">节日 国庆+跨年</span>
+        <span style="font-size:0.75rem;padding:4px 10px;border-radius:6px;background:var(--blue)22;color:var(--blue)">体育 NBA新赛季</span>
+        <span style="font-size:0.75rem;padding:4px 10px;border-radius:6px;background:var(--blue)22;color:var(--blue)">二次元 新番季</span>
+        <span style="font-size:0.75rem;padding:4px 10px;border-radius:6px;background:var(--blue)22;color:var(--blue)">游戏 GTA6+S赛</span>
+        <span style="font-size:0.75rem;padding:4px 10px;border-radius:6px;background:#333;color:#666">汽车 旺季已过</span>
+      </div>
+    </div>
+    <div style="background:var(--card);border:1px solid var(--purple)44;border-radius:14px;padding:24px;margin-bottom:16px">
+      <h4 style="color:var(--purple);font-size:0.95rem;margin-bottom:12px">Step 2：留存效率导向的结构微调</h4>
+      <p style="font-size:0.85rem;color:#999;line-height:1.7">运营LT30贡献+0.164中，30%靠品类结构调整。高LT30品类占比略升，低LT30品类略降</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+        <span style="font-size:0.75rem;padding:4px 10px;border-radius:6px;background:var(--pink)22;color:var(--pink)">节日 LT30=1.20 ↑</span>
+        <span style="font-size:0.75rem;padding:4px 10px;border-radius:6px;background:var(--pink)22;color:var(--pink)">音乐 LT30=0.65 ↑</span>
+        <span style="font-size:0.75rem;padding:4px 10px;border-radius:6px;background:var(--pink)22;color:var(--pink)">鬼畜 LT30=0.62 ↑</span>
+        <span style="font-size:0.75rem;padding:4px 10px;border-radius:6px;background:#333;color:#666">体育 LT30=0.22 ↓</span>
+      </div>
+    </div>
+    <div style="background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px;text-align:center">
+      <p style="font-size:0.85rem;color:#888;line-height:1.7">两步确定各品类Q4占比 → × 品类加总10,938万 = 各品类Q4目标</p>
+      <p style="font-size:0.78rem;color:#555;margin-top:6px">具体品类占比待最终确认后补充</p>
+    </div>
+  </div>
+  <div class="hint">↓</div>
+</section>
+
+<!-- Step 7: 爆款 -->
+<section>
+  <div class="title r">爆款稿件</div>
+  <div class="sub r2">0.42%的百万播稿件贡献33.2%的10s DAU</div>
+  <div class="burst-grid r2">
+    <div class="burst-card">
+      <div class="tier">百万播</div>
+      <div class="num">~4,206</div>
+      <div class="from">25Q4：2,883条</div>
+      <div class="contrib">贡献~2,090万</div>
+    </div>
+    <div class="burst-card">
+      <div class="tier">500万播</div>
+      <div class="num">~179</div>
+      <div class="from">25Q4：123条</div>
+      <div class="contrib">贡献~490万</div>
+    </div>
+    <div class="burst-card">
+      <div class="tier">千万播</div>
+      <div class="num">~32</div>
+      <div class="from">25Q4：22条</div>
+      <div class="contrib">贡献~150万</div>
+    </div>
+  </div>
+  <div class="r3" style="margin-top:24px;font-size:0.85rem;color:#666;text-align:center;max-width:480px;line-height:1.7">
+    头部效应极强：500万播单条=普通稿件340倍，千万播=1,779倍<br>爆款是10s DAU的核心驱动力
+  </div>
+  <div class="hint">↓</div>
+</section>
+
+<!-- Step 8: S级时间线 -->
+<section>
+  <div class="title r">Q4 S级热点时间线</div>
+  <div class="sub r2">预估10s DAU（万）</div>
+  <div class="timeline r2" style="font-size:0.8rem">
+    <div class="tl-item"><div class="tl-date">8/20</div><div class="tl-dot"></div><div class="tl-content">黑神话钟馗 <span class="dau">1万-1.5万</span></div></div>
+    <div class="tl-item"><div class="tl-date">9月</div><div class="tl-dot"></div><div class="tl-content">苹果秋季发布会 <span class="dau">8千-1.2万</span></div></div>
+    <div class="tl-item"><div class="tl-date">9月</div><div class="tl-dot"></div><div class="tl-content">华为Mate90发布 <span class="dau">5千-8千</span></div></div>
+    <div class="tl-item"><div class="tl-date">9月</div><div class="tl-dot"></div><div class="tl-content">Insta360 Z-One <span class="dau">4千-7千</span></div></div>
+    <div class="tl-item"><div class="tl-date">9/25</div><div class="tl-dot big"></div><div class="tl-content s">中秋&国庆 <span class="dau">1.5万-2万</span></div></div>
+    <div class="tl-item"><div class="tl-date">10/1</div><div class="tl-dot"></div><div class="tl-content">国庆档电影 <span class="dau">1万-1.3万</span></div></div>
+    <div class="tl-item"><div class="tl-date">10/15</div><div class="tl-dot big"></div><div class="tl-content s">S16总决赛 <span class="dau">1.2万-1.8万</span></div></div>
+    <div class="tl-item"><div class="tl-date">10/16</div><div class="tl-dot"></div><div class="tl-content">WSBK收官（张雪机车）<span class="dau">5千-8千</span></div></div>
+    <div class="tl-item"><div class="tl-date">10/29</div><div class="tl-dot"></div><div class="tl-content">影之刃零上线 <span class="dau">8千-1.2万</span></div></div>
+    <div class="tl-item"><div class="tl-date">10月</div><div class="tl-dot"></div><div class="tl-content">NBA新赛季 <span class="dau">8千-1.2万</span></div></div>
+    <div class="tl-item"><div class="tl-date">11/3</div><div class="tl-dot"></div><div class="tl-content">美国中期选举 <span class="dau">5千-8千</span></div></div>
+    <div class="tl-item"><div class="tl-date">11/10</div><div class="tl-dot"></div><div class="tl-content">珠海航展 <span class="dau">8千-1.2万</span></div></div>
+    <div class="tl-item"><div class="tl-date">11/19</div><div class="tl-dot big"></div><div class="tl-content s">GTA6上线 <span class="dau">1.5万-2万</span></div></div>
+    <div class="tl-item"><div class="tl-date">12/10</div><div class="tl-dot"></div><div class="tl-content">TGA 2026 <span class="dau">8千-1.2万</span></div></div>
+    <div class="tl-item"><div class="tl-date">12/18</div><div class="tl-dot"></div><div class="tl-content">复联5 <span class="dau">6千-1万</span></div></div>
+    <div class="tl-item"><div class="tl-date">12/25</div><div class="tl-dot"></div><div class="tl-content">哈利波特剧版 <span class="dau">6千-1万</span></div></div>
+    <div class="tl-item"><div class="tl-date">12/31</div><div class="tl-dot big"></div><div class="tl-content s">跨晚 <span class="dau">1.2万-1.6万</span></div></div>
+    <div class="tl-item"><div class="tl-date">12月</div><div class="tl-dot"></div><div class="tl-content">年终盘点 <span class="dau">1万-1.4万</span></div></div>
+  </div>
+  <div class="hint">↓</div>
+</section>
+
+<!-- Step 9: 收尾 + 桑基图 -->
+<section>
+  <div class="r" style="font-size:1.3rem;color:#fff;font-weight:600;margin-bottom:6px;text-align:center">Q4增量78万拆解</div>
+  <div class="r2" style="font-size:0.8rem;color:#666;margin-bottom:16px;text-align:center">统一量纲：DAU净增-LT30 万/天</div>
+  <div id="sankey" class="r2" style="width:100%;max-width:800px;height:420px"></div>
+  <div class="r3 closer" style="margin-top:12px">
+    <div class="big">3,500万 <span style="color:var(--blue)">10s DAU</span> × <span style="color:var(--purple)">1.23 LT30</span> / 30</div>
+    <div class="big" style="margin-top:8px"><span class="pink">= 143.3万</span></div>
+  </div>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
+<script>
+// 桑基图渲染（延迟到scroll到该页时初始化）
+var sankeyInited=false;
+function initSankey(){
+  if(sankeyInited||typeof echarts==='undefined')return;
+  sankeyInited=true;
+  var chart=echarts.init(document.getElementById('sankey'));
+  chart.setOption({
+    backgroundColor:'transparent',
+    textStyle:{color:'#bbb',fontFamily:'-apple-system,BlinkMacSystemFont,PingFang SC,sans-serif',fontSize:11},
+    series:[{
+      type:'sankey',left:20,right:160,top:10,bottom:10,
+      nodeWidth:14,nodeGap:10,layoutIterations:32,
+      emphasis:{focus:'adjacency'},
+      data:[
+        {name:'DAU净增增量\n78万',itemStyle:{color:'#fb7299'}},
+        {name:'规模贡献 30.1万\n10s DAU增长',itemStyle:{color:'#00aeec'}},
+        {name:'留存贡献 47.8万\nLT30提升',itemStyle:{color:'#fb7299'}},
+        {name:'天马 21.3万\n10s DAU 2,478万',itemStyle:{color:'#00aeec'}},
+        {name:'搜索 3.7万\n10s DAU 434万',itemStyle:{color:'#00aeec'}},
+        {name:'Push 0.6万',itemStyle:{color:'#00aeec'}},
+        {name:'@运营 19.1万\nLT30 +0.164',itemStyle:{color:'#7b68ee'}},
+        {name:'@算法 19.1万\nLT30 +0.164',itemStyle:{color:'#7b68ee'}},
+        {name:'@产品 9.6万\nLT30 +0.082',itemStyle:{color:'#7b68ee'}},
+        {name:'加热恢复\n召回80%+ @算法',itemStyle:{color:'#00aeec'}},
+        {name:'搜索牵引\n市场回流+热搜 @运营+市场',itemStyle:{color:'#00aeec'}},
+        {name:'Push精细化\n分人群+钩子率 @产品',itemStyle:{color:'#00aeec'}},
+        {name:'品类结构+供给侧\n高留存多做+系列化 @运营',itemStyle:{color:'#7b68ee'}},
+        {name:'分发策略\n加权+追打+兴趣加推 @算法',itemStyle:{color:'#7b68ee'}},
+        {name:'留存产品\n热议+竞猜+钩子 @产品',itemStyle:{color:'#7b68ee'}},
+      ],
+      links:[
+        {source:'DAU净增增量\n78万',target:'规模贡献 30.1万\n10s DAU增长',value:30.1},
+        {source:'DAU净增增量\n78万',target:'留存贡献 47.8万\nLT30提升',value:47.8},
+        {source:'规模贡献 30.1万\n10s DAU增长',target:'天马 21.3万\n10s DAU 2,478万',value:21.3},
+        {source:'规模贡献 30.1万\n10s DAU增长',target:'搜索 3.7万\n10s DAU 434万',value:3.7},
+        {source:'规模贡献 30.1万\n10s DAU增长',target:'Push 0.6万',value:0.6},
+        {source:'留存贡献 47.8万\nLT30提升',target:'@运营 19.1万\nLT30 +0.164',value:19.1},
+        {source:'留存贡献 47.8万\nLT30提升',target:'@算法 19.1万\nLT30 +0.164',value:19.1},
+        {source:'留存贡献 47.8万\nLT30提升',target:'@产品 9.6万\nLT30 +0.082',value:9.6},
+        {source:'天马 21.3万\n10s DAU 2,478万',target:'加热恢复\n召回80%+ @算法',value:21.3},
+        {source:'搜索 3.7万\n10s DAU 434万',target:'搜索牵引\n市场回流+热搜 @运营+市场',value:3.7},
+        {source:'Push 0.6万',target:'Push精细化\n分人群+钩子率 @产品',value:0.6},
+        {source:'@运营 19.1万\nLT30 +0.164',target:'品类结构+供给侧\n高留存多做+系列化 @运营',value:19.1},
+        {source:'@算法 19.1万\nLT30 +0.164',target:'分发策略\n加权+追打+兴趣加推 @算法',value:19.1},
+        {source:'@产品 9.6万\nLT30 +0.082',target:'留存产品\n热议+竞猜+钩子 @产品',value:9.6},
+      ],
+      lineStyle:{color:'gradient',curveness:0.5,opacity:0.35},
+      label:{fontSize:10,color:'#ddd',lineHeight:14},
+    }]
+  });
+  window.addEventListener('resize',function(){chart.resize()});
+}
+var secs=document.querySelectorAll('section');
+var total=secs.length;
+var st=document.getElementById('stepper');
+var sl=document.getElementById('slabel');
+for(var i=0;i<total;i++){var d=document.createElement('div');d.className='dot';d.onclick=function(x){return function(){secs[x].scrollIntoView({behavior:'smooth'})}}(i);st.appendChild(d)}
+var dots=document.querySelectorAll('.dot');
+
+var obs=new IntersectionObserver(function(es){
+  es.forEach(function(e){
+    if(e.isIntersecting&&e.intersectionRatio>0.35){
+      e.target.querySelectorAll('.r,.r2,.r3').forEach(function(el){el.classList.add('active')});
+      var idx=Array.prototype.indexOf.call(secs,e.target);
+      dots.forEach(function(d,i){d.classList.toggle('active',i===idx)});
+      sl.textContent=(idx+1)+' / '+total;
+      // 渠道bar动画
+      if(e.target.querySelector('#chTable')){
+        e.target.querySelectorAll('.ch-bar').forEach(function(b){setTimeout(function(){b.style.width=b.dataset.w},300)});
+      }
+      // 桑基图初始化
+      if(e.target.querySelector('#sankey')){
+        setTimeout(initSankey,300);
+      }
+      // 品类方法页（无bar动画）
+    }
+  });
+},{threshold:[0.35]});
+secs.forEach(function(s){obs.observe(s)});
+
+document.addEventListener('keydown',function(e){
+  var c=0;dots.forEach(function(d,i){if(d.classList.contains('active'))c=i});
+  if(e.key==='ArrowDown'||e.key===' '){e.preventDefault();if(c<total-1)secs[c+1].scrollIntoView({behavior:'smooth'})}
+  if(e.key==='ArrowUp'){e.preventDefault();if(c>0)secs[c-1].scrollIntoView({behavior:'smooth'})}
+});
+</script>
+</body>
+</html>

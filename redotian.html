@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>热点是什么</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--pink:#fb7299;--blue:#00aeec;--purple:#7b68ee;--bg:#0d0d0d;--card:#161616;--border:#2a2a2a}
+html{scroll-snap-type:y mandatory;scroll-behavior:smooth;overflow-y:scroll;height:100vh}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;background:var(--bg);color:#e0e0e0}
+section{min-height:100vh;scroll-snap-align:start;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:40px 20px;position:relative}
+
+/* 动画基础 */
+.reveal{opacity:0;transform:translateY(30px);transition:all 0.7s cubic-bezier(0.16,1,0.3,1)}
+.reveal.active{opacity:1;transform:translateY(0)}
+.reveal-late{opacity:0;transform:translateY(30px);transition:all 0.7s cubic-bezier(0.16,1,0.3,1) 0.3s}
+.reveal-late.active{opacity:1;transform:translateY(0)}
+.reveal-late2{opacity:0;transform:translateY(30px);transition:all 0.7s cubic-bezier(0.16,1,0.3,1) 0.6s}
+.reveal-late2.active{opacity:1;transform:translateY(0)}
+
+/* 步进器 */
+.stepper{position:fixed;right:24px;bottom:24px;z-index:100;display:flex;flex-direction:column;gap:8px}
+.stepper-dot{width:8px;height:8px;border-radius:50%;background:#333;transition:all 0.3s;cursor:pointer}
+.stepper-dot.active{background:var(--pink);transform:scale(1.4)}
+.step-label{position:fixed;right:40px;bottom:24px;color:#444;font-size:0.75rem;z-index:100}
+
+/* 滚动提示 */
+.scroll-hint{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);color:#444;font-size:0.75rem;animation:bounce 2s infinite}
+@keyframes bounce{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(8px)}}
+
+/* ===== Step 1: 定位 ===== */
+.s1-title{font-size:3rem;font-weight:700;color:#fff;letter-spacing:-1px;margin-bottom:8px}
+.s1-sub{font-size:1.2rem;color:var(--pink);font-weight:500;margin-bottom:48px}
+.s1-compare{display:flex;gap:0;max-width:720px;width:100%}
+.s1-card{flex:1;padding:32px 28px}
+.s1-card.bad{background:#1a1a1a;border:1px solid #333;border-radius:12px 0 0 12px}
+.s1-card.good{background:var(--card);border:1px solid var(--pink);border-left:none;border-radius:0 12px 12px 0}
+.s1-card h3{font-size:0.8rem;text-transform:uppercase;letter-spacing:1px;margin-bottom:14px}
+.s1-card.bad h3{color:#555}
+.s1-card.good h3{color:var(--pink)}
+.s1-card p{font-size:0.9rem;line-height:1.8;margin-bottom:6px}
+.s1-card.bad p{color:#666}
+.s1-card.good p{color:#ccc}
+.s1-card .em{font-weight:600}
+.s1-card.good .em{color:var(--pink)}
+
+/* ===== Step 2: 三内涵总览 ===== */
+.s2-title{font-size:1.8rem;color:#fff;font-weight:600;margin-bottom:8px}
+.s2-sub{font-size:0.9rem;color:#666;margin-bottom:48px}
+.s2-cards{display:flex;gap:16px;max-width:820px;width:100%}
+.s2-card{flex:1;padding:36px 24px;border-radius:16px;text-align:center;position:relative}
+.s2-card:nth-child(1){background:linear-gradient(135deg,#112030,#0a1520);border:1px solid var(--blue)}
+.s2-card:nth-child(3){background:linear-gradient(135deg,#261a33,#1a0d22);border:1px solid var(--purple)}
+.s2-card:nth-child(5){background:linear-gradient(135deg,#2e1a1a,#1a0d0d);border:1px solid var(--pink)}
+.s2-icon{font-size:2.5rem;margin-bottom:12px}
+.s2-card h3{font-size:1.2rem;color:#fff;margin-bottom:6px}
+.s2-role{font-size:0.75rem;margin-bottom:16px}
+.s2-card:nth-child(1) .s2-role{color:var(--blue)}
+.s2-card:nth-child(3) .s2-role{color:var(--purple)}
+.s2-card:nth-child(5) .s2-role{color:var(--pink)}
+.s2-card p{font-size:0.85rem;color:#999;line-height:1.7}
+.s2-arrow{display:flex;align-items:center;color:#333;font-size:1.8rem}
+
+/* ===== Step 3-5: 详解通用 ===== */
+.detail-tag{font-size:0.8rem;color:#666;text-transform:uppercase;letter-spacing:2px;margin-bottom:8px}
+.detail-title{font-size:2.2rem;font-weight:700;margin-bottom:32px}
+.detail-flow{display:flex;flex-direction:column;gap:16px;max-width:600px;width:100%}
+.detail-step{display:flex;align-items:center;gap:16px;padding:16px 24px;background:var(--card);border-radius:10px;border:1px solid var(--border);opacity:0;transform:translateX(-20px)}
+.detail-step.active{opacity:1;transform:translateX(0);transition:all 0.5s cubic-bezier(0.16,1,0.3,1)}
+.detail-step .num{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.75rem;font-weight:600;flex-shrink:0}
+.detail-step p{font-size:0.95rem;color:#ccc}
+.detail-step .keyword{font-weight:600}
+.comeback{margin-top:32px;padding:14px 28px;border-radius:10px;font-size:0.95rem;text-align:center;max-width:600px;width:100%}
+
+/* Step 3 解惑 */
+.s3 .detail-title{color:var(--blue)}
+.s3 .detail-step .num{background:var(--blue)22;color:var(--blue);border:1px solid var(--blue)44}
+.s3 .keyword{color:var(--blue)}
+.s3 .comeback{background:var(--blue)11;border:1px solid var(--blue)33;color:var(--blue)}
+
+/* Step 4 沉浸 */
+.s4 .detail-title{color:var(--purple)}
+.chain-vis{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;max-width:800px;margin-bottom:24px}
+.chain-node{padding:12px 18px;border-radius:10px;font-size:0.9rem;font-weight:500;opacity:0;transform:scale(0.8);border:1px solid}
+.chain-node.active{opacity:1;transform:scale(1);transition:all 0.5s cubic-bezier(0.16,1,0.3,1)}
+.chain-node.lit{background:var(--purple)22;color:var(--purple);border-color:var(--purple)44;box-shadow:0 0 20px var(--purple)22}
+.chain-node.dim{background:#1a1a1a;color:#444;border-color:#333}
+.chain-arrow{color:#333;font-size:1.2rem;opacity:0}
+.chain-arrow.active{opacity:1;transition:opacity 0.3s 0.3s}
+.s4 .comeback{background:var(--purple)11;border:1px solid var(--purple)33;color:var(--purple)}
+
+/* Step 5 结友 */
+.s5 .detail-title{color:var(--pink)}
+.danmaku-area{position:relative;max-width:600px;width:100%;height:200px;margin-bottom:24px;overflow:hidden;border-radius:12px;background:#0a0a0a;border:1px solid var(--border)}
+.danmaku-bubble{position:absolute;padding:8px 16px;border-radius:20px;font-size:0.8rem;white-space:nowrap;opacity:0;transform:translateY(10px)}
+.danmaku-bubble.active{opacity:1;transform:translateY(0);transition:all 0.6s cubic-bezier(0.16,1,0.3,1)}
+.danmaku-bubble:nth-child(1){top:20px;left:5%;background:var(--pink)22;color:var(--pink);border:1px solid var(--pink)44}
+.danmaku-bubble:nth-child(2){top:60px;right:8%;background:var(--blue)22;color:var(--blue);border:1px solid var(--blue)44}
+.danmaku-bubble:nth-child(3){top:100px;left:12%;background:var(--purple)22;color:var(--purple);border:1px solid var(--purple)44}
+.danmaku-bubble:nth-child(4){bottom:20px;right:5%;background:var(--pink)22;color:var(--pink);border:1px solid var(--pink)44}
+.s5 .comeback{background:var(--pink)11;border:1px solid var(--pink)33;color:var(--pink)}
+
+/* ===== Step 6: 化学反应 ===== */
+.s6-title{font-size:1.6rem;color:#fff;font-weight:600;margin-bottom:40px;text-align:center}
+.reaction-box{max-width:700px;width:100%}
+.reaction-row{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:20px;flex-wrap:wrap}
+.r-node{padding:14px 22px;border-radius:12px;font-size:0.9rem;font-weight:500;opacity:0;transform:scale(0.85)}
+.r-node.active{opacity:1;transform:scale(1);transition:all 0.6s cubic-bezier(0.16,1,0.3,1)}
+.r-hot{background:var(--pink)22;color:var(--pink);border:1px solid var(--pink)44}
+.r-comm{background:var(--blue)22;color:var(--blue);border:1px solid var(--blue)44}
+.r-out{background:var(--purple)22;color:var(--purple);border:1px solid var(--purple)44}
+.r-arrow{color:#333;font-size:1.3rem;opacity:0}
+.r-arrow.active{opacity:1;transition:opacity 0.3s 0.3s}
+.reaction-note{text-align:center;color:#666;font-size:0.85rem;margin-top:24px;max-width:500px;line-height:1.7}
+.reaction-note .hl{color:var(--pink)}
+
+/* ===== Step 7: 系统协同 ===== */
+.s7-title{font-size:1.6rem;color:#fff;font-weight:600;margin-bottom:40px;text-align:center}
+.system-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:780px;width:100%}
+.sys-card{background:var(--card);border-radius:14px;padding:24px;border:1px solid var(--border)}
+.sys-card.full{grid-column:1/-1}
+.sys-card h4{font-size:0.95rem;color:var(--pink);margin-bottom:12px}
+.sys-card ul{list-style:none}
+.sys-card li{font-size:0.82rem;color:#999;margin-bottom:8px;padding-left:14px;position:relative;line-height:1.6}
+.sys-card li::before{content:"";position:absolute;left:0;top:9px;width:4px;height:4px;background:var(--pink);border-radius:50%}
+
+/* ===== Step 8: 判断+收尾 ===== */
+.judge-box{max-width:560px;width:100%;text-align:center}
+.judge-q{font-size:1.2rem;color:#fff;margin-bottom:24px}
+.judge-yes{display:flex;gap:12px;justify-content:center;margin-bottom:16px}
+.judge-tag{padding:10px 20px;border-radius:8px;font-size:0.85rem}
+.judge-tag.y{background:var(--blue)22;color:var(--blue);border:1px solid var(--blue)44}
+.judge-tag.n{background:#222;color:#666;border:1px solid #333}
+.judge-note{font-size:0.85rem;color:#666;margin-bottom:32px}
+.closer{margin-top:48px;text-align:center}
+.closer p{font-size:1.1rem;color:#888;margin-bottom:8px}
+.closer .big{font-size:1.6rem;color:var(--pink);font-weight:700;margin-top:20px}
+
+/* ===== 移动端适配 ===== */
+@media (max-width:768px){
+  section{padding:30px 16px}
+  .hero{padding:40px 16px 24px}
+  .hero h1{font-size:1.6rem}
+  .hero .tagline{font-size:0.9rem}
+  .compare{flex-direction:column;gap:0}
+  .compare-bad{border-radius:12px;margin-bottom:8px}
+  .compare-good{border-radius:12px;border-left:1px solid var(--pink)}
+  .compare p{font-size:0.85rem}
+  .section-title{font-size:1.1rem}
+  .section-sub{font-size:0.78rem;margin-bottom:24px}
+  .s2-cards{flex-direction:column;gap:10px}
+  .s2-card{padding:24px 18px}
+  .s2-arrow{transform:rotate(90deg)}
+  .s2-icon{font-size:2rem}
+  .s2-card p{font-size:0.8rem}
+  .inflow-container{flex-direction:column;gap:8px}
+  .inflow-arrow{transform:rotate(90deg)}
+  .inflow-step{padding:22px 18px;max-width:100%}
+  .reaction-chain{padding:24px 16px;margin:24px auto}
+  .reaction-chain h3{font-size:0.95rem}
+  .chain-node{padding:10px 14px;font-size:0.78rem}
+  .detail-tag{font-size:0.72rem}
+  .detail-title{font-size:1.5rem}
+  .detail-flow{gap:10px}
+  .detail-step{padding:12px 16px}
+  .detail-step p{font-size:0.85rem}
+  .chain-vis{gap:4px}
+  .chain-node{padding:8px 12px;font-size:0.78rem}
+  .danmaku-area{height:160px}
+  .danmaku-bubble{font-size:0.72rem;padding:6px 12px}
+  .comeback{font-size:0.85rem;padding:12px 20px}
+  .signal-row{flex-direction:column;gap:8px}
+  .signal-card{padding:16px}
+  .amplify{flex-direction:column;gap:12px}
+  .amplify-out{flex-direction:column}
+  .amplify-effect{padding:16px}
+  .amplify-effect p{font-size:0.75rem}
+  .how-grid{grid-template-columns:1fr}
+  .sys-card{padding:18px 16px}
+  .sys-card li{font-size:0.75rem}
+  .judge-box{padding:22px 18px}
+  .judge-q{font-size:1rem}
+  .judge-tag{font-size:0.78rem;padding:8px 14px}
+  .closer p{font-size:0.9rem}
+  .closer .big{font-size:1.2rem}
+  .stepper{right:12px;bottom:12px}
+  .step-label{right:28px;bottom:12px;font-size:0.65rem}
+  .scroll-hint{font-size:0.65rem}
+  .s6-title{font-size:1.1rem}
+  .s6-sub{font-size:0.78rem}
+  .s7-title{font-size:1.1rem}
+  .reaction-note{font-size:0.8rem}
+}
+</style>
+</head>
+<body>
+
+<!-- 步进器 -->
+<div class="stepper" id="stepper"></div>
+<div class="step-label" id="stepLabel">1 / 9</div>
+
+<!-- ===== Step 1: 定位 ===== -->
+<section id="s1">
+  <div class="s1-title reveal">热点是什么</div>
+  <div class="s1-sub reveal-late">不是拉新工具，是提频工具</div>
+  <div class="s1-compare reveal-late2">
+    <div class="s1-card bad">
+      <h3>✕ 触达唤醒</h3>
+      <p>Push一下来一天</p>
+      <p>第二天沉下去</p>
+      <p style="color:#444">等下次热点再戳</p>
+      <p style="color:#444">脉冲式，和买量没区别</p>
+    </div>
+    <div class="s1-card good">
+      <h3>✓ 主动回访</h3>
+      <p>用户自己有理由回来</p>
+      <p>不是被推送的信息</p>
+      <p class="em">是有内涵的热点</p>
+      <p class="em">解惑 · 沉浸 · 结友</p>
+    </div>
+  </div>
+  <div class="scroll-hint">↓ 滚动或按↓键</div>
+</section>
+
+<!-- ===== Step 2: 三内涵总览 ===== -->
+<section id="s2">
+  <div class="s2-title reveal">三个内涵</div>
+  <div class="s2-sub reveal-late">起点 → 延续 → 沉淀</div>
+  <div class="s2-cards">
+    <div class="s2-card reveal">
+      <div class="s2-icon">🔍</div>
+      <h3>解惑</h3>
+      <div class="s2-role">起点</div>
+      <p>带着问题来，B站给最深的答案，看完真明白了</p>
+    </div>
+    <div class="s2-arrow reveal-late">→</div>
+    <div class="s2-card reveal-late">
+      <div class="s2-icon">📺</div>
+      <h3>沉浸</h3>
+      <div class="s2-role">延续</div>
+      <p>搞懂第一层发现还有第二层，一件事持续展开</p>
+    </div>
+    <div class="s2-arrow reveal-late2">→</div>
+    <div class="s2-card reveal-late2">
+      <div class="s2-icon">🤝</div>
+      <h3>结友</h3>
+      <div class="s2-role">沉淀</div>
+      <p>认识了带你看的人，弹幕几分钟完成信任建立</p>
+    </div>
+  </div>
+  <div class="scroll-hint">↓</div>
+</section>
+
+<!-- ===== Step 3: 解惑 ===== -->
+<section id="s3" class="s3">
+  <div class="detail-tag reveal">内涵一</div>
+  <div class="detail-title reveal">解惑</div>
+  <div class="detail-flow">
+    <div class="detail-step" data-step="0"><div class="num">1</div><p>热点发生了，用户带着<span class="keyword">问题</span></p></div>
+    <div class="detail-step" data-step="1"><div class="num">2</div><p>来B站，因为这里有<span class="keyword">最深的答案</span></p></div>
+    <div class="detail-step" data-step="2"><div class="num">3</div><p>不是快30秒知道结果，是看完之后<span class="keyword">真明白了</span></p></div>
+  </div>
+  <div class="comeback reveal-late2">回来理由：因为他知道这里有答案</div>
+  <div class="scroll-hint">↓</div>
+</section>
+
+<!-- ===== Step 4: 沉浸 ===== -->
+<section id="s4" class="s4">
+  <div class="detail-tag reveal">内涵二</div>
+  <div class="detail-title reveal">沉浸</div>
+  <div class="chain-vis" id="chain">
+    <div class="chain-node dim" data-idx="0">当事人</div>
+    <span class="chain-arrow" data-idx="0">→</span>
+    <div class="chain-node dim" data-idx="1">盘点</div>
+    <span class="chain-arrow" data-idx="1">→</span>
+    <div class="chain-node dim" data-idx="2">解读</div>
+    <span class="chain-arrow" data-idx="2">→</span>
+    <div class="chain-node dim" data-idx="3">延展</div>
+    <span class="chain-arrow" data-idx="3">→</span>
+    <div class="chain-node dim" data-idx="4">二创</div>
+  </div>
+  <div class="reveal-late" style="text-align:center;color:#888;font-size:0.9rem;max-width:500px;line-height:1.7;margin-bottom:20px">
+    每一步都是消费，每一步之间有递进。用户搞懂第一层，发现还有第二层。<br>
+    看完一个人的解读，想看另一个人怎么看。
+  </div>
+  <div class="comeback reveal-late2">回来理由：他还在这件事里</div>
+  <div class="scroll-hint">↓</div>
+</section>
+
+<!-- ===== Step 5: 结友 ===== -->
+<section id="s5" class="s5">
+  <div class="detail-tag reveal">内涵三</div>
+  <div class="detail-title reveal">结友</div>
+  <div class="reveal-late" style="text-align:center;color:#888;font-size:0.9rem;max-width:500px;line-height:1.7;margin-bottom:20px">
+    打开弹幕，用户看到的不是评论，是一群人和这个UP主之间的关系——
+  </div>
+  <div class="danmaku-area" id="danmaku">
+    <div class="danmaku-bubble">关注三年了，第一次发弹幕</div>
+    <div class="danmaku-bubble">每次心情不好就来看你的视频</div>
+    <div class="danmaku-bubble">终于等到了更新</div>
+    <div class="danmaku-bubble">他讲的真的最清楚</div>
+  </div>
+  <div class="reveal-late" style="text-align:center;color:#888;font-size:0.85rem;max-width:500px;line-height:1.7;margin-bottom:20px">
+    不需要几个月判断这个UP主值不值得关注，弹幕里的社区关系几分钟完成信任建立。<br>
+    然后他开始追这个人，不只追这个热点。
+  </div>
+  <div class="comeback reveal-late2">回来理由：这里有人值得听</div>
+  <div class="scroll-hint">↓</div>
+</section>
+
+<!-- ===== Step 6: 化学反应 ===== -->
+<section id="s6">
+  <div class="s6-title reveal">这件事只有B站的社区能发生</div>
+  <div class="reaction-box" id="reaction">
+    <div class="reaction-row">
+      <div class="r-node r-hot" data-idx="0">热点投入社区</div>
+      <span class="r-arrow" data-idx="0">→</span>
+      <div class="r-node r-comm" data-idx="1">UP主自发解读</div>
+      <span class="r-arrow" data-idx="1">→</span>
+      <div class="r-node r-out" data-idx="2">解惑</div>
+    </div>
+    <div class="reaction-row">
+      <div class="r-node r-comm" data-idx="3">社区持续反应出多轮次内容</div>
+      <span class="r-arrow" data-idx="2">→</span>
+      <div class="r-node r-out" data-idx="4">沉浸</div>
+    </div>
+    <div class="reaction-row">
+      <div class="r-node r-comm" data-idx="5">用户和UP主建立关系</div>
+      <span class="r-arrow" data-idx="3">→</span>
+      <div class="r-node r-out" data-idx="6">结友</div>
+    </div>
+  </div>
+  <div class="reaction-note reveal-late2">
+    这是社区对热点的<span class="hl">化学反应</span>，不是运营制造出来的。<br>
+    我们没有独到的热点运营方法，我们有的是B站社区对热点的独特反应。运营做的是放大。
+  </div>
+  <div class="scroll-hint">↓</div>
+</section>
+
+<!-- ===== Step 6.5: 不是强行约的，是站内本有基础 ===== -->
+<section id="s6b">
+  <div class="s6-title reveal">不是运营强行组织的</div>
+  <div class="s6-sub reveal-late" style="font-size:0.9rem;color:#666;margin-bottom:40px">是站内本来就有社区基础</div>
+  <div style="max-width:680px;width:100%">
+    <div class="reveal-late" style="display:flex;gap:16px;margin-bottom:20px;align-items:stretch">
+      <div style="flex:1;background:var(--card);border-radius:14px;padding:24px;border:1px solid var(--blue)44">
+        <h4 style="color:var(--blue);font-size:0.95rem;margin-bottom:12px">UP主本来就在</h4>
+        <p style="font-size:0.85rem;color:#999;line-height:1.7">每个垂类都有因为热爱留下的UP主，他们日常就在做专业内容。热点只是给了他们一个被最大范围看见的场景。</p>
+      </div>
+    </div>
+    <div class="reveal-late" style="display:flex;gap:16px;margin-bottom:20px;align-items:stretch">
+      <div style="flex:1;background:var(--card);border-radius:14px;padding:24px;border:1px solid var(--purple)44">
+        <h4 style="color:var(--purple);font-size:0.95rem;margin-bottom:12px">弹幕社区本来就在</h4>
+        <p style="font-size:0.85rem;color:#999;line-height:1.7">UP主和粉丝之间的关系、内部梗、社区信任——这些东西日常就存在。弹幕把它们可见化，不是凭空创造。</p>
+      </div>
+    </div>
+    <div class="reveal-late2" style="display:flex;gap:16px;margin-bottom:20px;align-items:stretch">
+      <div style="flex:1;background:var(--card);border-radius:14px;padding:24px;border:1px solid var(--pink)44">
+        <h4 style="color:var(--pink);font-size:0.95rem;margin-bottom:12px">二创共创本来就在</h4>
+        <p style="font-size:0.85rem;color:#999;line-height:1.7">用户自发玩梗、做混剪、写盘点——这是B站社区的传统，不是运营安排的。热点只是点燃了它。</p>
+      </div>
+    </div>
+    <div class="reveal-late2" style="text-align:center;margin-top:32px;padding:20px;border-radius:12px;background:var(--pink)11;border:1px solid var(--pink)33">
+      <p style="color:var(--pink);font-size:1rem;font-weight:500">运营不是制造反应，是给已有的反应物提供条件、放大结果</p>
+    </div>
+  </div>
+  <div class="scroll-hint">↓</div>
+</section>
+
+<!-- ===== Step 7: 系统协同 ===== -->
+<section id="s7">
+  <div class="s7-title reveal">怎么让三个内涵跑通</div>
+  <div class="system-grid">
+    <div class="sys-card reveal">
+      <h4>底层：分发能力</h4>
+      <ul>
+        <li>选题×执行×分发，分发是底层乘数</li>
+        <li>乘数接近零，其他都白搭</li>
+        <li>模型重建、加热恢复是第一优先级</li>
+      </ul>
+    </div>
+    <div class="sys-card reveal-late">
+      <h4>上层：选题 × 执行</h4>
+      <ul>
+        <li>判断"投进社区会不会产生化学反应"</li>
+        <li>内容链条：当事人→盘点→解读→延展→二创</li>
+        <li>选人：谁能和热点产生化学反应</li>
+      </ul>
+    </div>
+    <div class="sys-card reveal-late">
+      <h4>信号系统：产品工具</h4>
+      <ul>
+        <li>黄条/热点标："有件事正在热"</li>
+        <li>热点热议："有很多角度可看"</li>
+        <li>竞猜："还没结束，来参与"</li>
+      </ul>
+    </div>
+    <div class="sys-card reveal-late2">
+      <h4>放大系统：市场传播</h4>
+      <ul>
+        <li>把社区反应产物推到站外</li>
+        <li>制造"真的火了"的心理确认</li>
+        <li>强化提频 + 建设品牌心智</li>
+      </ul>
+    </div>
+  </div>
+  <div class="scroll-hint">↓</div>
+</section>
+
+<!-- ===== Step 8: 判断+收尾 ===== -->
+<section id="s8">
+  <div class="judge-box">
+    <div class="judge-q reveal">一个热点值不值得做？</div>
+    <div class="judge-yes reveal-late">
+      <div class="judge-tag y">能解惑 ✓</div>
+      <div class="judge-tag y">能沉浸 ✓</div>
+      <div class="judge-tag y">能结友 ✓</div>
+    </div>
+    <div class="judge-note reveal-late">至少命中一个 → 值得做 ｜ 三个都不成立 → 只做事件承接</div>
+  </div>
+  <div class="closer">
+    <p class="reveal-late2" style="color:#888;font-size:0.9rem">三个都跑通：来了 → 发现还在展开 → 认识了人 → 热点结束了不走</p>
+    <p class="reveal-late2" style="color:#555;font-size:0.85rem;margin-bottom:36px">从"触达唤醒"变成"主动回访"</p>
+    <p class="reveal-late2" style="color:#999;font-size:0.9rem;max-width:560px;line-height:1.8;margin-bottom:32px">
+      热点激发了兴趣和热爱——每个人本来就有自己关心的事，B站上围绕每件事都有同好。<br>
+      热点让某件事被所有人关注，分散在垂类里的同好和内容被照亮了。<br>
+      同好里最有能力讲深讲透的就是UP主，热点给了他们被看见的场景。<br>
+      我们做的不是制造，是让这些被<span style="color:var(--pink)">激活、放大、传播</span>。
+    </p>
+    <p class="big reveal-late2" style="margin-top:16px">你热爱的事正在发生，而最懂的人就在B站</p>
+  </div>
+</section>
+
+<script>
+// ===== 步进器 =====
+var sections = document.querySelectorAll('section');
+var total = sections.length;
+var stepper = document.getElementById('stepper');
+var stepLabel = document.getElementById('stepLabel');
+
+for(var i=0;i<total;i++){
+  var dot = document.createElement('div');
+  dot.className='stepper-dot';
+  dot.onclick=function(idx){return function(){sections[idx].scrollIntoView({behavior:'smooth'})}}(i);
+  stepper.appendChild(dot);
+}
+var dots = document.querySelectorAll('.stepper-dot');
+
+// ===== IntersectionObserver：触发动画 =====
+var observer = new IntersectionObserver(function(entries){
+  entries.forEach(function(e){
+    if(e.isIntersecting && e.intersectionRatio>0.4){
+      // 激活reveal
+      e.target.querySelectorAll('.reveal,.reveal-late,.reveal-late2').forEach(function(el){
+        el.classList.add('active');
+      });
+      // 步进器
+      var idx = Array.prototype.indexOf.call(sections, e.target);
+      dots.forEach(function(d,i){d.classList.toggle('active',i===idx)});
+      stepLabel.textContent = (idx+1)+' / '+total;
+
+      // Step 3: 逐行打字
+      if(e.target.id==='s3'){
+        var steps3 = e.target.querySelectorAll('.detail-step');
+        steps3.forEach(function(s,i){setTimeout(function(){s.classList.add('active')},500+i*600)});
+      }
+      // Step 4: 链条亮起
+      if(e.target.id==='s4'){
+        var nodes = e.target.querySelectorAll('.chain-node');
+        var arrows = e.target.querySelectorAll('.chain-arrow');
+        nodes.forEach(function(n,i){
+          setTimeout(function(){
+            n.classList.remove('dim');
+            n.classList.add('lit','active');
+            if(arrows[i]) arrows[i].classList.add('active');
+          },400+i*350);
+        });
+      }
+      // Step 5: 弹幕浮入
+      if(e.target.id==='s5'){
+        var bubbles = e.target.querySelectorAll('.danmaku-bubble');
+        bubbles.forEach(function(b,i){setTimeout(function(){b.classList.add('active')},600+i*500)});
+      }
+      // Step 6: 反应链
+      if(e.target.id==='s6'){
+        var rnodes = e.target.querySelectorAll('.r-node');
+        var rarrows = e.target.querySelectorAll('.r-arrow');
+        rnodes.forEach(function(n,i){setTimeout(function(){n.classList.add('active')},400+i*250)});
+        rarrows.forEach(function(a,i){setTimeout(function(){a.classList.add('active')},500+i*250)});
+      }
+    }
+  });
+},{threshold:[0.4]});
+
+sections.forEach(function(s){observer.observe(s)});
+
+// 键盘导航
+document.addEventListener('keydown',function(e){
+  var current = 0;
+  dots.forEach(function(d,i){if(d.classList.contains('active'))current=i});
+  if(e.key==='ArrowDown'||e.key===' '||e.key==='PageDown'){
+    e.preventDefault();
+    if(current<total-1) sections[current+1].scrollIntoView({behavior:'smooth'});
+  }
+  if(e.key==='ArrowUp'||e.key==='PageUp'){
+    e.preventDefault();
+    if(current>0) sections[current-1].scrollIntoView({behavior:'smooth'});
+  }
+});
+</script>
+</body>
+</html>
