@@ -200,51 +200,87 @@ section{min-height:100vh;scroll-snap-align:start;display:flex;flex-direction:col
 <div class="stepper" id="stepper"></div>
 <div class="slabel" id="slabel">1 / 8</div>
 
-<!-- Step 1: 公式 -->
+<!-- Step 1: 一图讲明白 -->
 <section>
   <div class="title r">Q4用增目标拆解</div>
-  <div class="sub r2">DAU净增-LT30 = 10s DAU × LT30净增 / 30</div>
-  <div class="formula-box r2">
-    <div class="formula-line"><span class="formula-pink">143.3万</span> = <span class="formula-blue">3,500万</span> × <span class="formula-pink">1.23</span> / 30</div>
-    <div class="formula-result">规模因子 × 留存因子 = 北极星</div>
+  <div class="sub r2">143.3万是怎么来的</div>
+
+  <!-- 第一层：北极星怎么来的 -->
+  <div class="r2" style="max-width:720px;width:100%;margin-bottom:20px">
+    <div style="display:flex;gap:0;align-items:stretch">
+      <div style="flex:1;text-align:center;padding:20px 16px;background:#1a1a1a;border:1px solid #333;border-radius:12px 0 0 12px">
+        <div style="font-size:0.75rem;color:#666;margin-bottom:4px">25Q4基线</div>
+        <div style="font-size:1.6rem;font-weight:700;color:#888">65.3万</div>
+      </div>
+      <div style="display:flex;align-items:center;padding:0 12px;font-size:1.2rem;color:#555">+</div>
+      <div style="flex:1;text-align:center;padding:20px 16px;background:var(--card);border:1px solid var(--pink);border-radius:0 12px 12px 0">
+        <div style="font-size:0.75rem;color:var(--pink);margin-bottom:4px">增量</div>
+        <div style="font-size:1.6rem;font-weight:700;color:var(--pink)">78万</div>
+        <div style="font-size:0.7rem;color:#666;margin-top:2px">= 25Q4日均DAU的1%</div>
+      </div>
+      <div style="display:flex;align-items:center;padding:0 12px;font-size:1.2rem;color:#555">=</div>
+      <div style="flex:1;text-align:center;padding:20px 16px;background:linear-gradient(135deg,#2e1a1a,#1a0d0d);border:1px solid var(--pink);border-radius:12px">
+        <div style="font-size:0.75rem;color:var(--pink);margin-bottom:4px">26Q4目标</div>
+        <div style="font-size:1.8rem;font-weight:700;color:#fff">143.3万</div>
+        <div style="font-size:0.7rem;color:var(--pink);margin-top:2px">YoY +119%</div>
+      </div>
+    </div>
   </div>
-  <div class="r3" style="margin-top:28px;font-size:0.85rem;color:#888;text-align:center;max-width:500px;line-height:1.7">
-    两个因子都能做功：规模端靠渠道分发和品类供给；留存端靠品类结构、分发策略、产品工具
+
+  <!-- 第二层：78万增量怎么来的 -->
+  <div class="r3" style="max-width:720px;width:100%;margin-bottom:20px">
+    <div style="font-size:0.8rem;color:#666;margin-bottom:12px;text-align:center">78万增量 = 规模因子贡献 + 留存因子贡献</div>
+    <div style="display:flex;gap:0">
+      <div style="flex:1;padding:16px;background:#0e1d2a;border:1px solid var(--blue);border-radius:12px 0 0 12px;text-align:center">
+        <div style="font-size:0.7rem;color:var(--blue);text-transform:uppercase;letter-spacing:1px">规模因子贡献</div>
+        <div style="font-size:1.4rem;font-weight:700;color:var(--blue);margin:6px 0">30.1万</div>
+        <div style="font-size:0.72rem;color:#666;line-height:1.6">
+          <span style="color:var(--blue)">10s DAU</span> 从2,399万→3,500万<br>
+          LT30不变(0.82)<br>
+          <span style="color:#555">(3,500-2,399)×0.82/30 ≈ 30.1</span>
+        </div>
+      </div>
+      <div style="flex:1;padding:16px;background:#1d1528;border:1px solid var(--purple);border-radius:0 12px 12px 0;border-left:none;text-align:center">
+        <div style="font-size:0.7rem;color:var(--purple);text-transform:uppercase;letter-spacing:1px">留存因子贡献</div>
+        <div style="font-size:1.4rem;font-weight:700;color:var(--purple);margin:6px 0">47.8万</div>
+        <div style="font-size:0.72rem;color:#666;line-height:1.6">
+          <span style="color:var(--purple)">LT30净增</span> 从0.82→1.23<br>
+          10s DAU不变(3,500万)<br>
+          <span style="color:#555">3,500×(1.23-0.82)/30 ≈ 47.8</span>
+        </div>
+      </div>
+    </div>
   </div>
+
+  <!-- 第三层：因子详解 -->
+  <div class="r3" style="max-width:720px;width:100%">
+    <div style="display:flex;gap:12px">
+      <div style="flex:1;background:var(--card);border:1px solid var(--blue)33;border-radius:10px;padding:14px">
+        <div style="font-size:0.8rem;font-weight:600;color:var(--blue);margin-bottom:6px">10s DAU（规模因子）</div>
+        <div style="font-size:0.72rem;color:#888;line-height:1.6">
+          当日消费热点内容≥10秒的去重用户数<br>
+          <span style="color:#555">做功：渠道分发 + 品类供给</span><br>
+          <span style="color:var(--blue)">25Q4 2,399万 → 26Q4 3,500万（+45.9%）</span>
+        </div>
+      </div>
+      <div style="flex:1;background:var(--card);border:1px solid var(--purple)33;border-radius:10px;padding:14px">
+        <div style="font-size:0.8rem;font-weight:600;color:var(--purple);margin-bottom:6px">LT30净增（留存因子）</div>
+        <div style="font-size:0.72rem;color:#888;line-height:1.6">
+          消费热点用户未来30天活跃天数增量<br>
+          <span style="color:#555">做功：品类结构 + 分发策略 + 产品工具</span><br>
+          <span style="color:var(--purple)">25Q4 0.82 → 26Q4 1.23（+50%）</span>
+        </div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:14px;font-size:0.75rem;color:#555">
+      留存贡献(47.8万) &gt; 规模贡献(30.1万) — Q4重心在留存提升
+    </div>
+  </div>
+
   <div class="hint">↓</div>
 </section>
 
-<!-- Step 2: 目标 -->
-<section>
-  <div class="title r">Q4目标</div>
-  <div class="sub r2">vs 25Q4基线</div>
-  <div class="target-grid">
-    <div class="target-card blue r2">
-      <div class="label">10s DAU</div>
-      <div class="base">25Q4：2,399万</div>
-      <div class="target">3,500万</div>
-      <div class="yoy" style="color:var(--blue)">YoY +45.9%</div>
-    </div>
-    <div class="target-card purple r2">
-      <div class="label">LT30净增</div>
-      <div class="base">25Q4：0.82</div>
-      <div class="target">1.23</div>
-      <div class="yoy" style="color:var(--purple)">+50%</div>
-    </div>
-    <div class="target-card pink r3">
-      <div class="label">DAU净增-LT30</div>
-      <div class="base">25Q4：65.3万</div>
-      <div class="target">143.3万</div>
-      <div class="yoy" style="color:var(--pink)">YoY +119%</div>
-    </div>
-  </div>
-  <div class="r3" style="margin-top:28px;font-size:0.85rem;color:#888;max-width:480px;text-align:center;line-height:1.7">
-    10s DAU按历史渗透峰值拍3,500万，反推LT30=1.23<br>留存贡献(47.8万) &gt; 规模贡献(30.1万)，重心在留存提升
-  </div>
-  <div class="hint">↓</div>
-</section>
-
-<!-- Step 3: 增量拆解 -->
+<!-- Step 2: 增量拆解 -->
 <section>
   <div class="title r">增量78万拆解</div>
   <div class="sub r2">统一量纲：DAU净增-LT30 万/天</div>
