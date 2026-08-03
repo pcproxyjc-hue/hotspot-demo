@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>热点业务的底层逻辑</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--pink:#fb7299;--blue:#00aeec;--purple:#7b68ee;--gold:#e8c468;--bg:#0d0d0d;--card:#161616;--border:#2a2a2a}
+html{scroll-snap-type:y mandatory;scroll-behavior:smooth;overflow-y:scroll;height:100vh}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;background:var(--bg);color:#e0e0e0}
+section{min-height:100vh;scroll-snap-align:start;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:40px 20px;position:relative}
+
+/* 动画 */
+.r{opacity:0;transform:translateY(30px);transition:all 0.7s cubic-bezier(0.16,1,0.3,1)}
+.r.active{opacity:1;transform:translateY(0)}
+.r2{opacity:0;transform:translateY(30px);transition:all 0.7s cubic-bezier(0.16,1,0.3,1) 0.25s}
+.r2.active{opacity:1;transform:translateY(0)}
+.r3{opacity:0;transform:translateY(30px);transition:all 0.7s cubic-bezier(0.16,1,0.3,1) 0.5s}
+.r3.active{opacity:1;transform:translateY(0)}
+.r4{opacity:0;transform:translateY(30px);transition:all 0.7s cubic-bezier(0.16,1,0.3,1) 0.75s}
+.r4.active{opacity:1;transform:translateY(0)}
+
+/* 步进器 */
+.stepper{position:fixed;right:20px;bottom:20px;z-index:100;display:flex;flex-direction:column;gap:7px}
+.dot{width:7px;height:7px;border-radius:50%;background:#333;transition:all 0.3s;cursor:pointer}
+.dot.active{background:var(--pink);transform:scale(1.5)}
+.slabel{position:fixed;right:36px;bottom:20px;color:#444;font-size:0.7rem;z-index:100}
+.hint{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);color:#333;font-size:0.7rem;animation:b 2s infinite}
+@keyframes b{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(6px)}}
+
+/* ===== Step1: 破题 ===== */
+.s1-statement{font-size:2.8rem;font-weight:700;color:#fff;letter-spacing:-1px;text-align:center;line-height:1.3;max-width:680px}
+.s1-statement .hl{color:var(--pink)}
+.s1-vs{display:flex;gap:24px;margin-top:56px;max-width:720px}
+.s1-col{flex:1;padding:24px 20px;border-radius:14px;border:1px solid}
+.s1-col.wrong{border-color:#333;background:#141414}
+.s1-col.right{border-color:var(--pink);background:#1f0d12}
+.s1-col h4{font-size:0.7rem;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:10px}
+.s1-col.wrong h4{color:#555}
+.s1-col.right h4{color:var(--pink)}
+.s1-col p{font-size:0.85rem;line-height:1.7}
+.s1-col.wrong p{color:#666}
+.s1-col.right p{color:#ccc}
+
+/* ===== Step2: 内在文化 ===== */
+.s2-title{font-size:1.7rem;color:#fff;font-weight:600;margin-bottom:8px;text-align:center}
+.s2-sub{font-size:0.85rem;color:#666;margin-bottom:48px;text-align:center}
+.culture-stack{display:flex;flex-direction:column;gap:14px;max-width:640px;width:100%}
+.culture-layer{display:flex;align-items:center;gap:20px;padding:22px 26px;border-radius:14px;border:1px solid;opacity:0;transform:translateX(-20px)}
+.culture-layer.active{opacity:1;transform:translateX(0);transition:all 0.6s cubic-bezier(0.16,1,0.3,1)}
+.culture-layer.layer1{border-color:var(--pink)66;background:linear-gradient(135deg,#1f0d12,#150a0e)}
+.culture-layer.layer2{border-color:var(--blue)66;background:linear-gradient(135deg,#0d1a24,#0a1419)}
+.culture-layer.layer3{border-color:var(--purple)66;background:linear-gradient(135deg,#15101f,#0e0a16)}
+.cl-icon{font-size:1.8rem;flex-shrink:0}
+.cl-body h3{font-size:1rem;color:#fff;margin-bottom:4px}
+.cl-body .role{font-size:0.75rem;margin-bottom:6px}
+.culture-layer.layer1 .role{color:var(--pink)}
+.culture-layer.layer2 .role{color:var(--blue)}
+.culture-layer.layer3 .role{color:var(--purple)}
+.cl-body p{font-size:0.82rem;color:#999;line-height:1.6}
+.culture-summary{margin-top:28px;padding:18px 26px;border-radius:12px;background:var(--card);border:1px solid var(--border);max-width:640px;text-align:center}
+.culture-summary p{font-size:0.9rem;color:#ccc;line-height:1.7}
+.culture-summary .hl{color:var(--gold);font-weight:600}
+
+/* ===== Step3: 热点是文化显形 ===== */
+.s3-quote{font-size:1.5rem;color:#fff;font-weight:500;text-align:center;line-height:1.6;max-width:680px;margin-bottom:40px}
+.s3-quote .em{color:var(--gold)}
+.s3-compare{display:flex;gap:0;max-width:740px;width:100%}
+.s3-box{flex:1;padding:28px 24px}
+.s3-box.left{background:#141414;border:1px solid #333;border-radius:14px 0 0 14px}
+.s3-box.right{background:linear-gradient(135deg,#1f1408,#150e04);border:1px solid var(--gold);border-left:none;border-radius:0 14px 14px 0}
+.s3-box h4{font-size:0.75rem;text-transform:uppercase;letter-spacing:1px;margin-bottom:14px}
+.s3-box.left h4{color:#555}
+.s3-box.right h4{color:var(--gold)}
+.s3-box p{font-size:0.85rem;line-height:1.7}
+.s3-box.left p{color:#666}
+.s3-box.right p{color:#ccc}
+.s3-evidence{margin-top:32px;max-width:700px;display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.evidence-pill{padding:8px 16px;border-radius:20px;font-size:0.75rem;background:var(--card);border:1px solid var(--border);color:#888}
+.evidence-pill .em{color:var(--gold)}
+
+/* ===== Step4: 化学反应 ===== */
+.s4-title{font-size:1.7rem;color:#fff;font-weight:600;margin-bottom:48px;text-align:center;max-width:600px;line-height:1.4}
+.reaction-vis{max-width:760px;width:100%}
+.rxn-flow{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:24px;flex-wrap:wrap}
+.rxn-node{padding:16px 24px;border-radius:14px;font-size:0.95rem;font-weight:500;opacity:0;transform:scale(0.85);text-align:center;min-width:120px}
+.rxn-node.active{opacity:1;transform:scale(1);transition:all 0.6s cubic-bezier(0.16,1,0.3,1)}
+.rxn-hot{background:linear-gradient(135deg,#2a1015,#1a0a0d);border:1px solid var(--pink);color:var(--pink)}
+.rxn-arrow{color:#333;font-size:1.5rem;opacity:0}
+.rxn-arrow.active{opacity:1;transition:opacity 0.3s 0.3s}
+.rxn-comm{background:linear-gradient(135deg,#112030,#0a1520);border:1px solid var(--blue);color:var(--blue);min-width:200px}
+.rxn-comm small{display:block;font-size:0.7rem;color:#5a7a8a;margin-top:4px;font-weight:400}
+.rxn-product{background:linear-gradient(135deg,#2a2008,#1a1504);border:1px solid var(--gold);color:var(--gold)}
+.rxn-vs{margin-top:36px;display:flex;gap:20px;max-width:720px;width:100%}
+.rxn-vs-col{flex:1;padding:20px;border-radius:12px;border:1px solid;text-align:center}
+.rxn-vs-col.others{border-color:#333;background:#141414}
+.rxn-vs-col.bili{border-color:var(--gold)66;background:#1a1408}
+.rxn-vs-col h5{font-size:0.8rem;margin-bottom:10px}
+.rxn-vs-col.others h5{color:#666}
+.rxn-vs-col.bili h5{color:var(--gold)}
+.rxn-vs-col p{font-size:0.78rem;line-height:1.6}
+.rxn-vs-col.others p{color:#555}
+.rxn-vs-col.bili p{color:#bbb}
+.rxn-conclusion{text-align:center;margin-top:32px;max-width:600px}
+.rxn-conclusion p{font-size:0.95rem;color:#999;line-height:1.7}
+.rxn-conclusion .hl{color:var(--gold);font-weight:600}
+
+/* ===== Step5: nudge ===== */
+.s5-title{font-size:1.7rem;color:#fff;font-weight:600;margin-bottom:10px;text-align:center}
+.s5-sub{font-size:0.85rem;color:var(--purple);margin-bottom:48px;text-align:center}
+.nudge-flow{display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:40px;flex-wrap:wrap;max-width:800px}
+.nudge-node{padding:14px 20px;border-radius:12px;font-size:0.85rem;font-weight:500;opacity:0;transform:scale(0.85);text-align:center}
+.nudge-node.active{opacity:1;transform:scale(1);transition:all 0.5s cubic-bezier(0.16,1,0.3,1)}
+.nudge-input{background:#141414;border:1px solid #444;color:#888}
+.nudge-catalyst{background:linear-gradient(135deg,#1a1528,#120c1a);border:1px solid var(--purple);color:var(--purple);box-shadow:0 0 24px var(--purple)22}
+.nudge-output{background:linear-gradient(135deg,#112030,#0a1520);border:1px solid var(--blue);color:var(--blue)}
+.nudge-plus{color:#444;font-size:1.3rem;opacity:0}
+.nudge-plus.active{opacity:1;transition:opacity 0.3s 0.3s}
+.nudge-equals{color:#444;font-size:1.3rem;opacity:0}
+.nudge-equals.active{opacity:1;transition:opacity 0.3s 0.6s}
+.nudge-principle{max-width:680px;width:100%;display:flex;flex-direction:column;gap:12px}
+.principle-row{display:flex;align-items:flex-start;gap:14px;padding:16px 22px;background:var(--card);border-radius:10px;border:1px solid var(--border);opacity:0;transform:translateY(15px)}
+.principle-row.active{opacity:1;transform:translateY(0);transition:all 0.5s cubic-bezier(0.16,1,0.3,1)}
+.principle-icon{font-size:1.1rem;flex-shrink:0;width:24px;text-align:center}
+.principle-body h5{font-size:0.9rem;color:#fff;margin-bottom:4px}
+.principle-body .key{font-size:0.82rem;line-height:1.6}
+.principle-body .key .em{color:var(--purple);font-weight:600}
+.principle-body .key .wrong{color:#666;text-decoration:line-through}
+.principle-bottom{text-align:center;margin-top:24px;max-width:600px}
+.principle-bottom p{font-size:0.9rem;color:#999;line-height:1.7}
+.principle-bottom .hl{color:var(--purple);font-weight:600}
+
+/* ===== Step6: 市场角色 ===== */
+.s6-title{font-size:1.7rem;color:#fff;font-weight:600;margin-bottom:10px;text-align:center}
+.s6-sub{font-size:0.85rem;color:var(--blue);margin-bottom:44px;text-align:center}
+.market-flow{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:40px;max-width:800px;flex-wrap:wrap}
+.mkt-node{padding:14px 22px;border-radius:12px;font-size:0.85rem;font-weight:500;opacity:0;transform:scale(0.85);text-align:center}
+.mkt-node.active{opacity:1;transform:scale(1);transition:all 0.5s cubic-bezier(0.16,1,0.3,1)}
+.mkt-product{background:linear-gradient(135deg,#2a2008,#1a1504);border:1px solid var(--gold);color:var(--gold)}
+.mkt-action{background:linear-gradient(135deg,#0d1a24,#0a1419);border:1px solid var(--blue);color:var(--blue)}
+.mkt-result{background:linear-gradient(135deg,#1f0d12,#150a0e);border:1px solid var(--pink);color:var(--pink)}
+.mkt-arrow{color:#333;font-size:1.3rem;opacity:0}
+.mkt-arrow.active{opacity:1;transition:opacity 0.3s 0.3s}
+.market-compare{max-width:740px;width:100%;display:flex;gap:0}
+.mkt-col{flex:1;padding:24px 20px}
+.mkt-col.wrong{background:#141414;border:1px solid #333;border-radius:14px 0 0 14px}
+.mkt-col.right{background:#0d1a24;border:1px solid var(--blue);border-left:none;border-radius:0 14px 14px 0}
+.mkt-col h5{font-size:0.75rem;text-transform:uppercase;letter-spacing:1px;margin-bottom:12px}
+.mkt-col.wrong h5{color:#555}
+.mkt-col.right h5{color:var(--blue)}
+.mkt-col .metric{font-size:1.1rem;font-weight:600;margin-bottom:8px}
+.mkt-col.wrong .metric{color:#666}
+.mkt-col.right .metric{color:var(--blue)}
+.mkt-col p{font-size:0.8rem;line-height:1.7}
+.mkt-col.wrong p{color:#666}
+.mkt-col.right p{color:#bbb}
+
+/* ===== Step7: 北极星对齐 ===== */
+.s7-title{font-size:1.6rem;color:#fff;font-weight:600;margin-bottom:8px;text-align:center}
+.s7-sub{font-size:0.85rem;color:#666;margin-bottom:40px;text-align:center}
+.formula-row{display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:36px;max-width:760px;flex-wrap:wrap}
+.f-cell{padding:18px 22px;border-radius:14px;text-align:center;min-width:140px}
+.f-cell.scale{background:#0d1a24;border:1px solid var(--blue);opacity:0;transform:scale(0.85)}
+.f-cell.scale.active{opacity:1;transform:scale(1);transition:all 0.6s cubic-bezier(0.16,1,0.3,1)}
+.f-cell.retain{background:linear-gradient(135deg,#2a2008,#1a1504);border:1px solid var(--gold);opacity:0;transform:scale(0.85)}
+.f-cell.retain.active{opacity:1;transform:scale(1);transition:all 0.6s cubic-bezier(0.16,1,0.3,1) 0.3s}
+.f-cell .fname{font-size:0.75rem;color:#888;margin-bottom:6px}
+.f-cell .fval{font-size:1.4rem;font-weight:700}
+.f-cell.scale .fval{color:var(--blue)}
+.f-cell.retain .fval{color:var(--gold)}
+.f-cell .fsrc{font-size:0.7rem;color:#666;margin-top:6px}
+.f-cell .fsrc .em{color:var(--purple);font-weight:500}
+.f-mult{color:#444;font-size:1.6rem;font-weight:300}
+.f-equals{color:#444;font-size:1.6rem}
+.allocation{max-width:720px;width:100%;display:flex;flex-direction:column;gap:10px}
+.alloc-row{display:flex;align-items:center;gap:14px;padding:14px 20px;border-radius:10px;border:1px solid;opacity:0;transform:translateX(-15px)}
+.alloc-row.active{opacity:1;transform:translateX(0);transition:all 0.5s cubic-bezier(0.16,1,0.3,1)}
+.alloc-row.infra{border-color:var(--blue)44;background:#0d1a1822}
+.alloc-row.core{border-color:var(--gold)66;background:#1a140822}
+.alloc-row .tag{font-size:0.7rem;padding:3px 8px;border-radius:4px;flex-shrink:0;font-weight:600}
+.alloc-row.infra .tag{background:var(--blue)22;color:var(--blue)}
+.alloc-row.core .tag{background:var(--gold)22;color:var(--gold)}
+.alloc-row .desc{font-size:0.82rem;color:#bbb;flex:1}
+.alloc-row .desc .em{color:#fff;font-weight:600}
+.alloc-conclusion{margin-top:28px;text-align:center;max-width:600px}
+.alloc-conclusion p{font-size:0.9rem;color:#999;line-height:1.7}
+.alloc-conclusion .hl{color:var(--gold);font-weight:600}
+
+/* ===== Step8: 收尾 ===== */
+.s8{background:linear-gradient(180deg,#0d0d0d 0%,#15080d 100%)}
+.s8-quote{font-size:1.8rem;color:#fff;font-weight:600;text-align:center;line-height:1.5;max-width:680px}
+.s8-quote .em{color:var(--pink)}
+.s8-sub{margin-top:24px;font-size:1rem;color:#888;text-align:center;max-width:560px;line-height:1.7}
+.s8-tagline{margin-top:48px;padding:16px 36px;border-radius:30px;border:1px solid var(--pink);font-size:1.05rem;color:var(--pink);font-weight:500}
+
+/* 移动端 */
+@media (max-width:768px){
+  .s1-statement{font-size:1.8rem}
+  .s1-vs{flex-direction:column}
+  .s2-title,.s4-title,.s5-title,.s6-title,.s7-title{font-size:1.3rem}
+  .s3-quote{font-size:1.15rem}
+  .s3-compare{flex-direction:column}
+  .s3-box.left{border-radius:14px 14px 0 0}
+  .s3-box.right{border-radius:0 0 14px 14px;border-left:1px solid var(--gold);border-top:none}
+  .rxn-vs{flex-direction:column}
+  .market-compare{flex-direction:column}
+  .mkt-col.wrong{border-radius:14px 14px 0 0}
+  .mkt-col.right{border-radius:0 0 14px 14px;border-left:1px solid var(--blue);border-top:none}
+  .nudge-flow{flex-direction:column}
+  .nudge-plus,.nudge-equals{transform:rotate(90deg)}
+  .formula-row{flex-direction:column}
+  .f-mult,.f-equals{transform:rotate(90deg)}
+  .culture-layer{flex-direction:column;text-align:center;gap:8px}
+  .s8-quote{font-size:1.3rem}
+  .rxn-flow{flex-direction:column}
+  .rxn-arrow{transform:rotate(90deg)}
+  .mkt-arrow{transform:rotate(90deg)}
+  .stepper{right:12px;bottom:12px}
+  .slabel{right:28px;bottom:12px}
+}
+</style>
+</head>
+<body>
+
+<!-- Step1: 破题 -->
+<section id="s1">
+  <div class="s1-statement r">B站是一家<span class="hl">文化公司</span>。</div>
+  <div class="s1-vs r2">
+    <div class="s1-col wrong">
+      <h4>不是这样</h4>
+      <p>把热点当流量来源，把B站当承接流量的渠道。用户被Push戳一下来一天，第二天沉下去。</p>
+    </div>
+    <div class="s1-col right">
+      <h4>是这样</h4>
+      <p>B站有一群用特定方式回应世界的人。热点，是这个文化群体和外部世界共振的时刻。</p>
+    </div>
+  </div>
+  <div class="hint r3">↓</div>
+</section>
+
+<!-- Step2: 内在文化 -->
+<section id="s2">
+  <div class="s2-title r">内在文化是什么</div>
+  <div class="s2-sub r">三个要素，不是一个清单，是一个有结构的系统</div>
+  <div class="culture-stack">
+    <div class="culture-layer layer1">
+      <div class="cl-icon">🎬</div>
+      <div class="cl-body">
+        <h3>UP主</h3>
+        <div class="role">生产力</div>
+        <p>一群有创作能力的人，用特定方式回应世界。看见DeepSeek做论文级解读，看见世界杯做人物志——这种回应是本能，不是被指派。</p>
+      </div>
+    </div>
+    <div class="culture-layer layer2">
+      <div class="cl-icon">📹</div>
+      <div class="cl-body">
+        <h3>优质内容</h3>
+        <div class="role">产物</div>
+        <p>有深度、有人格、经得起反复看。诸神黄昏2600万播放、iPhone17评测1588万——这些东西是文化显形后的具体形态。</p>
+      </div>
+    </div>
+    <div class="culture-layer layer3">
+      <div class="cl-icon">🌱</div>
+      <div class="cl-body">
+        <h3>社区</h3>
+        <div class="role">土壤</div>
+        <p>让UP主愿意持续产出、让用户和UP主能积累长期关系的环境。没有社区，UP主也能产内容，但产不出"有人长期等他更新"的那种内容。</p>
+      </div>
+    </div>
+  </div>
+  <div class="culture-summary r4">
+    <p>三个加起来：<span class="hl">一群有创作能力的人，在一个能积累关系的地方，持续产出有深度的内容。</span></p>
+  </div>
+</section>
+
+<!-- Step3: 热点是文化显形 -->
+<section id="s3">
+  <div class="s3-quote r">平时文化是隐的，藏在日常内容里。<br>热点来了，<span class="em">文化集中爆发一次，被所有人看见</span>。</div>
+  <div class="s3-compare r2">
+    <div class="s3-box left">
+      <h4>渠道逻辑（错的）</h4>
+      <p>热点是外部的东西，B站去接住它的流量。运营的任务是把热点流量引到B站。<br><br>结果：做出来的东西抖音也能做、微博也能做，B站只是个渠道。</p>
+    </div>
+    <div class="s3-box right">
+      <h4>文化逻辑（对的）</h4>
+      <p>热点投进这个文化系统，激发反应，产出别人复制不了的文化产物。<br><br>诸神黄昏不是"接住了世界杯流量"——没有世界杯它也是优秀的人物志。世界杯只是给了它最大的舞台。</p>
+    </div>
+  </div>
+  <div class="s3-evidence r3">
+    <div class="evidence-pill">诸神黄昏 <span class="em">2600万</span></div>
+    <div class="evidence-pill">退钱哥历险记 <span class="em">1500万</span></div>
+    <div class="evidence-pill">DeepSeek解读 <span class="em">5.6亿</span></div>
+    <div class="evidence-pill">iPhone17评测 <span class="em">1588万</span></div>
+  </div>
+</section>
+
+<!-- Step4: 化学反应 -->
+<section id="s4">
+  <div class="s4-title r">热点投进社区，就是<span style="color:var(--gold)">反应物</span>投进反应炉</div>
+  <div class="reaction-vis">
+    <div class="rxn-flow">
+      <div class="rxn-node rxn-hot">🔥 热点<br><small style="font-size:0.7rem;color:#888">世界杯 / DeepSeek / 新品发布</small></div>
+      <div class="rxn-arrow">+</div>
+      <div class="rxn-node rxn-comm">社区反应炉<br><small>UP主 × 优质内容 × 社区关系</small></div>
+      <div class="rxn-arrow">→</div>
+      <div class="rxn-node rxn-product">不可复制的<br>文化产物</div>
+    </div>
+    <div class="rxn-vs r2">
+      <div class="rxn-vs-col others">
+        <h5>别的平台产出</h5>
+        <p>赛事资讯、热搜、直播带货、种草笔记<br><br>功能性的、可被替代的</p>
+      </div>
+      <div class="rxn-vs-col bili">
+        <h5>B站产出</h5>
+        <p>诸神黄昏、退钱哥历险记、论文级解读<br><br>只有这个文化系统才会发生的</p>
+      </div>
+    </div>
+  </div>
+  <div class="rxn-conclusion r3">
+    <p>换任何一个平台，这群人不在、这种回应方式不在、这种社区关系不在——<span class="hl">反应不会发生</span>。这就是化学反应的不可替代性。</p>
+  </div>
+</section>
+
+<!-- Step5: nudge -->
+<section id="s5">
+  <div class="s5-title r">运营是什么</div>
+  <div class="s5-sub r">催化剂，不是反应物</div>
+  <div class="nudge-flow">
+    <div class="nudge-node nudge-input">反应潜力<br><small style="font-size:0.7rem;color:#666;display:block;margin-top:3px">本来就在</small></div>
+    <div class="nudge-plus">+</div>
+    <div class="nudge-node nudge-catalyst">Nudge<br><small style="font-size:0.7rem;color:#9a8aaa;display:block;margin-top:3px">运营催化</small></div>
+    <div class="nudge-equals">=</div>
+    <div class="nudge-node nudge-output">反应充分发生<br><small style="font-size:0.7rem;color:#5a8aaa;display:block;margin-top:3px">文化产物</small></div>
+  </div>
+  <div class="nudge-principle">
+    <div class="principle-row">
+      <div class="principle-icon">🎯</div>
+      <div class="principle-body">
+        <h5>Right Object</h5>
+        <div class="key">不是所有热点都该nudge，不是所有UP主都是对的对象。<br>李治霖做世界杯<span class="em">对</span>，换一个没有足球叙事能力的UP主，再花钱反应也不发生。</div>
+      </div>
+    </div>
+    <div class="principle-row">
+      <div class="principle-icon">🧭</div>
+      <div class="principle-body">
+        <h5>Right Direction</h5>
+        <div class="key">nudge李治霖做11集诸神黄昏<span class="em">对</span>，nudge他做赛事快讯<span class="wrong">错</span>——把能做出不可替代内容的人，推成了做可替代内容。<br>方向错了，反应发生了，但<span class="em">产物平庸</span>。</div>
+      </div>
+    </div>
+  </div>
+  <div class="principle-bottom r4">
+    <p>nudge预设了一个前提：<span class="hl">反应的潜力本来就在，运营只是让它发生得更好</span>。<br>对象和方向不对，nudge再多也没用。判断这两个"right"，是运营的核心能力，不可标准化。</p>
+  </div>
+</section>
+
+<!-- Step6: 市场角色 -->
+<section id="s6">
+  <div class="s6-title r">市场做什么</div>
+  <div class="s6-sub r">放大反应产物，让它在外部世界被看见、被识别为"B站造的"</div>
+  <div class="market-flow">
+    <div class="mkt-node mkt-product">文化产物<br><small style="font-size:0.65rem;display:block;margin-top:2px">诸神黄昏 / 深度评测</small></div>
+    <div class="mkt-arrow">→</div>
+    <div class="mkt-node mkt-action">推到站外<br><small style="font-size:0.65rem;display:block;margin-top:2px">让"最特别的部分在B站"被感知</small></div>
+    <div class="mkt-arrow">→</div>
+    <div class="mkt-node mkt-result">文化显形<br><small style="font-size:0.65rem;display:block;margin-top:2px">外部认知 + 认同沉淀</small></div>
+  </div>
+  <div class="market-compare r3">
+    <div class="mkt-col wrong">
+      <h5>不该own的</h5>
+      <div class="metric">QV（搜索回流）</div>
+      <p>这是渠道逻辑——衡量"把外面的流量拽进来"。<br>一旦own这个指标，行为会被异化：去推容易引发搜索的东西（八卦、快讯），而不是真正有文化价值的产物。<br><br><strong style="color:#777">指标会反向腐蚀做功方向</strong></p>
+    </div>
+    <div class="mkt-col right">
+      <h5>该own的</h5>
+      <div class="metric">文化产物的外部影响力</div>
+      <p>被外部媒体引用（马宁60+央媒）、定义热点的讨论方式（黑神话从B站引爆）、让外部感知"这件事最特别的部分在B站"。<br><br><strong style="color:var(--blue)">放大文化力量，不是引流量</strong></p>
+    </div>
+  </div>
+</section>
+
+<!-- Step7: 北极星对齐 -->
+<section id="s7">
+  <div class="s7-title r">这和北极星怎么对齐</div>
+  <div class="s7-sub r">不是在数字和文化之间找平衡——是这个数字最难的部分，只能靠做对文化的事来完成</div>
+  <div class="formula-row">
+    <div class="f-cell scale">
+      <div class="fname">10s DAU</div>
+      <div class="fval">规模端</div>
+      <div class="fsrc">靠基础设施<br><span style="color:#666">分发/搜索/信号</span></div>
+    </div>
+    <div class="f-mult">×</div>
+    <div class="f-cell retain">
+      <div class="fname">LT30 净增</div>
+      <div class="fval">留存端</div>
+      <div class="fsrc"><span class="em">只能靠化学反应</span><br>沉浸 + 结友</div>
+    </div>
+    <div class="f-equals">=</div>
+    <div class="f-cell" style="background:#1f0d12;border:1px solid var(--pink);opacity:0;transform:scale(0.85)">
+      <div class="fname">DAU净增</div>
+      <div class="fval" style="color:var(--pink)">143.3万</div>
+      <div class="fsrc">北极星</div>
+    </div>
+  </div>
+  <div class="allocation">
+    <div class="alloc-row infra">
+      <div class="tag">基础设施</div>
+      <div class="desc">10s DAU 靠<span class="em">补齐接住端</span>——模型重建、加热恢复、信号系统。必要，但不是壁垒，补齐就行。</div>
+    </div>
+    <div class="alloc-row core">
+      <div class="tag">核心壁垒</div>
+      <div class="desc">LT30 净增 <span class="em">只能靠化学反应</span>——用户搞懂了、参与了、认识了人，自己回来。这是买不来的，是文化反应的真实产物。</div>
+    </div>
+    <div class="alloc-row core">
+      <div class="tag">运营交付</div>
+      <div class="desc">LT30 +0.164 的拆解：<span class="em">70% 供给侧改善</span>（系列化/直播/当事人/AIGC）+ 30% 品类结构调整。<br>本质上都是在nudge——让化学反应发生得更好、更充分。</div>
+    </div>
+  </div>
+  <div class="alloc-conclusion r4">
+    <p>世界杯已经验证：接住端是拼出来的（960条热搜），但DAU净增lt30做到<span class="hl">1250-1420万</span>，靠的是诸神黄昏、退钱哥这些反应产物带来的留存。<br>渠道逻辑看起来快，但LT30这个因子会把它全部吃掉。</p>
+  </div>
+</section>
+
+<!-- Step8: 收尾 -->
+<section id="s8" class="s8">
+  <div class="s8-quote r">热点不是B站的工具。<br>热点是<span class="em">B站文化显形的时刻</span>。</div>
+  <div class="s8-sub r2">运营做的是让文化在热点上爆发——不是接住流量，是让一群人的回应方式，被最大范围看见。<br>反应产物是别人复制不了的，留下来的是认同这种文化的人。</div>
+  <div class="s8-tagline r3">你热爱的事正在发生，而最懂的人就在B站</div>
+</section>
+
+<!-- 步进器 -->
+<div class="stepper">
+  <div class="dot active" onclick="go(0)"></div>
+  <div class="dot" onclick="go(1)"></div>
+  <div class="dot" onclick="go(2)"></div>
+  <div class="dot" onclick="go(3)"></div>
+  <div class="dot" onclick="go(4)"></div>
+  <div class="dot" onclick="go(5)"></div>
+  <div class="dot" onclick="go(6)"></div>
+  <div class="dot" onclick="go(7)"></div>
+</div>
+<div class="slabel">1 / 8</div>
+
+<script>
+const sections=document.querySelectorAll('section');
+const dots=document.querySelectorAll('.dot');
+const slabel=document.querySelector('.slabel');
+const titles=['文化公司','内在文化','文化显形','化学反应','运营催化','市场角色','北极星','愿景'];
+let current=0;
+
+function activate(i){
+  sections.forEach((s,idx)=>{
+    if(idx===i){
+      s.querySelectorAll('.r,.r2,.r3,.r4,.culture-layer,.rxn-node,.rxn-arrow,.nudge-node,.nudge-plus,.nudge-equals,.principle-row,.mkt-node,.mkt-arrow,.f-cell,.alloc-row').forEach(el=>el.classList.remove('active'));
+      void s.offsetHeight;
+      const els=s.querySelectorAll('.r,.culture-layer,.rxn-node,.rxn-arrow');
+      els.forEach(el=>el.classList.add('active'));
+      setTimeout(()=>s.querySelectorAll('.r2').forEach(el=>el.classList.add('active')),100);
+      setTimeout(()=>s.querySelectorAll('.rxn-arrow,.nudge-plus,.mkt-arrow').forEach(el=>el.classList.add('active')),300);
+      setTimeout(()=>s.querySelectorAll('.r3,.nudge-node,.principle-row,.f-cell,.alloc-row').forEach(el=>el.classList.add('active')),500);
+      setTimeout(()=>s.querySelectorAll('.r4,.nudge-equals,.mkt-arrow').forEach(el=>el.classList.add('active')),800);
+      // 逐个激活culture-layer
+      if(s.querySelector('.culture-stack')){
+        const layers=s.querySelectorAll('.culture-layer');
+        layers.forEach((l,idx)=>setTimeout(()=>l.classList.add('active'),200+idx*200));
+      }
+      // 逐个激活reaction node
+      if(s.querySelector('.reaction-vis')){
+        const nodes=s.querySelectorAll('.rxn-node');
+        nodes.forEach((n,idx)=>setTimeout(()=>n.classList.add('active'),200+idx*250));
+      }
+      // 逐个激活nudge node
+      if(s.querySelector('.nudge-flow')){
+        const nodes=s.querySelectorAll('.nudge-node');
+        nodes.forEach((n,idx)=>setTimeout(()=>n.classList.add('active'),200+idx*200));
+      }
+      // 逐个激活principle
+      if(s.querySelector('.nudge-principle')){
+        const rows=s.querySelectorAll('.principle-row');
+        rows.forEach((r,idx)=>setTimeout(()=>r.classList.add('active'),500+idx*200));
+      }
+      // 逐个激活market flow
+      if(s.querySelector('.market-flow')){
+        const nodes=s.querySelectorAll('.mkt-node');
+        nodes.forEach((n,idx)=>setTimeout(()=>n.classList.add('active'),200+idx*250));
+      }
+      // 逐个激活formula cell
+      if(s.querySelector('.formula-row')){
+        const cells=s.querySelectorAll('.f-cell');
+        cells.forEach((c,idx)=>setTimeout(()=>c.classList.add('active'),200+idx*300));
+      }
+      // 逐个激活alloc row
+      if(s.querySelector('.allocation')){
+        const rows=s.querySelectorAll('.alloc-row');
+        rows.forEach((r,idx)=>setTimeout(()=>r.classList.add('active'),700+idx*200));
+      }
+    }
+  });
+  dots.forEach((d,idx)=>d.classList.toggle('active',idx===i));
+  slabel.textContent=(i+1+' / 8 · '+titles[i]);
+}
+
+function go(i){
+  current=i;
+  sections[i].scrollIntoView({behavior:'smooth'});
+  activate(i);
+}
+
+const obs=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting && e.intersectionRatio>0.5){
+      const i=[...sections].indexOf(e.target);
+      if(i!==current){current=i;activate(i)}
+    }
+  })
+},{threshold:[0.5,0.7]});
+
+sections.forEach(s=>obs.observe(s));
+activate(0);
+</script>
+</body>
+</html>
