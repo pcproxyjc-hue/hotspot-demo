@@ -182,7 +182,33 @@ section{min-height:100vh;scroll-snap-align:start;display:flex;flex-direction:col
 .cat-step p{font-size:0.85rem;color:#999;line-height:1.7}
 .cat-arrow{text-align:center;color:#333;font-size:1.5rem;display:flex;align-items:center}
 
-/* ===== Step9: 爆款 ===== */
+/* ===== 三团队做功详解 ===== */
+.tactics-wrap{max-width:900px;width:100%;display:flex;gap:14px}
+.tactics-col{flex:1;display:flex;flex-direction:column;gap:10px}
+.tactics-head{padding:14px 16px;border-radius:12px;border:1px solid;text-align:center}
+.tactics-head h4{font-size:1rem;margin-bottom:2px}
+.tactics-head .own{font-size:0.7rem}
+.tactics-head .core{font-size:0.72rem;margin-top:4px;color:#888;line-height:1.4}
+.tactics-col.ops .tactics-head{border-color:var(--purple)66;background:linear-gradient(135deg,#15101f,#0e0a16)}
+.tactics-col.ops .tactics-head h4{color:var(--purple)}
+.tactics-col.ops .tactics-head .own{color:var(--purple)}
+.tactics-col.prod .tactics-head{border-color:var(--blue)66;background:linear-gradient(135deg,#0d1a24,#0a1419)}
+.tactics-col.prod .tactics-head h4{color:var(--blue)}
+.tactics-col.prod .tactics-head .own{color:var(--blue)}
+.tactics-col.algo .tactics-head{border-color:var(--gold)66;background:linear-gradient(135deg,#1a1408,#120e04)}
+.tactics-col.algo .tactics-head h4{color:var(--gold)}
+.tactics-col.algo .tactics-head .own{color:var(--gold)}
+.tactic-card{padding:12px 14px;border-radius:10px;background:var(--card);border:1px solid var(--border);opacity:0;transform:translateY(12px)}
+.tactic-card.active{opacity:1;transform:translateY(0);transition:all 0.4s cubic-bezier(0.16,1,0.3,1)}
+.tactic-card .t-name{font-size:0.85rem;font-weight:600;color:#fff;margin-bottom:3px}
+.tactic-card .t-desc{font-size:0.74rem;color:#999;line-height:1.5;margin-bottom:4px}
+.tactic-card .t-eg{font-size:0.7rem;color:#666;line-height:1.4}
+.tactic-card .t-eg .em{font-weight:600}
+.tactics-col.ops .tactic-card .t-eg .em{color:var(--purple)}
+.tactics-col.prod .tactic-card .t-eg .em{color:var(--blue)}
+.tactics-col.algo .tactic-card .t-eg .em{color:var(--gold)}
+
+/* ===== Step10: 爆款 ===== */
 .burst-grid{display:flex;gap:16px;max-width:700px;width:100%}
 .burst-card{flex:1;text-align:center;padding:28px 16px;border-radius:14px;background:var(--card);border:1px solid var(--border)}
 .burst-card .tier{font-size:0.8rem;color:#888;margin-bottom:8px}
@@ -242,6 +268,11 @@ section{min-height:100vh;scroll-snap-align:start;display:flex;flex-direction:col
   .burst-grid{flex-direction:column;gap:10px}
   .burst-card{padding:22px 14px}
   .split-grid{flex-direction:column}
+  .tactics-wrap{flex-direction:column}
+  .tactic-card{padding:10px 12px}
+  .tactic-card .t-name{font-size:0.8rem}
+  .tactic-card .t-desc{font-size:0.7rem}
+  .tactic-card .t-eg{font-size:0.66rem}
   #sankey{height:340px!important}
   .stepper{right:12px;bottom:12px}
   .slabel{right:28px;bottom:12px}
@@ -455,7 +486,129 @@ section{min-height:100vh;scroll-snap-align:start;display:flex;flex-direction:col
   </div>
 </section>
 
-<!-- Step9: 爆款目标 -->
+<!-- Step9: 三团队做功详解 -->
+<section id="s9-tactics">
+  <div class="title r">三团队具体做什么</div>
+  <div class="sub r2">运营nudge让反应发生 · 产品搭条件让反应被感知 · 算法是底层乘数让反应被看见</div>
+  <div class="tactics-wrap r3">
+    <!-- 运营 -->
+    <div class="tactics-col ops">
+      <div class="tactics-head">
+        <h4>运营</h4>
+        <div class="own">LT30 +0.164</div>
+        <div class="core">nudge · 催化反应</div>
+      </div>
+      <div class="tactic-card">
+        <div class="t-name">系列化</div>
+        <div class="t-desc">nudge UP主从做一条变做系列，锁定产能配合节奏分集释放</div>
+        <div class="t-eg">沉浸 · <span class="em">诸神黄昏11集2600万</span></div>
+      </div>
+      <div class="tactic-card">
+        <div class="t-name">直播</div>
+        <div class="t-desc">匹配适合直播的热点×UP主，同步在场，弹幕把看变一起经历</div>
+        <div class="t-eg">沉浸 · <span class="em">悲怆先知陪看10万+PCU</span></div>
+      </div>
+      <div class="tactic-card">
+        <div class="t-name">当事人</div>
+        <div class="t-desc">前置锁定当事人合作，推入驻和独家回应——反应的源头</div>
+        <div class="t-eg">结友 · <span class="em">马宁涨粉19万 / 夏奇拉8.5万</span></div>
+      </div>
+      <div class="tactic-card">
+        <div class="t-name">AIGC拓展</div>
+        <div class="t-desc">组织AIGC创作者+选题，让"不可能的画面"成B站独有内容</div>
+        <div class="t-eg">沉浸 · <span class="em">史蒂夫出征世界杯622万</span></div>
+      </div>
+      <div class="tactic-card">
+        <div class="t-name">品类两步法</div>
+        <div class="t-desc">季节性预估 → 留存效率微调。优化反应的"底物配比"</div>
+        <div class="t-eg">结构 · <span class="em">音乐LT30=0.65升占比，体育0.22控规模</span></div>
+      </div>
+      <div class="tactic-card">
+        <div class="t-name">S级攒局</div>
+        <div class="t-desc">锁定UP主产能、跨品类共创、分级运营——nudge最集中的体现</div>
+        <div class="t-eg">攒局 · <span class="em">世界杯230位UP主、19条500万爆款</span></div>
+      </div>
+    </div>
+    <!-- 产品 -->
+    <div class="tactics-col prod">
+      <div class="tactics-head">
+        <h4>产品</h4>
+        <div class="own">LT30 +0.082</div>
+        <div class="core">搭条件 · 让反应可感知</div>
+      </div>
+      <div class="tactic-card">
+        <div class="t-name">黄条 / 热点标</div>
+        <div class="t-desc">发现信号——"有件事正在热"，把不知道的用户拉进来</div>
+        <div class="t-eg">发现 · <span class="em">热点正在发生的信号</span></div>
+      </div>
+      <div class="tactic-card">
+        <div class="t-name">热议页面</div>
+        <div class="t-desc">聚合信号——"这件事有很多角度可看"。热点消费后"继续看"的路径</div>
+        <div class="t-eg">深入 · <span class="em">多角度内容聚合，让用户发现展开性</span></div>
+      </div>
+      <div class="tactic-card">
+        <div class="t-name">竞猜</div>
+        <div class="t-desc">参与信号——"还没结束，你可以参与"。把旁观者变参与者+回来的理由</div>
+        <div class="t-eg">参与 · <span class="em">H2累计UV≥1,000万，峰值≥300万</span></div>
+      </div>
+      <div class="tactic-card">
+        <div class="t-name">搜索承接优化</div>
+        <div class="t-desc">热点内容排序前置、热点卡点击率提升、相关性优化</div>
+        <div class="t-eg">承接 · <span class="em">用户搜了能马上看到</span></div>
+      </div>
+      <div class="tactic-card">
+        <div class="t-name">Push精细化</div>
+        <div class="t-desc">分人群/品类/时段 + 10秒钩子率优化</div>
+        <div class="t-eg">承接 · <span class="em">10s DAU 70.4万</span></div>
+      </div>
+      <div class="tactic-card">
+        <div class="t-name">三个信号一个意思</div>
+        <div class="t-desc">发现→深入→参与，对应连续消费的三个阶段</div>
+        <div class="t-eg">本质 · <span class="em">告诉用户"这里有连续剧，别走"</span></div>
+      </div>
+    </div>
+    <!-- 算法 -->
+    <div class="tactics-col algo">
+      <div class="tactics-head">
+        <h4>算法</h4>
+        <div class="own">LT30 +0.164</div>
+        <div class="core">底层乘数 · 让反应被看见</div>
+      </div>
+      <div class="tactic-card">
+        <div class="t-name">内容理解模型重建</div>
+        <div class="t-desc">Q2召回<20%的根因——算法识别不了什么是热点内容。这是第一优先级</div>
+        <div class="t-eg">基建 · <span class="em">8月标注→Q3准召双80→Q4例行化</span></div>
+      </div>
+      <div class="tactic-card">
+        <div class="t-name">加热恢复</div>
+        <div class="t-desc">Q2加热量同比-62%——优质热点内容推不出去</div>
+        <div class="t-eg">基建 · <span class="em">让更多优质内容被推出去</span></div>
+      </div>
+      <div class="tactic-card">
+        <div class="t-name">高留存加权</div>
+        <div class="t-desc">结合用户兴趣给高转化高留存内容加权，好内容优先推</div>
+        <div class="t-eg">策略 · <span class="em">保障点击率和10秒留存不跌</span></div>
+      </div>
+      <div class="tactic-card">
+        <div class="t-name">低留存追打</div>
+        <div class="t-desc">控规模减少留存稀释——不是不做，是控制规模别稀释大盘</div>
+        <div class="t-eg">策略 · <span class="em">低留存热点控量</span></div>
+      </div>
+      <div class="tactic-card">
+        <div class="t-name">兴趣加推</div>
+        <div class="t-desc">基于用户在热点中表现出的兴趣，追打该品类内容</div>
+        <div class="t-eg">结友 · <span class="em">让单热点兴趣延伸到品类沉淀</span></div>
+      </div>
+      <div class="tactic-card">
+        <div class="t-name">分发是乘数</div>
+        <div class="t-desc">乘数接近零，其他乘多少都没用——这是Q2问题的根</div>
+        <div class="t-eg">本质 · <span class="em">没有它，其他都白搭</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Step10: 爆款目标 -->
 <section id="s9">
   <div class="title r">爆款目标：让文化反应产物破圈</div>
   <div class="sub r2">稿件级定义 · 500万播放以上 = 爆款</div>
@@ -539,7 +692,7 @@ section{min-height:100vh;scroll-snap-align:start;display:flex;flex-direction:col
 <script>
 const sections=document.querySelectorAll('section');
 const total=sections.length;
-const titles=['文化公司','内在文化','文化显形','化学反应','运营催化','指标对齐','渠道拆解','留存拆解','爆款目标','全链路','分工','愿景'];
+const titles=['文化公司','内在文化','文化显形','化学反应','运营催化','指标对齐','渠道拆解','留存拆解','三团队做功','爆款目标','全链路','分工','愿景'];
 let current=0;
 
 // 生成步进器
@@ -651,6 +804,14 @@ const obs=new IntersectionObserver((entries)=>{
       // 桑基图
       if(e.target.querySelector('#sankey')){
         setTimeout(initSankey,300);
+      }
+      // 三团队做功卡片逐个激活（按列×行错开）
+      if(e.target.querySelector('.tactics-wrap')){
+        const cols=e.target.querySelectorAll('.tactics-col');
+        cols.forEach((col,ci)=>{
+          const cards=col.querySelectorAll('.tactic-card');
+          cards.forEach((card,ri)=>setTimeout(()=>card.classList.add('active'),400+ci*100+ri*120));
+        });
       }
       // 更新步进器
       dots.forEach((d,idx)=>d.classList.toggle('active',idx===i));
