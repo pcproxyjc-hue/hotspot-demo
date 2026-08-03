@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>和睿总聊热点</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--pink:#fb7299;--blue:#00aeec;--purple:#7b68ee;--gold:#e8c468;--green:#00ae6c;--red:#f25d43;--bg:#0d0d0d;--card:#161616;--border:#2a2a2a}
+html{scroll-snap-type:y mandatory;scroll-behavior:smooth;overflow-y:scroll;height:100vh}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;background:var(--bg);color:#e0e0e0}
+section{min-height:100vh;scroll-snap-align:start;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:48px 24px;position:relative}
+
+/* 动画 */
+.r{opacity:0;transform:translateY(30px);transition:all 0.7s cubic-bezier(0.16,1,0.3,1)}
+.r.active{opacity:1;transform:translateY(0)}
+.r2{opacity:0;transform:translateY(30px);transition:all 0.7s cubic-bezier(0.16,1,0.3,1) 0.25s}
+.r2.active{opacity:1;transform:translateY(0)}
+.r3{opacity:0;transform:translateY(30px);transition:all 0.7s cubic-bezier(0.16,1,0.3,1) 0.5s}
+.r3.active{opacity:1;transform:translateY(0)}
+.r4{opacity:0;transform:translateY(30px);transition:all 0.7s cubic-bezier(0.16,1,0.3,1) 0.75s}
+.r4.active{opacity:1;transform:translateY(0)}
+
+/* 步进器 */
+.stepper{position:fixed;right:20px;bottom:20px;z-index:100;display:flex;flex-direction:column;gap:7px}
+.dot{width:7px;height:7px;border-radius:50%;background:#333;transition:all 0.3s;cursor:pointer}
+.dot.active{background:var(--pink);transform:scale(1.5)}
+.slabel{position:fixed;right:36px;bottom:20px;color:#555;font-size:0.7rem;z-index:100;max-width:160px;text-align:right}
+.hint{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);color:#444;font-size:0.7rem;animation:b 2s infinite}
+@keyframes b{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(6px)}}
+
+/* 通用 */
+.eyebrow{font-size:0.75rem;color:var(--pink);text-transform:uppercase;letter-spacing:2px;margin-bottom:12px;font-weight:600}
+.title-lg{font-size:2rem;color:#fff;font-weight:700;margin-bottom:10px;text-align:center;line-height:1.3;max-width:720px}
+.title-md{font-size:1.5rem;color:#fff;font-weight:600;margin-bottom:8px;text-align:center}
+.sub{font-size:0.85rem;color:#666;margin-bottom:36px;text-align:center;max-width:640px}
+.body-text{font-size:0.95rem;color:#bbb;line-height:1.8;max-width:680px;margin-bottom:16px}
+.body-text .hl{color:var(--pink);font-weight:600}
+.body-text .hl-gold{color:var(--gold);font-weight:600}
+.body-text .hl-blue{color:var(--blue);font-weight:600}
+
+/* 数据卡片 */
+.stat-row{display:flex;gap:16px;max-width:760px;width:100%;margin-bottom:20px;flex-wrap:wrap;justify-content:center}
+.stat-card{padding:20px 24px;border-radius:14px;background:var(--card);border:1px solid var(--border);text-align:center;min-width:130px;flex:1}
+.stat-card .num{font-size:1.8rem;font-weight:700;line-height:1}
+.stat-card .label{font-size:0.75rem;color:#888;margin-top:6px}
+.stat-card .delta{font-size:0.7rem;margin-top:4px}
+.stat-card.pink .num{color:var(--pink)}
+.stat-card.blue .num{color:var(--blue)}
+.stat-card.gold .num{color:var(--gold)}
+.stat-card.green .num{color:var(--green)}
+.stat-card.red .num{color:var(--red)}
+.stat-card .delta.pos{color:var(--green)}
+.stat-card .delta.neg{color:var(--red)}
+
+/* 对比框 */
+.compare{display:flex;gap:0;max-width:720px;width:100%;margin:20px 0}
+.compare-col{flex:1;padding:24px 20px}
+.compare-col.left{background:#141414;border:1px solid #333;border-radius:14px 0 0 14px}
+.compare-col.right{background:linear-gradient(135deg,#1f0d12,#150a0e);border:1px solid var(--pink);border-left:none;border-radius:0 14px 14px 0}
+.compare-col h4{font-size:0.75rem;text-transform:uppercase;letter-spacing:1px;margin-bottom:12px}
+.compare-col.left h4{color:#555}
+.compare-col.right h4{color:var(--pink)}
+.compare-col p{font-size:0.85rem;line-height:1.7}
+.compare-col.left p{color:#666}
+.compare-col.right p{color:#ccc}
+
+/* 公式框 */
+.formula-box{background:#0a1520;border:1px solid var(--blue)44;border-radius:14px;padding:28px 32px;max-width:600px;text-align:center;margin:20px 0}
+.formula-line{font-size:1.2rem;color:#ccc;font-family:monospace;line-height:2}
+.formula-line .blue{color:var(--blue);font-weight:600}
+.formula-line .pink{color:var(--pink);font-weight:600}
+.formula-line .gold{color:var(--gold);font-weight:600}
+.formula-result{font-size:1.4rem;color:#fff;font-weight:700;margin-top:14px;padding-top:14px;border-top:1px solid var(--border)}
+
+/* 表格 */
+.d-table{width:100%;max-width:720px;border-collapse:collapse;margin:16px 0;font-size:0.82rem;background:var(--card);border-radius:10px;overflow:hidden;border:1px solid var(--border)}
+.d-table th{background:#1a1a1a;padding:10px 12px;text-align:center;font-weight:600;color:#888;border-bottom:1px solid var(--border);font-size:0.75rem}
+.d-table td{padding:10px 12px;text-align:center;border-bottom:1px solid #1a1a1a;color:#bbb}
+.d-table td:first-child{text-align:left;font-weight:500}
+.d-table .pos{color:var(--green);font-weight:600}
+.d-table .neg{color:var(--red);font-weight:600}
+.d-table .hl{color:var(--pink);font-weight:600}
+.d-table tr:last-child td{border-bottom:none}
+
+/* 标签条 */
+.tag-row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;max-width:700px;margin-top:16px}
+.tag{padding:6px 14px;border-radius:20px;font-size:0.75rem;background:var(--card);border:1px solid var(--border);color:#999}
+.tag .em{color:var(--gold);font-weight:600}
+
+/* 三栏 */
+.tri-grid{display:flex;gap:14px;max-width:860px;width:100%}
+.tri-col{flex:1;padding:24px 18px;border-radius:14px;border:1px solid;text-align:center}
+.tri-col.c1{border-color:var(--blue)44;background:#0d1a1822}
+.tri-col.c2{border-color:var(--purple)44;background:#15101f22}
+.tri-col.c3{border-color:var(--pink)44;background:#1f0d1222}
+.tri-col h4{font-size:1rem;color:#fff;margin-bottom:4px}
+.tri-col .role{font-size:0.7rem;margin-bottom:14px}
+.tri-col.c1 .role{color:var(--blue)}
+.tri-col.c2 .role{color:var(--purple)}
+.tri-col.c3 .role{color:var(--pink)}
+.tri-col p{font-size:0.8rem;color:#999;line-height:1.7}
+.tri-col .eg{font-size:0.72rem;color:#666;margin-top:10px;padding-top:10px;border-top:1px solid var(--border)}
+.tri-col .eg .em{font-weight:600}
+.tri-col.c1 .eg .em{color:var(--blue)}
+.tri-col.c2 .eg .em{color:var(--purple)}
+.tri-col.c3 .eg .em{color:var(--pink)}
+
+/* 渠道条形图 */
+.ch-row{display:flex;align-items:center;gap:10px;padding:8px 0}
+.ch-name{width:80px;font-size:0.8rem;color:#ccc;flex-shrink:0;text-align:right}
+.ch-bar-bg{flex:1;height:22px;background:#1c1c1c;border:1px solid #333;border-radius:5px;overflow:hidden}
+.ch-bar{height:100%;border-radius:4px;transition:width 1s cubic-bezier(0.16,1,0.3,1);width:0}
+.ch-bar.blue{background:linear-gradient(90deg,#00aeec,#00d4ff)}
+.ch-bar.gold{background:linear-gradient(90deg,#e8c468,#f0d683)}
+.ch-bar.gray{background:linear-gradient(90deg,#444,#555)}
+.ch-val{width:100px;font-size:0.78rem;color:#999;text-align:right;flex-shrink:0}
+
+/* 时间线 */
+.tl-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:760px;width:100%}
+.tl-item{display:flex;gap:10px;align-items:center;padding:8px 12px;background:var(--card);border:1px solid var(--border);border-radius:8px}
+.tl-date{font-size:0.7rem;color:#666;flex-shrink:0;width:60px}
+.tl-name{font-size:0.8rem;color:#ccc;flex:1}
+.tl-name.big{color:var(--pink);font-weight:600}
+.tl-dau{font-size:0.7rem;color:var(--blue);flex-shrink:0}
+
+/* 收尾 */
+.s-last{background:linear-gradient(180deg,#0d0d0d 0%,#15080d 100%)}
+.s-last-quote{font-size:1.8rem;color:#fff;font-weight:600;text-align:center;line-height:1.5;max-width:680px}
+.s-last-quote .em{color:var(--pink)}
+.s-last-sub{margin-top:24px;font-size:1rem;color:#888;text-align:center;max-width:560px;line-height:1.7}
+.s-last-tagline{margin-top:48px;padding:16px 36px;border-radius:30px;border:1px solid var(--pink);font-size:1.05rem;color:var(--pink);font-weight:500}
+
+/* 请睿总认可框 */
+.ask-box{max-width:680px;width:100%;background:linear-gradient(135deg,#1a1408,#120e04);border:1px solid var(--gold);border-radius:14px;padding:24px 28px;margin-top:20px}
+.ask-box h4{font-size:0.85rem;color:var(--gold);margin-bottom:14px;text-transform:uppercase;letter-spacing:1px}
+.ask-box ol{padding-left:18px}
+.ask-box li{font-size:0.85rem;color:#bbb;line-height:1.8;margin-bottom:10px}
+.ask-box li strong{color:#fff}
+
+/* 移动端 */
+@media (max-width:768px){
+  .title-lg{font-size:1.5rem}
+  .title-md{font-size:1.2rem}
+  .body-text{font-size:0.85rem}
+  .stat-card{min-width:100px;padding:14px 16px}
+  .stat-card .num{font-size:1.3rem}
+  .compare{flex-direction:column}
+  .compare-col.left{border-radius:14px 14px 0 0}
+  .compare-col.right{border-radius:0 0 14px 14px;border-left:1px solid var(--pink);border-top:none}
+  .tri-grid{flex-direction:column}
+  .tl-grid{grid-template-columns:1fr}
+  .formula-line{font-size:0.95rem}
+  .s-last-quote{font-size:1.3rem}
+  .stepper{right:12px;bottom:12px}
+  .slabel{right:28px;bottom:12px;max-width:120px}
+  .d-table{font-size:0.72rem}
+  .d-table th,.d-table td{padding:7px 8px}
+}
+</style>
+</head>
+<body>
+
+<!-- ========== Step1: 开篇 ========== -->
+<section id="s1">
+  <div class="eyebrow r">和睿总聊热点 · 2026年8月</div>
+  <div class="title-lg r2">热点不是B站的工具<br>是<span style="color:var(--pink)">B站文化显形的时刻</span></div>
+  <div class="body-text r3" style="text-align:center;margin-top:32px">
+    B站是一家文化公司。我们有一群用特定方式回应世界的人——他们看见一件事发生，会自发地解读、二创、争论。<br><br>
+    平时这种文化是隐的，藏在日常内容里。热点来了，它集中爆发一次，被所有人看见。<br><br>
+    <span class="hl">运营做的事，不是接住流量，是让这种文化反应在热点上充分发生。</span>
+  </div>
+  <div class="hint r4">↓</div>
+</section>
+
+<!-- ========== Step2: H1做了什么 ========== -->
+<section id="s2">
+  <div class="eyebrow r">上半年复盘</div>
+  <div class="title-md r">H1做成了一件事：规模跑通了</div>
+  <div class="sub r2">"热点能不能做大"——H1回答了：能</div>
+  <div class="stat-row r3">
+    <div class="stat-card pink"><div class="num">135个</div><div class="label">头部热点</div><div class="delta pos">+128%</div></div>
+    <div class="stat-card blue"><div class="num">4.38万/天</div><div class="label">PUGV供给</div><div class="delta pos">+136%</div></div>
+    <div class="stat-card gold"><div class="num">+34%</div><div class="label">10s DAU同比</div></div>
+  </div>
+  <div class="tag-row r3">
+    <div class="tag">美伊局势 <span class="em">942万 LT30</span></div>
+    <div class="tag">张雪机车 <span class="em">10万+PCU</span></div>
+    <div class="tag">NBA <span class="em">同比+300%</span></div>
+    <div class="tag">AI热点 <span class="em">行业讨论首发地</span></div>
+  </div>
+</section>
+
+<!-- ========== Step3: H1最大的发现 ========== -->
+<section id="s3">
+  <div class="eyebrow r">但H1也暴露了一个核心问题</div>
+  <div class="title-md r">我们在往漏水的桶里倒水</div>
+  <div class="sub r2">Q2目标100万，只完成81万——拆开看原因</div>
+  <div class="formula-box r3">
+    <div class="formula-line"><span class="blue">10s DAU +34.3%</span> → 贡献 <span class="blue">+32.7pp</span></div>
+    <div class="formula-line"><span class="pink">LT30净增 -8.3%</span> → 拖累 <span style="color:var(--red)">-10.1pp</span></div>
+    <div class="formula-result">最终只涨了 +22.6%</div>
+  </div>
+  <div class="body-text r3" style="text-align:center">
+    规模越做越大，但留存没跟上。倒得越来越快，桶没有变大。<br>
+    <span class="hl">H1的留存全靠运营手动做（系列追更、直播、签约），87个热点只能深度做5-10个，不可规模化。</span>
+  </div>
+  <div class="compare r4">
+    <div class="compare-col left">
+      <h4>H1的命题</h4>
+      <p>"热点能不能做大"<br>→ 回答了：能</p>
+    </div>
+    <div class="compare-col right">
+      <h4>H2的命题</h4>
+      <p>"热点做大之后用户为什么留下来"<br>→ 留存必须从运营的事变成三家的事</p>
+    </div>
+  </div>
+</section>
+
+<!-- ========== Step4: 世界杯验证了什么 ========== -->
+<section id="s4">
+  <div class="eyebrow r">世界杯是最好的验证</div>
+  <div class="title-md r">没有直播版权，B站做出了独特价值</div>
+  <div class="sub r2">规模指标受限于赛事时间和版权，但三个不依赖版权的指标全部超额</div>
+  <table class="d-table r3">
+    <tr><th>指标</th><th>目标</th><th>实际</th><th>完成</th></tr>
+    <tr><td>DAU净增-LT30</td><td>500万</td><td class="pos">1250-1420万（预估）</td><td class="pos">250%+</td></tr>
+    <tr><td>招商（含花火）</td><td>4000万</td><td class="pos">4159万</td><td class="pos">104%</td></tr>
+    <tr><td>OTT日均DAU</td><td>10万</td><td class="pos">11.1万</td><td class="pos">111%</td></tr>
+    <tr><td>移动端日均DAU</td><td>60万</td><td class="neg">30万</td><td class="neg">50%</td></tr>
+    <tr><td>点播日均VT</td><td>2.86亿</td><td class="neg">~1亿</td><td class="neg">35%</td></tr>
+  </table>
+  <div class="body-text r4" style="text-align:center">
+    <span class="hl-gold">规模端受限于赛事时间（凌晨）和版权限制，是客观环境。但留存、商业、OTT全部超额——证明B站做赛事不需要直播版权，靠的是内容深度和社区共创。</span>
+  </div>
+</section>
+
+<!-- ========== Step5: 世界杯内容链路 ========== -->
+<section id="s5">
+  <div class="eyebrow r">无版权条件下，我们怎么做的</div>
+  <div class="title-md r">一条完整的内容链路</div>
+  <div class="sub r2">从赛事到全站共创——这是别家结构性给不了的</div>
+  <div class="stat-row r3">
+    <div class="stat-card pink"><div class="num">230位</div><div class="label">参与UP主</div></div>
+    <div class="stat-card blue"><div class="num">2.2亿</div><div class="label">累计播放</div></div>
+    <div class="stat-card gold"><div class="num">19条</div><div class="label">500万播爆款</div></div>
+    <div class="stat-card green"><div class="num">30万</div><div class="label">UP主累计涨粉</div></div>
+  </div>
+  <div class="tri-grid r4">
+    <div class="tri-col c1">
+      <h4>人物叙事</h4>
+      <div class="role">沉浸</div>
+      <p>李治霖诸神黄昏系列11集，前置判断"球星热度＞赛事热度"</p>
+      <div class="eg"><span class="em">2600万播放</span>，C罗哈兰德破400万</div>
+    </div>
+    <div class="tri-col c2">
+      <h4>前方观赛</h4>
+      <div class="role">沉浸+结友</div>
+      <p>退钱哥历险记、北美纪实团，UP主一手体验弥补版权缺口</p>
+      <div class="eg">退钱哥系列<span class="em">1500万</span>，汉青<span class="em">1000万+</span></div>
+    </div>
+    <div class="tri-col c3">
+      <h4>AIGC + 跨品类</h4>
+      <div class="role">社区共创</div>
+      <p>用"不可能的画面"制造独家内容，十余个分区参与</p>
+      <div class="eg">非体育稿百万率是体育<span class="em">3倍</span>，Top100占<span class="em">54条</span></div>
+    </div>
+  </div>
+  <div class="body-text r4" style="text-align:center;margin-top:20px">
+    <span class="hl-gold">真正的破圈不靠体育区——靠的是把世界杯翻译成其他圈层能消费的内容。这件事只有B站的社区能做到。</span>
+  </div>
+</section>
+
+<!-- ========== Step6: 三个内涵 ========== -->
+<section id="s6">
+  <div class="eyebrow r">热点到底在满足用户什么</div>
+  <div class="title-md r">三个内涵：解惑 · 沉浸 · 结友</div>
+  <div class="sub r2">一个热点值不值得做，看能不能至少命中一个</div>
+  <div class="tri-grid r3">
+    <div class="tri-col c1">
+      <h4>解惑</h4>
+      <div class="role">起点</div>
+      <p>热点发生后用户带着问题来，B站给比别处更深的答案。不是快30秒知道结果，是看完之后真明白了。</p>
+      <div class="eg">DeepSeek全网<span class="em">5.6亿</span>播放，论文级解读</div>
+    </div>
+    <div class="tri-col c2">
+      <h4>沉浸</h4>
+      <div class="role">延续</div>
+      <p>搞懂一件事不是一次性动作。新进展、新角度、新玩法——用户搞懂第一层发现还有第二层，有理由追下去。</p>
+      <div class="eg">退钱哥历险记<span class="em">1500万</span>，用户追更</div>
+    </div>
+    <div class="tri-col c3">
+      <h4>结友</h4>
+      <div class="role">沉淀</div>
+      <p>沉浸中认识了带他看的人。弹幕放大了关系——几分钟完成信任建立。热点结束了不走，因为关注了人。</p>
+      <div class="eg">马宁涨粉<span class="em">19万</span>，夏奇拉<span class="em">8.5万</span></div>
+    </div>
+  </div>
+  <div class="body-text r4" style="text-align:center;margin-top:20px">
+    三个都跑通：来了（解惑）→ 发现还在展开（沉浸）→ 认识了人（结友）→ 热点结束了不走。<br>
+    <span class="hl">这是从"触达唤醒"变成"主动回访"。留存，就是这三个内涵跑通后的自然结果。</span>
+  </div>
+</section>
+
+<!-- ========== Step7: 化学反应 ========== -->
+<section id="s7">
+  <div class="eyebrow r">为什么只有B站能做到</div>
+  <div class="title-md r">热点投进社区，就是反应物投进反应炉</div>
+  <div class="sub r2">反应是自发的，运营是催化剂——不能制造反应，但能nudge它发生得更好</div>
+  <div class="compare r3">
+    <div class="compare-col left">
+      <h4>别的平台产出</h4>
+      <p>赛事资讯、热搜话题、直播带货、种草笔记<br><br>功能性的，可被替代——抖音不做了微博能接，微博不做了小红书能接。</p>
+    </div>
+    <div class="compare-col right">
+      <h4>B站产出</h4>
+      <p>诸神黄昏、退钱哥历险记、论文级DeepSeek解读<br><br>只有这个文化系统才会发生的。换任何平台，这群人不在、这种回应方式不在——<span style="color:var(--pink)">反应不会发生</span>。</p>
+    </div>
+  </div>
+  <div class="body-text r4" style="text-align:center">
+    运营做的事情：识别哪些热点能反应、nudge对的人（Right Object）、往对的方向推（Right Direction）、放大产物。<br>
+    <span class="hl-gold">李治霖的诸神黄昏是付费约稿——但反应能不能发生，取决于他本来就具备这种创作能力。运营是催化剂，不是反应物。</span>
+  </div>
+</section>
+
+<!-- ========== Step8: 大盘洞察 ========== -->
+<section id="s8">
+  <div class="eyebrow r">行业趋势也在验证这个方向</div>
+  <div class="title-md r">大盘见顶，时长红利还在，平台分工已固化</div>
+  <div class="stat-row r3">
+    <div class="stat-card blue"><div class="num">+1.4%</div><div class="label">全网用户增速</div><div class="delta" style="color:#888">接近天花板</div></div>
+    <div class="stat-card green"><div class="num">+9.3%</div><div class="label">人均时长增速</div><div class="delta pos">存量深耕</div></div>
+    <div class="stat-card gold"><div class="num">+85%</div><div class="label">AI原生App月活</div><div class="delta" style="color:#888">15个月翻3倍</div></div>
+  </div>
+  <div class="body-text r3" style="text-align:center">
+    用户总量见顶，增长只能靠存量深耕。<span class="hl">"拉新"时代结束，"留存"时代开始。</span><br>
+    而AI原生应用正在挤压所有平台的"解惑"环节——但<span class="hl-gold">沉浸和结友，AI打不进来</span>。<br>
+    这反过来验证了我们的方向：往AI替代不了的地方投入。
+  </div>
+</section>
+
+<!-- ========== Step9: Q4目标 ========== -->
+<section id="s9">
+  <div class="eyebrow r">下半年怎么做</div>
+  <div class="title-md r">Q4北极星：DAU净增-LT30 143.3万</div>
+  <div class="formula-box r3">
+    <div class="formula-line"><span class="blue">10s DAU 3,500万</span> × <span class="gold">LT30净增 1.23</span> / 30</div>
+    <div class="formula-result">= <span style="color:var(--pink)">143.3万</span> <span style="font-size:0.8rem;color:#888;font-weight:400">（vs 25Q4 65.3万，+119%）</span></div>
+  </div>
+  <div class="compare r4">
+    <div class="compare-col left">
+      <h4>规模因子 · 10s DAU</h4>
+      <p>靠基础设施——分发、搜索、信号。<br>必要，补齐就行。<br><br>B站接住端是短板（Q2模型召回<20%、加热-62%），但<span style="color:#888">这不是壁垒</span>。</p>
+    </div>
+    <div class="compare-col right">
+      <h4>留存因子 · LT30净增</h4>
+      <p>只能靠化学反应——用户搞懂了、参与了、认识了人，自己回来。<br><br><span style="color:var(--pink)">这是买不来的</span>，是文化反应的真实产物，也是这个业务的护城河。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ========== Step10: 三团队做功 ========== -->
+<section id="s10">
+  <div class="eyebrow r">留存必须从运营的事变成三家的事</div>
+  <div class="title-md r">H2核心变化：三家各自背LT30</div>
+  <div class="sub r2">运营 +0.164 · 产品 +0.082 · 算法 +0.164</div>
+  <table class="d-table r3">
+    <tr><th>团队</th><th>own什么</th><th>核心做功</th><th>LT30贡献</th></tr>
+    <tr><td class="hl">运营</td><td>nudge反应</td><td style="text-align:left;font-size:0.78rem">系列化/直播/当事人/AIGC + 品类结构调整</td><td class="pos">+0.164</td></tr>
+    <tr><td style="color:var(--blue)">产品</td><td>搭条件</td><td style="text-align:left;font-size:0.78rem">黄条热点标(发现) + 热议页(深入) + 竞猜(参与)</td><td class="pos">+0.082</td></tr>
+    <tr><td style="color:var(--gold)">算法</td><td>底层乘数</td><td style="text-align:left;font-size:0.78rem">内容理解模型重建 + 加热恢复 + 高留存加权/低留存追打</td><td class="pos">+0.164</td></tr>
+  </table>
+  <div class="body-text r4" style="text-align:center">
+    H1的留存全压在运营身上。Q2天马渠道LT30贡献<span style="color:var(--red)">-6pp</span>——这是分发效率问题，运营管不了。<br>
+    <span class="hl">这两件事不修，运营做什么都在和规模衰减做对抗。H2必须拆开。</span>
+  </div>
+</section>
+
+<!-- ========== Step11: S级热点 ========== -->
+<section id="s11">
+  <div class="eyebrow r">Q4 S级热点时间线</div>
+  <div class="title-md r">这些是nudge最集中的战场</div>
+  <div class="tl-grid r3">
+    <div class="tl-item"><div class="tl-date">8/20</div><div class="tl-name">黑神话钟馗</div><div class="tl-dau">1-1.5亿</div></div>
+    <div class="tl-item"><div class="tl-date">9月</div><div class="tl-name">苹果/华为发布会</div><div class="tl-dau">0.8-1.2亿</div></div>
+    <div class="tl-item"><div class="tl-date">9/25</div><div class="tl-name">中秋&国庆</div><div class="tl-dau">1.5-2亿</div></div>
+    <div class="tl-item"><div class="tl-date">10/15</div><div class="tl-name big">S16总决赛</div><div class="tl-dau">1.2-1.8亿</div></div>
+    <div class="tl-item"><div class="tl-date">10/29</div><div class="tl-name">影之刃零上线</div><div class="tl-dau">0.8-1.2亿</div></div>
+    <div class="tl-item"><div class="tl-date">11/19</div><div class="tl-name big">GTA6上线</div><div class="tl-dau">1.5-2亿</div></div>
+    <div class="tl-item"><div class="tl-date">11/10</div><div class="tl-name">珠海航展</div><div class="tl-dau">0.8-1.2亿</div></div>
+    <div class="tl-item"><div class="tl-date">12/31</div><div class="tl-name big">跨晚</div><div class="tl-dau">1.2-1.6亿</div></div>
+  </div>
+</section>
+
+<!-- ========== Step12: 请睿总认可 ========== -->
+<section id="s12">
+  <div class="eyebrow r">需要睿总拍板</div>
+  <div class="title-md r">三件事</div>
+  <div class="ask-box r3">
+    <h4>请睿总认可</h4>
+    <ol>
+      <li><strong>LT30三家拆法是否认可？</strong> 核心变化是把留存从"运营全背"拆成"运营背供给、产品背留存工具、算法背分发效率"。三家各自有可own的KR。</li>
+      <li><strong>产品/算法的KR能否绑定？</strong> 热议页Q3上线（@产品）、竞猜拓展多品类（@产品@运营）、天马LT从-6pp做到0pp（@算法）、内容理解模型9月上线（@算法@产品）——这是H2的关键路径，模型不上线，加热恢复和高留存加权都做不了。</li>
+      <li><strong>热点定位从"提频工具"调整为"文化显形的时刻"是否认可？</strong> 这决定了我们做功的方向——不是"接流量"，是"让文化反应发生"。市场和运营的分工也跟着调整：市场不own QV，own文化产物的外部影响力。</li>
+    </ol>
+  </div>
+</section>
+
+<!-- ========== Step13: 收尾 ========== -->
+<section id="s13" class="s-last">
+  <div class="s-last-quote r">H1证明了热点能把人拉来。<br>H2要证明<span class="em">热点能把人留住</span>。</div>
+  <div class="s-last-sub r2">不是靠Push戳一下来一天——是靠文化反应的真实产物，让认同这种文化的人自己回来。<br>反应产物是别人复制不了的，留下来的是认同。</div>
+  <div class="s-last-tagline r3">你热爱的事正在发生，而最懂的人就在B站</div>
+</section>
+
+<!-- 步进器 -->
+<div class="stepper" id="stepper"></div>
+<div class="slabel">1 / 13</div>
+
+<script>
+const sections=document.querySelectorAll('section');
+const total=sections.length;
+const titles=['开篇','H1复盘','H1问题','世界杯','内容链路','三个内涵','化学反应','大盘','Q4目标','三团队','S级热点','请认可','收尾'];
+let current=0;
+
+const st=document.getElementById('stepper');
+for(let i=0;i<total;i++){
+  const d=document.createElement('div');
+  d.className='dot'+(i===0?' active':'');
+  d.onclick=function(){sections[i].scrollIntoView({behavior:'smooth'})};
+  st.appendChild(d);
+}
+const dots=document.querySelectorAll('.dot');
+const slabel=document.querySelector('.slabel');
+
+const obs=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting && e.intersectionRatio>0.4){
+      const i=[...sections].indexOf(e.target);
+      if(i<0)return;
+      current=i;
+      e.target.querySelectorAll('.r,.r2,.r3,.r4').forEach(el=>el.classList.remove('active'));
+      void e.target.offsetHeight;
+      e.target.querySelectorAll('.r').forEach(el=>el.classList.add('active'));
+      setTimeout(()=>e.target.querySelectorAll('.r2').forEach(el=>el.classList.add('active')),100);
+      setTimeout(()=>e.target.querySelectorAll('.r3').forEach(el=>el.classList.add('active')),300);
+      setTimeout(()=>e.target.querySelectorAll('.r4').forEach(el=>el.classList.add('active')),600);
+      dots.forEach((d,idx)=>d.classList.toggle('active',idx===i));
+      slabel.textContent=(i+1)+' / '+total+' · '+titles[i];
+    }
+  })
+},{threshold:[0.4,0.6]});
+
+sections.forEach(s=>obs.observe(s));
+sections[0].querySelectorAll('.r,.r2,.r3,.r4').forEach(el=>el.classList.add('active'));
+slabel.textContent='1 / '+total+' · '+titles[0];
+</script>
+</body>
+</html>
