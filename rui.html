@@ -131,12 +131,13 @@ section{min-height:100vh;scroll-snap-align:start;display:flex;flex-direction:col
 .s-last-sub{margin-top:24px;font-size:1rem;color:#888;text-align:center;max-width:560px;line-height:1.7}
 .s-last-tagline{margin-top:48px;padding:16px 36px;border-radius:30px;border:1px solid var(--pink);font-size:1.05rem;color:var(--pink);font-weight:500}
 
-/* 请睿总认可框 */
-.ask-box{max-width:680px;width:100%;background:linear-gradient(135deg,#1a1408,#120e04);border:1px solid var(--gold);border-radius:14px;padding:24px 28px;margin-top:20px}
-.ask-box h4{font-size:0.85rem;color:var(--gold);margin-bottom:14px;text-transform:uppercase;letter-spacing:1px}
-.ask-box ol{padding-left:18px}
-.ask-box li{font-size:0.85rem;color:#bbb;line-height:1.8;margin-bottom:10px}
-.ask-box li strong{color:#fff}
+/* 主张横条 */
+.claim-bar{max-width:720px;width:100%;background:linear-gradient(135deg,#1a1408,#120e04);border:1px solid var(--gold);border-radius:12px;padding:14px 20px;margin-top:20px;display:flex;align-items:flex-start;gap:12px}
+.claim-bar .claim-icon{font-size:1rem;flex-shrink:0;line-height:1.6}
+.claim-bar .claim-body{flex:1}
+.claim-bar .claim-label{font-size:0.65rem;color:var(--gold);text-transform:uppercase;letter-spacing:1.5px;font-weight:600;margin-bottom:3px}
+.claim-bar .claim-text{font-size:0.82rem;color:#ccc;line-height:1.6}
+.claim-bar .claim-text strong{color:#fff}
 
 /* 移动端 */
 @media (max-width:768px){
@@ -170,7 +171,13 @@ section{min-height:100vh;scroll-snap-align:start;display:flex;flex-direction:col
     平时这种文化是隐的，藏在日常内容里。热点来了，它集中爆发一次，被所有人看见。<br><br>
     <span class="hl">运营做的事，不是接住流量，是让这种文化反应在热点上充分发生。</span>
   </div>
-  <div class="hint r4">↓</div>
+  <div class="claim-bar r4">
+    <div class="claim-icon">📌</div>
+    <div class="claim-body">
+      <div class="claim-label">主张 · 请睿总确认</div>
+      <div class="claim-text">热点定位从"提频工具"调整为<strong>"文化显形的时刻"</strong>。这决定了做功方向——不是接流量，是让文化反应发生。市场不own QV，own文化产物的外部影响力。</div>
+    </div>
+  </div>
 </section>
 
 <!-- ========== Step2: H1做了什么 ========== -->
@@ -374,6 +381,13 @@ section{min-height:100vh;scroll-snap-align:start;display:flex;flex-direction:col
     H1的留存全压在运营身上。Q2天马渠道LT30贡献<span style="color:var(--red)">-6pp</span>——这是分发效率问题，运营管不了。<br>
     <span class="hl">这两件事不修，运营做什么都在和规模衰减做对抗。H2必须拆开。</span>
   </div>
+  <div class="claim-bar r4">
+    <div class="claim-icon">📌</div>
+    <div class="claim-body">
+      <div class="claim-label">主张 · 请睿总确认</div>
+      <div class="claim-text">① <strong>LT30三家拆法</strong>：运营背供给、产品背留存工具、算法背分发效率，各own各的KR。<br>② <strong>产品/算法KR需绑定</strong>：热议页Q3上线、竞猜拓展多品类（@产品）；天马LT从-6pp做到0pp、内容理解模型9月上线（@算法）。<strong>模型不上线，加热恢复和高留存加权都做不了——这是H2关键路径。</strong></div>
+    </div>
+  </div>
 </section>
 
 <!-- ========== Step11: S级热点 ========== -->
@@ -392,22 +406,8 @@ section{min-height:100vh;scroll-snap-align:start;display:flex;flex-direction:col
   </div>
 </section>
 
-<!-- ========== Step12: 请睿总认可 ========== -->
-<section id="s12">
-  <div class="eyebrow r">需要睿总拍板</div>
-  <div class="title-md r">三件事</div>
-  <div class="ask-box r3">
-    <h4>请睿总认可</h4>
-    <ol>
-      <li><strong>LT30三家拆法是否认可？</strong> 核心变化是把留存从"运营全背"拆成"运营背供给、产品背留存工具、算法背分发效率"。三家各自有可own的KR。</li>
-      <li><strong>产品/算法的KR能否绑定？</strong> 热议页Q3上线（@产品）、竞猜拓展多品类（@产品@运营）、天马LT从-6pp做到0pp（@算法）、内容理解模型9月上线（@算法@产品）——这是H2的关键路径，模型不上线，加热恢复和高留存加权都做不了。</li>
-      <li><strong>热点定位从"提频工具"调整为"文化显形的时刻"是否认可？</strong> 这决定了我们做功的方向——不是"接流量"，是"让文化反应发生"。市场和运营的分工也跟着调整：市场不own QV，own文化产物的外部影响力。</li>
-    </ol>
-  </div>
-</section>
-
-<!-- ========== Step13: 收尾 ========== -->
-<section id="s13" class="s-last">
+<!-- ========== Step12: 收尾 ========== -->
+<section id="s12" class="s-last">
   <div class="s-last-quote r">H1证明了热点能把人拉来。<br>H2要证明<span class="em">热点能把人留住</span>。</div>
   <div class="s-last-sub r2">不是靠Push戳一下来一天——是靠文化反应的真实产物，让认同这种文化的人自己回来。<br>反应产物是别人复制不了的，留下来的是认同。</div>
   <div class="s-last-tagline r3">你热爱的事正在发生，而最懂的人就在B站</div>
@@ -415,12 +415,12 @@ section{min-height:100vh;scroll-snap-align:start;display:flex;flex-direction:col
 
 <!-- 步进器 -->
 <div class="stepper" id="stepper"></div>
-<div class="slabel">1 / 13</div>
+<div class="slabel">1 / 12</div>
 
 <script>
 const sections=document.querySelectorAll('section');
 const total=sections.length;
-const titles=['开篇','H1复盘','H1问题','世界杯','内容链路','三个内涵','化学反应','大盘','Q4目标','三团队','S级热点','请认可','收尾'];
+const titles=['开篇','H1复盘','H1问题','世界杯','内容链路','三个内涵','化学反应','大盘','Q4目标','三团队','S级热点','收尾'];
 let current=0;
 
 const st=document.getElementById('stepper');
