@@ -208,7 +208,24 @@ section{min-height:100vh;scroll-snap-align:start;display:flex;flex-direction:col
 .tactics-col.prod .tactic-card .t-eg .em{color:var(--blue)}
 .tactics-col.algo .tactic-card .t-eg .em{color:var(--gold)}
 
-/* ===== Step10: 爆款 ===== */
+/* ===== Step10: 代理指标 ===== */
+.proxy-wrap{max-width:820px;width:100%}
+.proxy-sec{margin-bottom:20px}
+.proxy-sec-title{font-size:0.8rem;color:#888;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:12px;padding-left:4px;border-left:3px solid var(--pink)}
+.proxy-row{display:flex;gap:14px;flex-wrap:wrap}
+.proxy-card{flex:1;min-width:130px;padding:18px 16px;border-radius:12px;background:var(--card);border:1px solid var(--border);text-align:center}
+.proxy-card .p-label{font-size:0.72rem;color:#888;margin-bottom:6px}
+.proxy-card .p-num{font-size:1.6rem;font-weight:700;line-height:1}
+.proxy-card .p-desc{font-size:0.7rem;color:#666;margin-top:6px;line-height:1.5}
+.proxy-card.pink .p-num{color:var(--pink)}
+.proxy-card.blue .p-num{color:var(--blue)}
+.proxy-card.gold .p-num{color:var(--gold)}
+.proxy-card.purple .p-num{color:var(--purple)}
+.proxy-conclusion{margin-top:8px;padding:14px 20px;border-radius:10px;background:#0d1a1822;border:1px solid var(--blue)33;text-align:center}
+.proxy-conclusion p{font-size:0.82rem;color:#999;line-height:1.7}
+.proxy-conclusion .hl{color:var(--blue);font-weight:600}
+
+/* ===== 桑基图 ===== */
 .burst-grid{display:flex;gap:16px;max-width:700px;width:100%}
 .burst-card{flex:1;text-align:center;padding:28px 16px;border-radius:14px;background:var(--card);border:1px solid var(--border)}
 .burst-card .tier{font-size:0.8rem;color:#888;margin-bottom:8px}
@@ -608,33 +625,36 @@ section{min-height:100vh;scroll-snap-align:start;display:flex;flex-direction:col
   </div>
 </section>
 
-<!-- Step10: 爆款目标 -->
+<!-- Step10: 反应产物的代理指标（爆款+市场） -->
 <section id="s9">
-  <div class="title r">爆款目标：让文化反应产物破圈</div>
-  <div class="sub r2">稿件级定义 · 500万播放以上 = 爆款</div>
-  <div class="burst-grid r3">
-    <div class="burst-card">
-      <div class="tier">500万播放</div>
-      <div class="num">40条</div>
-      <div class="from">反应产物破圈</div>
-      <div class="contrib">贡献LT30核心增量</div>
+  <div class="title r">怎么衡量文化反应产物的力量</div>
+  <div class="sub r2">北极星是最终结果，但这些代理指标衡量的是"反应产物本身有多大的能量"——站内破圈、站外扩散、外部认同</div>
+  <div class="proxy-wrap r3">
+    <!-- 站内破圈 -->
+    <div class="proxy-sec">
+      <div class="proxy-sec-title" style="border-color:var(--pink)">站内破圈 · @运营 own</div>
+      <div class="proxy-row">
+        <div class="proxy-card pink"><div class="p-label">500万播放稿件</div><div class="p-num">40条</div><div class="p-desc">反应产物破圈<br>贡献LT30核心增量</div></div>
+        <div class="proxy-card pink"><div class="p-label">100万播放稿件</div><div class="p-num">620条</div><div class="p-desc">+100% vs Q2<br>扩大反应覆盖面</div></div>
+        <div class="proxy-card pink"><div class="p-label">千万播放稿件</div><div class="p-num">32条</div><div class="p-desc">现象级文化产物<br>定义讨论方式</div></div>
+      </div>
     </div>
-    <div class="burst-card">
-      <div class="tier">100万播放</div>
-      <div class="num">620条</div>
-      <div class="from">+100% vs Q2</div>
-      <div class="contrib">扩大反应覆盖面</div>
+    <!-- 站外扩散 -->
+    <div class="proxy-sec">
+      <div class="proxy-sec-title" style="border-color:var(--blue)">站外扩散 · @市场 own</div>
+      <div class="proxy-row">
+        <div class="proxy-card blue"><div class="p-label">站外KOL转发</div><div class="p-num">≥100个</div><div class="p-desc">反应产物被站外KOL转发扩散<br>H2爆款产物级</div></div>
+        <div class="proxy-card blue"><div class="p-label">站外热搜</div><div class="p-num">≥30条</div><div class="p-desc">B站文化成果推上微博/抖音热搜<br>制造"真的火了"感知</div></div>
+        <div class="proxy-card blue"><div class="p-label">外部媒体引用</div><div class="p-num">观察值</div><div class="p-desc">如马宁60+央媒引用<br>权威背书放大</div></div>
+      </div>
     </div>
-    <div class="burst-card">
-      <div class="tier">世界杯参考</div>
-      <div class="num">15条</div>
-      <div class="from">500万播（12条独家）</div>
-      <div class="contrib">验证化学反应路径</div>
-    </div>
+  </div>
+  <div class="proxy-conclusion r4">
+    <p>这些指标不是"引流效果"——是<span class="hl">文化反应产物的能量度量</span>。<br>站内破圈说明产物本身有爆发力，站外扩散说明产物有不可替代的外部传播力。<br>两者叠加，就是B站文化在热点时刻显形后被多少人看见、认同、追更。</p>
   </div>
 </section>
 
-<!-- Step10: 桑基图 -->
+<!-- Step11: 桑基图 -->
 <section id="s10">
   <div class="title r">Q4增量全链路拆解</div>
   <div class="sub r2">统一量纲：DAU净增-LT30 万/天 · 左→右：北极星 → 规模/留存 → 渠道/团队 → 具体做功</div>
@@ -691,7 +711,7 @@ section{min-height:100vh;scroll-snap-align:start;display:flex;flex-direction:col
 <script>
 const sections=document.querySelectorAll('section');
 const total=sections.length;
-const titles=['文化公司','内在文化','文化显形','化学反应','运营催化','指标对齐','渠道拆解','留存拆解','三团队做功','爆款目标','全链路','分工','愿景'];
+const titles=['文化公司','内在文化','文化显形','化学反应','运营催化','指标对齐','渠道拆解','留存拆解','三团队做功','代理指标','全链路','分工','愿景'];
 let current=0;
 
 // 生成步进器
