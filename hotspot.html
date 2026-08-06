@@ -156,18 +156,18 @@ section{min-height:100vh;scroll-snap-align:start;display:flex;flex-direction:col
 .culture-summary p{font-size:0.9rem;color:#ccc;line-height:1.7}
 .culture-summary .hl{color:var(--gold);font-weight:600}
 
-/* nudge */
-.nudge-flow{display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:40px;flex-wrap:wrap;max-width:800px}
-.nudge-node{padding:14px 20px;border-radius:12px;font-size:0.85rem;font-weight:500;;text-align:center}
-.nudge-node.active{opacity:1;transform:scale(1);transition:all 0.5s cubic-bezier(0.16,1,0.3,1)}
-.nudge-input{background:#141414;border:1px solid #444;color:#888}
-.nudge-catalyst{background:linear-gradient(135deg,#1a1528,#120c1a);border:1px solid var(--purple);color:var(--purple);box-shadow:0 0 24px var(--purple)22}
-.nudge-output{background:linear-gradient(135deg,#112030,#0a1520);border:1px solid var(--blue);color:var(--blue)}
-.nudge-plus{color:#444;font-size:1.3rem;opacity:0}
-.nudge-plus.active{opacity:1;transition:opacity 0.3s 0.3s}
-.nudge-equals{color:#444;font-size:1.3rem;opacity:0}
-.nudge-equals.active{opacity:1;transition:opacity 0.3s 0.6s}
-.nudge-principle{max-width:680px;width:100%;display:flex;flex-direction:column;gap:12px}
+/* 推一把 */
+.推一把-flow{display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:40px;flex-wrap:wrap;max-width:800px}
+.推一把-node{padding:14px 20px;border-radius:12px;font-size:0.85rem;font-weight:500;;text-align:center}
+.推一把-node.active{opacity:1;transform:scale(1);transition:all 0.5s cubic-bezier(0.16,1,0.3,1)}
+.推一把-input{background:#141414;border:1px solid #444;color:#888}
+.推一把-catalyst{background:linear-gradient(135deg,#1a1528,#120c1a);border:1px solid var(--purple);color:var(--purple);box-shadow:0 0 24px var(--purple)22}
+.推一把-output{background:linear-gradient(135deg,#112030,#0a1520);border:1px solid var(--blue);color:var(--blue)}
+.推一把-plus{color:#444;font-size:1.3rem;opacity:0}
+.推一把-plus.active{opacity:1;transition:opacity 0.3s 0.3s}
+.推一把-equals{color:#444;font-size:1.3rem;opacity:0}
+.推一把-equals.active{opacity:1;transition:opacity 0.3s 0.6s}
+.推一把-principle{max-width:680px;width:100%;display:flex;flex-direction:column;gap:12px}
 .principle-row{display:flex;align-items:flex-start;gap:14px;padding:16px 22px;background:var(--card);border-radius:10px;border:1px solid var(--border);}
 .principle-row.active{opacity:1;transform:translateY(0);transition:all 0.5s cubic-bezier(0.16,1,0.3,1)}
 .principle-icon{font-size:1.1rem;flex-shrink:0;width:24px;text-align:center}
@@ -373,7 +373,7 @@ section{min-height:100vh;scroll-snap-align:start;display:flex;flex-direction:col
 <section id="s7">
   <div class="eyebrow r">为什么只有B站能做到</div>
   <div class="title-md r">热点投进社区，就是反应物投进反应炉</div>
-  <div class="sub r2">反应是自发的，运营是催化剂——不能制造反应，但能nudge它发生得更好</div>
+  <div class="sub r2">反应是自发的，运营是催化剂——不能制造反应，但能推一把它发生得更好</div>
   <div class="compare r3">
     <div class="compare-col left">
       <h4>别的平台产出</h4>
@@ -385,40 +385,40 @@ section{min-height:100vh;scroll-snap-align:start;display:flex;flex-direction:col
     </div>
   </div>
   <div class="body-text r4" style="text-align:center">
-    运营做的事情：识别哪些热点能反应、nudge对的人（Right Object）、往对的方向推（Right Direction）、放大产物。<br>
+    运营做的事情：识别哪些热点能反应、推一把对的人（对的对象）、往对的方向推（对的方向）、放大产物。<br>
     <span class="hl-gold">王骁Albert的美伊以冲突局势连续剧是约稿——但反应能不能发生，取决于他本来就具备这种创作能力。运营是催化剂，不是反应物。</span>
   </div>
 </section>
 
-<!-- ========== 运营是nudge ========== -->
-<section id="s7nudge">
+<!-- ========== 运营是推一把 ========== -->
+<section id="s7推一把">
   <div class="eyebrow r">运营是什么</div>
   <div class="title-md r">催化剂，不是反应物</div>
-  <div class="nudge-flow r3">
-    <div class="nudge-node nudge-input">反应潜力<br><small style="font-size:0.7rem;color:#666;display:block;margin-top:3px">本来就在</small></div>
-    <div class="nudge-plus">+</div>
-    <div class="nudge-node nudge-catalyst">Nudge<br><small style="font-size:0.7rem;color:#9a8aaa;display:block;margin-top:3px">运营催化</small></div>
-    <div class="nudge-equals">=</div>
-    <div class="nudge-node nudge-output">反应充分发生<br><small style="font-size:0.7rem;color:#5a8aaa;display:block;margin-top:3px">文化产物</small></div>
+  <div class="推一把-flow r3">
+    <div class="推一把-node 推一把-input">反应潜力<br><small style="font-size:0.7rem;color:#666;display:block;margin-top:3px">本来就在</small></div>
+    <div class="推一把-plus">+</div>
+    <div class="推一把-node 推一把-catalyst">推一把<br><small style="font-size:0.7rem;color:#9a8aaa;display:block;margin-top:3px">运营催化</small></div>
+    <div class="推一把-equals">=</div>
+    <div class="推一把-node 推一把-output">反应充分发生<br><small style="font-size:0.7rem;color:#5a8aaa;display:block;margin-top:3px">文化产物</small></div>
   </div>
-  <div class="nudge-principle r4">
+  <div class="推一把-principle r4">
     <div class="principle-row">
       <div class="principle-icon">🎯</div>
       <div class="principle-body">
-        <h5>Right Object</h5>
-        <div class="key">不是所有热点都该nudge，不是所有UP主都是对的对象。<br>王骁Albert做美伊以冲突局势连续剧<span class="em">对</span>，换一个没有叙事能力的UP主，再花钱反应也不发生。</div>
+        <h5>对的对象</h5>
+        <div class="key">不是所有热点都该推一把，不是所有UP主都是对的对象。<br>王骁Albert做美伊以冲突局势连续剧<span class="em">对</span>，换一个没有叙事能力的UP主，再花钱反应也不发生。</div>
       </div>
     </div>
     <div class="principle-row">
       <div class="principle-icon">🧭</div>
       <div class="principle-body">
-        <h5>Right Direction</h5>
-        <div class="key">nudge王骁Albert做美伊以冲突局势连续剧<span class="em">对</span>，nudge他做新闻快讯<span class="wrong">错</span>——把能做出不可替代内容的人，推成了做可替代内容。<br>方向错了，反应发生了，但<span class="em">产物平庸</span>。</div>
+        <h5>对的方向</h5>
+        <div class="key">推一把王骁Albert做美伊以冲突局势连续剧<span class="em">对</span>，推一把他做新闻快讯<span class="wrong">错</span>——把能做出不可替代内容的人，推成了做可替代内容。<br>方向错了，反应发生了，但<span class="em">产物平庸</span>。</div>
       </div>
     </div>
   </div>
   <div class="body-text r4" style="text-align:center;margin-top:20px">
-    nudge预设了一个前提：<span class="hl-gold">反应的潜力本来就在，运营只是让它发生得更好</span>。<br>对象和方向不对，nudge再多也没用。判断这两个"right"，是运营的核心能力，不可标准化。
+    推一把预设了一个前提：<span class="hl-gold">反应的潜力本来就在，运营只是让它发生得更好</span>。<br>对象和方向不对，推一把再多也没用。判断这两个"right"，是运营的核心能力，不可标准化。
   </div>
 </section>
 
@@ -462,15 +462,15 @@ section{min-height:100vh;scroll-snap-align:start;display:flex;flex-direction:col
 <section id="s10">
   <div class="eyebrow r">留存必须从运营的事变成三家的事</div>
   <div class="title-md r">三家各自背LT30，具体做什么</div>
-  <div class="sub r2">运营nudge让反应发生 · 产品搭条件让反应可感知 · 算法是底层乘数让反应被看见</div>
+  <div class="sub r2">运营推一把让反应发生 · 产品搭条件让反应可感知 · 算法是底层乘数让反应被看见</div>
   <div class="tactics-wrap r3">
     <div class="tactics-col ops">
       <div class="tactics-head">
         <h4>运营</h4>
         <div class="own">LT30 +0.164</div>
-        <div class="core">nudge · 催化反应</div>
+        <div class="core">推一把 · 催化反应</div>
       </div>
-      <div class="tactic-card"><div class="t-name">系列化</div><div class="t-desc">nudge UP主从做一条变做系列，锁定产能配合节奏</div><div class="t-eg">追看 · <span class="em">王骁Albert美伊以冲突局势连续剧</span></div></div>
+      <div class="tactic-card"><div class="t-name">系列化</div><div class="t-desc">推一把 UP主从做一条变做系列，锁定产能配合节奏</div><div class="t-eg">追看 · <span class="em">王骁Albert美伊以冲突局势连续剧</span></div></div>
       <div class="tactic-card"><div class="t-name">直播</div><div class="t-desc">匹配适合直播的热点×UP主，同步在场</div><div class="t-eg">追看 · <span class="em">悲怆先知陪看10万+PCU</span></div></div>
       <div class="tactic-card"><div class="t-name">当事人</div><div class="t-desc">前置锁定当事人合作，推入驻和独家回应</div><div class="t-eg">关注 · <span class="em">美伊局势引入专家持续发声</span></div></div>
       <div class="tactic-card"><div class="t-name">AIGC拓展</div><div class="t-desc">组织AIGC创作者+选题，制造B站独有内容</div><div class="t-eg">追看 · <span class="em">AI春晚千万播放</span></div></div>
@@ -575,7 +575,7 @@ section{min-height:100vh;scroll-snap-align:start;display:flex;flex-direction:col
 <script>
 const sections=document.querySelectorAll('section');
 const total=sections.length;
-const titles=['开篇','内在文化','H1复盘','H1问题','三个内涵','化学反应','运营nudge','大盘','Q4目标','三团队做功','代理指标','S级热点','收尾'];
+const titles=['开篇','内在文化','H1复盘','H1问题','三个内涵','化学反应','运营推一把','大盘','Q4目标','三团队做功','代理指标','S级热点','收尾'];
 let current=0;
 
 const st=document.getElementById('stepper');
