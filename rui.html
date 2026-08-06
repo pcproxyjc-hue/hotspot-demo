@@ -139,6 +139,86 @@ section{min-height:100vh;scroll-snap-align:start;display:flex;flex-direction:col
 .claim-bar .claim-text{font-size:0.82rem;color:#ccc;line-height:1.6}
 .claim-bar .claim-text strong{color:#fff}
 
+/* 内在文化 */
+.culture-stack{display:flex;flex-direction:column;gap:14px;max-width:640px;width:100%}
+.culture-layer{display:flex;align-items:center;gap:20px;padding:22px 26px;border-radius:14px;border:1px solid;opacity:0;transform:translateX(-20px)}
+.culture-layer.active{opacity:1;transform:translateX(0);transition:all 0.6s cubic-bezier(0.16,1,0.3,1)}
+.culture-layer.layer1{border-color:var(--pink)66;background:linear-gradient(135deg,#1f0d12,#150a0e)}
+.culture-layer.layer2{border-color:var(--blue)66;background:linear-gradient(135deg,#0d1a24,#0a1419)}
+.culture-layer.layer3{border-color:var(--purple)66;background:linear-gradient(135deg,#15101f,#0e0a16)}
+.cl-icon{font-size:1.8rem;flex-shrink:0}
+.cl-body h3{font-size:1rem;color:#fff;margin-bottom:4px}
+.cl-body .role{font-size:0.75rem;margin-bottom:6px}
+.culture-layer.layer1 .role{color:var(--pink)}
+.culture-layer.layer2 .role{color:var(--blue)}
+.culture-layer.layer3 .role{color:var(--purple)}
+.cl-body p{font-size:0.82rem;color:#999;line-height:1.6}
+.culture-summary{margin-top:28px;padding:18px 26px;border-radius:12px;background:var(--card);border:1px solid var(--border);max-width:640px;text-align:center}
+.culture-summary p{font-size:0.9rem;color:#ccc;line-height:1.7}
+.culture-summary .hl{color:var(--gold);font-weight:600}
+
+/* nudge */
+.nudge-flow{display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:40px;flex-wrap:wrap;max-width:800px}
+.nudge-node{padding:14px 20px;border-radius:12px;font-size:0.85rem;font-weight:500;opacity:0;transform:scale(0.85);text-align:center}
+.nudge-node.active{opacity:1;transform:scale(1);transition:all 0.5s cubic-bezier(0.16,1,0.3,1)}
+.nudge-input{background:#141414;border:1px solid #444;color:#888}
+.nudge-catalyst{background:linear-gradient(135deg,#1a1528,#120c1a);border:1px solid var(--purple);color:var(--purple);box-shadow:0 0 24px var(--purple)22}
+.nudge-output{background:linear-gradient(135deg,#112030,#0a1520);border:1px solid var(--blue);color:var(--blue)}
+.nudge-plus{color:#444;font-size:1.3rem;opacity:0}
+.nudge-plus.active{opacity:1;transition:opacity 0.3s 0.3s}
+.nudge-equals{color:#444;font-size:1.3rem;opacity:0}
+.nudge-equals.active{opacity:1;transition:opacity 0.3s 0.6s}
+.nudge-principle{max-width:680px;width:100%;display:flex;flex-direction:column;gap:12px}
+.principle-row{display:flex;align-items:flex-start;gap:14px;padding:16px 22px;background:var(--card);border-radius:10px;border:1px solid var(--border);opacity:0;transform:translateY(15px)}
+.principle-row.active{opacity:1;transform:translateY(0);transition:all 0.5s cubic-bezier(0.16,1,0.3,1)}
+.principle-icon{font-size:1.1rem;flex-shrink:0;width:24px;text-align:center}
+.principle-body h5{font-size:0.9rem;color:#fff;margin-bottom:4px}
+.principle-body .key{font-size:0.82rem;line-height:1.6}
+.principle-body .key .em{color:var(--purple);font-weight:600}
+.principle-body .key .wrong{color:#666;text-decoration:line-through}
+
+/* 三团队做功详解 */
+.tactics-wrap{max-width:900px;width:100%;display:flex;gap:14px}
+.tactics-col{flex:1;display:flex;flex-direction:column;gap:10px}
+.tactics-head{padding:14px 16px;border-radius:12px;border:1px solid;text-align:center}
+.tactics-head h4{font-size:1rem;margin-bottom:2px}
+.tactics-head .own{font-size:0.7rem}
+.tactics-head .core{font-size:0.72rem;margin-top:4px;color:#888;line-height:1.4}
+.tactics-col.ops .tactics-head{border-color:var(--purple)66;background:linear-gradient(135deg,#15101f,#0e0a16)}
+.tactics-col.ops .tactics-head h4{color:var(--purple)}
+.tactics-col.ops .tactics-head .own{color:var(--purple)}
+.tactics-col.prod .tactics-head{border-color:var(--blue)66;background:linear-gradient(135deg,#0d1a24,#0a1419)}
+.tactics-col.prod .tactics-head h4{color:var(--blue)}
+.tactics-col.prod .tactics-head .own{color:var(--blue)}
+.tactics-col.algo .tactics-head{border-color:var(--gold)66;background:linear-gradient(135deg,#1a1408,#120e04)}
+.tactics-col.algo .tactics-head h4{color:var(--gold)}
+.tactics-col.algo .tactics-head .own{color:var(--gold)}
+.tactic-card{padding:12px 14px;border-radius:10px;background:var(--card);border:1px solid var(--border);opacity:0;transform:translateY(12px)}
+.tactic-card.active{opacity:1;transform:translateY(0);transition:all 0.4s cubic-bezier(0.16,1,0.3,1)}
+.tactic-card .t-name{font-size:0.85rem;font-weight:600;color:#fff;margin-bottom:3px}
+.tactic-card .t-desc{font-size:0.74rem;color:#999;line-height:1.5;margin-bottom:4px}
+.tactic-card .t-eg{font-size:0.7rem;color:#666;line-height:1.4}
+.tactic-card .t-eg .em{font-weight:600}
+.tactics-col.ops .tactic-card .t-eg .em{color:var(--purple)}
+.tactics-col.prod .tactic-card .t-eg .em{color:var(--blue)}
+.tactics-col.algo .tactic-card .t-eg .em{color:var(--gold)}
+
+/* 代理指标 */
+.proxy-wrap{max-width:820px;width:100%}
+.proxy-sec{margin-bottom:20px}
+.proxy-sec-title{font-size:0.8rem;color:#888;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:12px;padding-left:4px;border-left:3px solid var(--pink)}
+.proxy-row{display:flex;gap:14px;flex-wrap:wrap}
+.proxy-card{flex:1;min-width:130px;padding:18px 16px;border-radius:12px;background:var(--card);border:1px solid var(--border);text-align:center}
+.proxy-card .p-label{font-size:0.72rem;color:#888;margin-bottom:6px}
+.proxy-card .p-num{font-size:1.6rem;font-weight:700;line-height:1}
+.proxy-card .p-desc{font-size:0.7rem;color:#666;margin-top:6px;line-height:1.5}
+.proxy-card.pink .p-num{color:var(--pink)}
+.proxy-card.blue .p-num{color:var(--blue)}
+.proxy-card.gold .p-num{color:var(--gold)}
+.proxy-conclusion{margin-top:8px;padding:14px 20px;border-radius:10px;background:#0d1a1822;border:1px solid var(--blue)33;text-align:center}
+.proxy-conclusion p{font-size:0.82rem;color:#999;line-height:1.7}
+.proxy-conclusion .hl{color:var(--blue);font-weight:600}
+
 /* 移动端 */
 @media (max-width:768px){
   .title-lg{font-size:1.5rem}
@@ -177,6 +257,41 @@ section{min-height:100vh;scroll-snap-align:start;display:flex;flex-direction:col
       <div class="claim-label">主张 · 需要确认</div>
       <div class="claim-text">热点定位从"提频工具"调整为<strong>"文化显形的时刻"</strong>。这决定了做功方向——不是接流量，是让文化反应发生。</div>
     </div>
+  </div>
+</section>
+
+<!-- ========== 内在文化 ========== -->
+<section id="s1b">
+  <div class="eyebrow r">B站的内在文化是什么</div>
+  <div class="title-md r2">三个要素，不是一个清单，是一个有结构的系统</div>
+  <div class="culture-stack r3">
+    <div class="culture-layer layer1">
+      <div class="cl-icon">🎬</div>
+      <div class="cl-body">
+        <h3>UP主</h3>
+        <div class="role">生产力</div>
+        <p>一群有创作能力的人，用特定方式回应世界。看见DeepSeek做论文级解读，看见世界杯做人物志——这种回应是本能，不是被指派。</p>
+      </div>
+    </div>
+    <div class="culture-layer layer2">
+      <div class="cl-icon">📹</div>
+      <div class="cl-body">
+        <h3>优质内容</h3>
+        <div class="role">产物</div>
+        <p>有深度、有人格、经得起反复看。诸神黄昏2600万播放、iPhone17评测1588万——这些东西是文化显形后的具体形态。</p>
+      </div>
+    </div>
+    <div class="culture-layer layer3">
+      <div class="cl-icon">🌱</div>
+      <div class="cl-body">
+        <h3>社区</h3>
+        <div class="role">土壤</div>
+        <p>让UP主愿意持续产出、让用户和UP主能积累长期关系的环境。没有社区，UP主也能产内容，但产不出"有人长期等他更新"的那种内容。</p>
+      </div>
+    </div>
+  </div>
+  <div class="culture-summary r4">
+    <p>三个加起来：<span class="hl">一群有创作能力的人，在一个能积累关系的地方，持续产出有深度的内容。</span></p>
   </div>
 </section>
 
@@ -276,6 +391,38 @@ section{min-height:100vh;scroll-snap-align:start;display:flex;flex-direction:col
   </div>
 </section>
 
+<!-- ========== 运营是nudge ========== -->
+<section id="s7nudge">
+  <div class="eyebrow r">运营是什么</div>
+  <div class="title-md r">催化剂，不是反应物</div>
+  <div class="nudge-flow r3">
+    <div class="nudge-node nudge-input">反应潜力<br><small style="font-size:0.7rem;color:#666;display:block;margin-top:3px">本来就在</small></div>
+    <div class="nudge-plus">+</div>
+    <div class="nudge-node nudge-catalyst">Nudge<br><small style="font-size:0.7rem;color:#9a8aaa;display:block;margin-top:3px">运营催化</small></div>
+    <div class="nudge-equals">=</div>
+    <div class="nudge-node nudge-output">反应充分发生<br><small style="font-size:0.7rem;color:#5a8aaa;display:block;margin-top:3px">文化产物</small></div>
+  </div>
+  <div class="nudge-principle r4">
+    <div class="principle-row">
+      <div class="principle-icon">🎯</div>
+      <div class="principle-body">
+        <h5>Right Object</h5>
+        <div class="key">不是所有热点都该nudge，不是所有UP主都是对的对象。<br>李治霖做世界杯<span class="em">对</span>，换一个没有足球叙事能力的UP主，再花钱反应也不发生。</div>
+      </div>
+    </div>
+    <div class="principle-row">
+      <div class="principle-icon">🧭</div>
+      <div class="principle-body">
+        <h5>Right Direction</h5>
+        <div class="key">nudge李治霖做11集诸神黄昏<span class="em">对</span>，nudge他做赛事快讯<span class="wrong">错</span>——把能做出不可替代内容的人，推成了做可替代内容。<br>方向错了，反应发生了，但<span class="em">产物平庸</span>。</div>
+      </div>
+    </div>
+  </div>
+  <div class="body-text r4" style="text-align:center;margin-top:20px">
+    nudge预设了一个前提：<span class="hl-gold">反应的潜力本来就在，运营只是让它发生得更好</span>。<br>对象和方向不对，nudge再多也没用。判断这两个"right"，是运营的核心能力，不可标准化。
+  </div>
+</section>
+
 <!-- ========== 世界杯验证：化学反应的真实案例 ========== -->
 <section id="s7a">
   <div class="eyebrow r">世界杯是最好的验证</div>
@@ -368,17 +515,45 @@ section{min-height:100vh;scroll-snap-align:start;display:flex;flex-direction:col
 <!-- ========== Step10: 三团队做功 ========== -->
 <section id="s10">
   <div class="eyebrow r">留存必须从运营的事变成三家的事</div>
-  <div class="title-md r">H2核心变化：三家各自背LT30</div>
-  <div class="sub r2">运营 +0.164 · 产品 +0.082 · 算法 +0.164</div>
-  <table class="d-table r3">
-    <tr><th>团队</th><th>own什么</th><th>核心做功</th><th>LT30贡献</th></tr>
-    <tr><td class="hl">运营</td><td>nudge反应</td><td style="text-align:left;font-size:0.78rem">系列化/直播/当事人/AIGC + 品类结构调整</td><td class="pos">+0.164</td></tr>
-    <tr><td style="color:var(--blue)">产品</td><td>搭条件</td><td style="text-align:left;font-size:0.78rem">黄条热点标(发现) + 热议页(深入) + 竞猜(参与)</td><td class="pos">+0.082</td></tr>
-    <tr><td style="color:var(--gold)">算法</td><td>底层乘数</td><td style="text-align:left;font-size:0.78rem">内容理解模型重建 + 加热恢复 + 高留存加权/低留存追打</td><td class="pos">+0.164</td></tr>
-  </table>
-  <div class="body-text r4" style="text-align:center">
-    H1的留存全压在运营身上。Q2天马渠道LT30贡献<span style="color:var(--red)">-6pp</span>——这是分发效率问题，运营管不了。<br>
-    <span class="hl">这两件事不修，运营做什么都在和规模衰减做对抗。H2必须拆开。</span>
+  <div class="title-md r">三家各自背LT30，具体做什么</div>
+  <div class="sub r2">运营nudge让反应发生 · 产品搭条件让反应可感知 · 算法是底层乘数让反应被看见</div>
+  <div class="tactics-wrap r3">
+    <div class="tactics-col ops">
+      <div class="tactics-head">
+        <h4>运营</h4>
+        <div class="own">LT30 +0.164</div>
+        <div class="core">nudge · 催化反应</div>
+      </div>
+      <div class="tactic-card"><div class="t-name">系列化</div><div class="t-desc">nudge UP主从做一条变做系列，锁定产能配合节奏</div><div class="t-eg">追看 · <span class="em">诸神黄昏11集2600万</span></div></div>
+      <div class="tactic-card"><div class="t-name">直播</div><div class="t-desc">匹配适合直播的热点×UP主，同步在场</div><div class="t-eg">追看 · <span class="em">悲怆先知陪看10万+PCU</span></div></div>
+      <div class="tactic-card"><div class="t-name">当事人</div><div class="t-desc">前置锁定当事人合作，推入驻和独家回应</div><div class="t-eg">关注 · <span class="em">马宁涨粉19万</span></div></div>
+      <div class="tactic-card"><div class="t-name">AIGC拓展</div><div class="t-desc">组织AIGC创作者+选题</div><div class="t-eg">追看 · <span class="em">史蒂夫出征世界杯622万</span></div></div>
+      <div class="tactic-card"><div class="t-name">品类两步法</div><div class="t-desc">季节性预估→留存效率微调</div><div class="t-eg">结构 · <span class="em">音乐LT30=0.65升占比</span></div></div>
+    </div>
+    <div class="tactics-col prod">
+      <div class="tactics-head">
+        <h4>产品</h4>
+        <div class="own">LT30 +0.082</div>
+        <div class="core">搭条件 · 让反应可感知</div>
+      </div>
+      <div class="tactic-card"><div class="t-name">黄条/热点标</div><div class="t-desc">发现信号——"有件事正在热"</div><div class="t-eg">发现 · <span class="em">热点正在发生的信号</span></div></div>
+      <div class="tactic-card"><div class="t-name">热议页面</div><div class="t-desc">聚合信号——"这件事有很多角度可看"</div><div class="t-eg">深入 · <span class="em">多角度聚合，发现展开性</span></div></div>
+      <div class="tactic-card"><div class="t-name">竞猜</div><div class="t-desc">参与信号——"还没结束，你可以参与"</div><div class="t-eg">参与 · <span class="em">H2累计UV≥1,000万</span></div></div>
+      <div class="tactic-card"><div class="t-name">搜索承接</div><div class="t-desc">热点内容排序前置、热点卡点击率</div><div class="t-eg">承接 · <span class="em">用户搜了能马上看到</span></div></div>
+      <div class="tactic-card"><div class="t-name">Push精细化</div><div class="t-desc">分人群/品类/时段+10秒钩子率</div><div class="t-eg">承接 · <span class="em">10s DAU 70万</span></div></div>
+    </div>
+    <div class="tactics-col algo">
+      <div class="tactics-head">
+        <h4>算法</h4>
+        <div class="own">LT30 +0.164</div>
+        <div class="core">底层乘数 · 让反应被看见</div>
+      </div>
+      <div class="tactic-card"><div class="t-name">内容理解模型重建</div><div class="t-desc">Q2召回<20%的根因——第一优先级</div><div class="t-eg">基建 · <span class="em">8月标注→Q3准召双80</span></div></div>
+      <div class="tactic-card"><div class="t-name">加热恢复</div><div class="t-desc">Q2加热量同比-62%的修复</div><div class="t-eg">基建 · <span class="em">让优质内容被推出去</span></div></div>
+      <div class="tactic-card"><div class="t-name">高留存加权</div><div class="t-desc">好内容优先推，保障点击率和留存</div><div class="t-eg">策略 · <span class="em">保障点击率和留存不跌</span></div></div>
+      <div class="tactic-card"><div class="t-name">低留存追打</div><div class="t-desc">控规模减少稀释</div><div class="t-eg">策略 · <span class="em">低留存热点控量</span></div></div>
+      <div class="tactic-card"><div class="t-name">兴趣加推</div><div class="t-desc">基于热点兴趣信号追打品类内容</div><div class="t-eg">关注 · <span class="em">单热点→品类沉淀</span></div></div>
+    </div>
   </div>
   <div class="claim-bar r4">
     <div class="claim-icon">📌</div>
@@ -386,6 +561,33 @@ section{min-height:100vh;scroll-snap-align:start;display:flex;flex-direction:col
       <div class="claim-label">主张 · 需要确认</div>
       <div class="claim-text">① <strong>LT30三家拆法</strong>：运营背供给、产品背留存工具、算法背分发效率，各own各的KR。<br>② <strong>产品/算法KR需绑定</strong>：热议页Q3上线、竞猜拓展多品类（@产品）；天马LT从-6pp做到0pp、内容理解模型9月上线（@算法）。<strong>模型不上线，加热恢复和高留存加权都做不了——这是H2关键路径。</strong></div>
     </div>
+  </div>
+</section>
+
+<!-- ========== 代理指标 ========== -->
+<section id="s10b">
+  <div class="eyebrow r">怎么衡量文化反应产物的力量</div>
+  <div class="title-md r">北极星是最终结果，代理指标衡量产物本身有多大能量</div>
+  <div class="proxy-wrap r3">
+    <div class="proxy-sec">
+      <div class="proxy-sec-title" style="border-color:var(--pink)">站内破圈 · @运营 own</div>
+      <div class="proxy-row">
+        <div class="proxy-card pink"><div class="p-label">500万播放稿件</div><div class="p-num">40条</div><div class="p-desc">反应产物破圈<br>贡献LT30核心增量</div></div>
+        <div class="proxy-card pink"><div class="p-label">100万播放稿件</div><div class="p-num">620条</div><div class="p-desc">+100% vs Q2<br>扩大反应覆盖面</div></div>
+        <div class="proxy-card pink"><div class="p-label">千万播放稿件</div><div class="p-num">32条</div><div class="p-desc">现象级文化产物</div></div>
+      </div>
+    </div>
+    <div class="proxy-sec">
+      <div class="proxy-sec-title" style="border-color:var(--blue)">站外扩散 · @市场 own</div>
+      <div class="proxy-row">
+        <div class="proxy-card blue"><div class="p-label">站外KOL转发</div><div class="p-num">≥100个</div><div class="p-desc">产物被站外KOL转发<br>H2爆款产物级</div></div>
+        <div class="proxy-card blue"><div class="p-label">站外热搜</div><div class="p-num">≥30条</div><div class="p-desc">B站成果推上微博/抖音<br>制造"真的火了"感知</div></div>
+        <div class="proxy-card blue"><div class="p-label">外部媒体引用</div><div class="p-num">观察值</div><div class="p-desc">如马宁60+央媒引用</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="proxy-conclusion r4">
+    <p>这些指标不是"引流效果"——是<span class="hl">文化反应产物的能量度量</span>。<br>站内破圈说明产物有爆发力，站外扩散说明产物有不可替代的外部传播力。</p>
   </div>
 </section>
 
@@ -422,12 +624,12 @@ section{min-height:100vh;scroll-snap-align:start;display:flex;flex-direction:col
 
 <!-- 步进器 -->
 <div class="stepper" id="stepper"></div>
-<div class="slabel">1 / 12</div>
+<div class="slabel">1 / 16</div>
 
 <script>
 const sections=document.querySelectorAll('section');
 const total=sections.length;
-const titles=['开篇','H1复盘','H1问题','三个内涵','化学反应','世界杯验证','内容链路','大盘','Q4目标','三团队','S级热点','收尾'];
+const titles=['开篇','内在文化','H1复盘','H1问题','三个内涵','化学反应','运营nudge','世界杯验证','内容链路','大盘','Q4目标','三团队做功','代理指标','S级热点','收尾'];
 let current=0;
 
 const st=document.getElementById('stepper');
