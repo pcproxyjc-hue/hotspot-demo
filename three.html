@@ -3,241 +3,257 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>热点业务下半年 · 三件事</title>
+<title>热点业务 · 下半年结构图</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-:root{--pink:#fb7299;--blue:#00aeec;--gold:#e8c468;--purple:#7b68ee;--bg:#0d0d0d;--card:#161616;--border:#2a2a2a}
-body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;background:var(--bg);color:#e0e0e0;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:32px 16px 48px}
+:root{--pink:#fb7299;--blue:#00aeec;--gold:#e8c468;--bg:#0d0d0d;--card:#161616;--border:#2a2a2a;--dim:#666;--text:#ddd}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;background:var(--bg);color:var(--text);min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:28px 14px 40px}
 
-.header{text-align:center;margin-bottom:28px}
-.header h1{font-size:1.9rem;color:#fff;font-weight:700;margin-bottom:8px;letter-spacing:-0.5px}
-.subtitle{font-size:1rem;margin-bottom:4px}
-.subtitle .root{color:var(--blue)}.subtitle .trunk{color:var(--pink)}.subtitle .flower{color:var(--gold)}
-.header .one-liner{font-size:0.82rem;color:#777;margin-top:8px}
+/* ===== 标题 ===== */
+.hd{text-align:center;margin-bottom:18px}
+.hd h1{font-size:1.5rem;color:#fff;font-weight:700;letter-spacing:1px}
+.hd .sub{font-size:0.8rem;color:var(--dim);margin-top:5px;letter-spacing:2px}
+.hd .sub b{font-weight:600}
+.hd .sub .c-root{color:var(--blue)}.hd .sub .c-trunk{color:var(--pink)}.hd .sub .c-flower{color:var(--gold)}
 
-.wrap{width:100%;max-width:960px;display:flex;flex-direction:column;gap:0;align-items:stretch}
+/* ===== 北极星横幅 ===== */
+.north{width:100%;max-width:860px;display:flex;justify-content:space-between;align-items:center;padding:10px 22px;border:1px solid var(--pink)55;border-radius:12px;background:linear-gradient(90deg,#1a0d12,#0f070a);margin-bottom:22px}
+.north .label{font-size:0.68rem;color:#999;letter-spacing:3px}
+.north .val{font-size:1.25rem;font-weight:700;color:#fff}
+.north .val em{font-style:normal;color:var(--pink)}
+.north .formula{font-size:0.7rem;color:#888}
 
-/* ===== 层级通用 ===== */
-.layer{border-radius:16px;padding:22px 26px;position:relative;border:1px solid}
-.layer-title-row{display:flex;align-items:baseline;gap:14px;margin-bottom:14px;flex-wrap:wrap}
-.layer-num{font-size:0.72rem;font-weight:700;padding:3px 10px;border-radius:20px;letter-spacing:1px}
-.layer h2{font-size:1.25rem;color:#fff;font-weight:700}
-.layer .tagline{font-size:0.78rem;color:#999}
-.body-grid{display:flex;gap:18px;flex-wrap:wrap}
-.col{flex:1;min-width:220px}
-.col h4{font-size:0.78rem;margin-bottom:10px;letter-spacing:1px;text-transform:uppercase}
-.chain{display:flex;flex-direction:column;gap:6px}
-.chain-item{font-size:0.8rem;color:#ccc;padding:8px 12px;background:rgba(255,255,255,0.03);border-radius:8px;border-left:2px solid;position:relative}
-.chain-arrow{color:#555;font-size:0.7rem;text-align:center;line-height:0.6}
-.metric-row{display:flex;gap:10px;flex-wrap:wrap}
-.metric{padding:10px 14px;border-radius:10px;background:rgba(255,255,255,0.03);flex:1;min-width:120px;text-align:center}
-.metric .m-num{font-size:1.15rem;font-weight:700;line-height:1.2}
-.metric .m-label{font-size:0.68rem;color:#888;margin-top:3px}
+/* ===== 画布 ===== */
+.canvas{width:100%;max-width:860px}
 
-/* ===== 花（竞猜）置顶 ===== */
-.flower{border-color:var(--gold)88;background:linear-gradient(160deg,#1f1806,#141004 70%);margin-bottom:34px}
-.flower .layer-num{background:var(--gold)22;color:var(--gold);border:1px solid var(--gold)55}
-.flower h2 .hl{color:var(--gold)}
-.flower .col h4{color:var(--gold)}
-.flower .chain-item{border-left-color:var(--gold)}
-.flower .metric .m-num{color:var(--gold)}
-.x-badge{font-size:0.72rem;color:var(--gold);border:1px dashed var(--gold)77;padding:4px 12px;border-radius:16px;letter-spacing:2px}
+/* ===== 层 ===== */
+.layer{border-radius:14px;border:1px solid;padding:16px 20px 18px;position:relative}
+.layer-head{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.layer-ico{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.95rem;flex-shrink:0}
+.layer-name{font-size:1.05rem;font-weight:700;color:#fff}
+.layer-role{font-size:0.72rem;padding:2px 10px;border-radius:12px;letter-spacing:1px}
+.layer-q{margin-left:auto;font-size:0.68rem;color:#888}
 
-/* ===== 干（阵地）中间 ===== */
-.trunk{border-color:var(--pink)77;background:linear-gradient(160deg,#1d0a10,#14070b 70%);margin-bottom:34px}
-.trunk .layer-num{background:var(--pink)22;color:var(--pink);border:1px solid var(--pink)55}
-.trunk h2 .hl{color:var(--pink)}
-.trunk .col h4{color:var(--pink)}
-.trunk .chain-item{border-left-color:var(--pink)}
-.surfaces{display:flex;gap:8px;flex-wrap:wrap}
-.surface{font-size:0.76rem;color:#ddd;padding:7px 13px;background:rgba(251,114,153,0.08);border:1px solid var(--pink)33;border-radius:8px}
-.mind{font-size:0.9rem;color:#eee;padding:14px 18px;border-radius:10px;background:rgba(251,114,153,0.06);border:1px dashed var(--pink)44;line-height:1.7}
-.mind .hl{color:var(--pink);font-weight:600}
+/* 节点流 */
+.flow{display:flex;align-items:stretch;gap:0;flex-wrap:nowrap}
+.node{flex:1;min-width:0;border-radius:9px;padding:9px 6px;text-align:center;position:relative;background:rgba(255,255,255,0.04);border:1px solid}
+.node .n-t{font-size:0.78rem;color:#fff;font-weight:600;line-height:1.3}
+.node .n-d{font-size:0.62rem;color:#999;margin-top:3px;line-height:1.35}
+.arr{display:flex;align-items:center;justify-content:center;color:#555;font-size:0.85rem;padding:0 3px;flex-shrink:0;min-width:18px}
 
-/* ===== 根（留存）底部 ===== */
-.root{border-color:var(--blue)77;background:linear-gradient(160deg,#0a1826,#071019 70%)}
-.root .layer-num{background:var(--blue)22;color:var(--blue);border:1px solid var(--blue)55}
-.root h2 .hl{color:var(--blue)}
-.root .col h4{color:var(--blue)}
-.root .chain-item{border-left-color:var(--blue)}
-.root .metric .m-num{color:var(--blue)}
+/* ===== 三个层配色 ===== */
+/* 花 */
+.f-flower{border-color:var(--gold)77;background:linear-gradient(165deg,#1e1705,#131004 75%)}
+.f-flower .layer-ico{background:var(--gold)22;border:1px solid var(--gold)66}
+.f-flower .layer-role{background:var(--gold)1c;color:var(--gold);border:1px solid var(--gold)44}
+.f-flower .node{border-color:var(--gold)44}
+.f-flower .arr{color:var(--gold)88}
+/* 干 */
+.f-trunk{border-color:var(--pink)66;background:linear-gradient(165deg,#1c0a10,#130609 75%)}
+.f-trunk .layer-ico{background:var(--pink)22;border:1px solid var(--pink)66}
+.f-trunk .layer-role{background:var(--pink)1c;color:var(--pink);border:1px solid var(--pink)44}
+.f-trunk .node{border-color:var(--pink)44}
+.f-trunk .arr{color:var(--pink)88}
+/* 根 */
+.f-root{border-color:var(--blue)66;background:linear-gradient(165deg,#0a1724,#060e17 75%)}
+.f-root .layer-ico{background:var(--blue)22;border:1px solid var(--blue)66}
+.f-root .layer-role{background:var(--blue)1c;color:var(--blue);border:1px solid var(--blue)44}
+.f-root .node{border-color:var(--blue)44}
+.f-root .arr{color:var(--blue)88}
 
-/* ===== 连接箭头 ===== */
-.connector{display:flex;justify-content:center;align-items:center;padding:0;height:34px;margin:-34px 0;position:relative;z-index:2;pointer-events:none}
-.connector-inner{display:flex;flex-direction:column;align-items:center;gap:2px}
-.connector .arrow-up{color:#555;font-size:1.1rem;line-height:1}
-.connector .rel{font-size:0.68rem;color:#888;background:var(--bg);padding:3px 12px;border-radius:12px;border:1px solid var(--border);white-space:nowrap}
+/* ===== 层间关系 ===== */
+.link{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:2px 0}
+.link .lbl{font-size:0.64rem;color:#888;background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:3px 10px;text-align:center;white-space:nowrap;justify-self:center}
+.link .stem{height:1px;background:linear-gradient(90deg,transparent,#3a3a3a)}
+.link.up .stem{background:linear-gradient(90deg,#3a3a3a,transparent)}
+.link .grp{display:flex;flex-direction:column;align-items:center;line-height:1}
+.link .a-up{color:#4a4a4a;font-size:0.8rem}
+.link .a-dn{color:#4a4a4a;font-size:0.8rem;margin-top:2px}
+
+/* ===== 花层特有：双流 + 机理 ===== */
+.dual{display:grid;grid-template-columns:1.15fr 1fr;gap:14px}
+.dual .col-t{font-size:0.66rem;letter-spacing:2px;color:#888;margin-bottom:8px}
+.window{display:flex;flex-direction:column;gap:6px}
+.win-item{display:flex;align-items:center;gap:8px;font-size:0.72rem;color:#ddd;padding:6px 10px;background:rgba(232,196,104,0.06);border:1px dashed var(--gold)44;border-radius:8px}
+.win-item .d{font-size:0.62rem;color:var(--gold);font-weight:600;min-width:52px}
+
+/* ===== 干层：用户路径大流 ===== */
+.path-note{margin-top:10px;font-size:0.62rem;color:#888;text-align:center;letter-spacing:1px}
+
+/* ===== 根层：链路 + 目标 ===== */
+.root-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:14px;align-items:start}
+.lt-bars{display:flex;gap:5px;margin-top:8px}
+.lt-bar{flex:1;text-align:center;padding:6px 2px;border-radius:7px;background:rgba(0,174,236,0.08);border:1px solid var(--blue)33}
+.lt-bar .v{font-size:0.68rem;color:var(--blue);font-weight:700}
+.lt-bar .t{font-size:0.56rem;color:#888;margin-top:2px}
 
 /* ===== 时间轴 ===== */
-.timeline{margin-top:36px;width:100%}
-.timeline h3{font-size:0.85rem;color:#888;letter-spacing:2px;margin-bottom:16px;text-align:center;text-transform:uppercase}
-.tl-track{display:flex;gap:10px}
-.tl-node{flex:1;padding:14px 12px;background:var(--card);border:1px solid var(--border);border-radius:12px;text-align:center;position:relative}
-.tl-node .t-time{font-size:0.72rem;color:#666;margin-bottom:6px;letter-spacing:1px}
-.tl-node .t-event{font-size:0.8rem;color:#ddd;line-height:1.5}
-.tl-node.hot{border-color:var(--gold)66}
-.tl-node.hot .t-event{color:var(--gold)}
-.tl-node .t-cat{display:block;font-size:0.64rem;color:#777;margin-top:4px}
+.tl{margin-top:24px}
+.tl-t{font-size:0.68rem;color:#888;letter-spacing:3px;text-align:center;margin-bottom:10px}
+.tl-track{display:flex;gap:6px}
+.tl-seg{flex:1;position:relative;padding:9px 4px;border-radius:9px;background:var(--card);border:1px solid var(--border);text-align:center}
+.tl-seg::after{content:"";position:absolute;right:-7px;top:50%;transform:translateY(-50%);color:#444;font-size:0.6rem}
+.tl-seg:last-child::after{display:none}
+.tl-seg .tt{font-size:0.62rem;color:var(--dim);letter-spacing:1px}
+.tl-seg .te{font-size:0.68rem;color:#ddd;margin-top:3px;line-height:1.4;font-weight:600}
+.tl-seg .tc{font-size:0.56rem;color:#777;margin-top:2px}
+.tl-seg.s-root{border-color:var(--blue)55}.tl-seg.s-root .te{color:var(--blue)}
+.tl-seg.s-trunk{border-color:var(--pink)55}.tl-seg.s-trunk .te{color:var(--pink)}
+.tl-seg.s-flower{border-color:var(--gold)66;background:linear-gradient(165deg,#1c1504,#12100a)}.tl-seg.s-flower .te{color:var(--gold)}
 
-/* ===== 底部北极星 ===== */
-.north{margin-top:32px;width:100%;text-align:center;padding:20px;border-radius:14px;background:linear-gradient(135deg,#1a0d12,#0f070a);border:1px solid var(--pink)44}
-.north .n-label{font-size:0.72rem;color:#999;letter-spacing:2px;margin-bottom:6px}
-.north .n-main{font-size:1.5rem;font-weight:700;color:#fff}
-.north .n-main .num{color:var(--pink)}
-.north .n-sub{font-size:0.75rem;color:#888;margin-top:6px}
+/* ===== 循环注脚 ===== */
+.loop{margin-top:16px;font-size:0.66rem;color:#777;text-align:center;letter-spacing:0.5px}
+.loop b{color:#aaa;font-weight:600}
 
-@media (max-width:768px){
-  .header h1{font-size:1.4rem}
-  .layer{padding:16px 14px}
-  .layer h2{font-size:1.05rem}
-  .body-grid{flex-direction:column}
-  .tl-track{flex-direction:column}
-  .connector .rel{font-size:0.6rem;padding:2px 8px}
-  .north .n-main{font-size:1.2rem}
+@media (max-width:760px){
+  .north{flex-direction:column;gap:4px;text-align:center}
+  .hd h1{font-size:1.2rem}
+  .dual,.root-grid{grid-template-columns:1fr}
+  .flow{flex-wrap:wrap}
+  .node{flex:1 1 42%;margin-bottom:6px}
+  .arr{display:none}
+  .tl-track{flex-direction:column;gap:6px}
+  .tl-seg::after{display:none}
+  .link{grid-template-columns:1fr}
+  .link .stem{display:none}
 }
 </style>
 </head>
 <body>
 
-<div class="header">
-  <h1>热点业务下半年 · 三件事</h1>
-  <div class="subtitle"><span class="root">留存是根</span> · <span class="trunk">阵地是干</span> · <span class="flower">竞猜是花</span></div>
-  <div class="one-liner">做对的事（根·干），搏一次爆发（花）</div>
+<div class="hd">
+  <h1>热点业务 · 下半年三件事</h1>
+  <div class="sub"><b class="c-root">根 · 留存</b>&nbsp;&nbsp;<b class="c-trunk">干 · 阵地</b>&nbsp;&nbsp;<b class="c-flower">花 · 竞猜</b></div>
 </div>
 
-<div class="wrap">
+<div class="north">
+  <div class="label">北极星</div>
+  <div class="val">DAU净增-LT30 <em>143.3万</em>/天</div>
+  <div class="formula">Q3 跑通链路&nbsp;&nbsp;→&nbsp;&nbsp;Q4 拿收益 + 搏出圈</div>
+</div>
 
-  <!-- ========== 花：竞猜 ========== -->
-  <div class="layer flower">
-    <div class="layer-title-row">
-      <span class="layer-num">③ X因素</span>
-      <h2>热点竞猜<span class="hl"> · 出圈的胜负手</span></h2>
-      <span class="x-badge">X FACTOR</span>
-      <span class="tagline">热点体系里唯一的"用户侧"产品——用户下场玩，不只是看</span>
-    </div>
-    <div class="body-grid">
-      <div class="col">
-        <h4>为什么能出圈</h4>
-        <div class="chain">
-          <div class="chain-item">用户押注 → 沉没成本 → <strong style="color:#fff">回访看结果</strong>（行为上最强的回访钩子）</div>
-          <div class="chain-item">竞猜是<strong style="color:#fff">玩法</strong>，玩法才能裂变：结果能晒、能拉朋友对赌</div>
-          <div class="chain-item">别的平台做热点是"看"，B站可以做<strong style="color:#fff">"玩"</strong>——竞猜之于热点，如弹幕之于视频</div>
-        </div>
-      </div>
-      <div class="col">
-        <h4>Q4 · 天然爆发窗口</h4>
-        <div class="chain">
-          <div class="chain-item">S16全球总决赛（10/15-11/14）—— 比赛本身就是竞猜场景</div>
-          <div class="chain-item">GTA6上线（11/19）—— 评分/销量竞猜</div>
-          <div class="chain-item">跨晚（12/31）+ NBA开赛 —— 节目/赛果竞猜</div>
-        </div>
-        <div class="metric-row" style="margin-top:10px">
-          <div class="metric"><div class="m-num">≥1000万</div><div class="m-label">H2累计参与UV</div></div>
-          <div class="metric"><div class="m-num">≥300万</div><div class="m-label">单日峰值UV</div></div>
-        </div>
-      </div>
-    </div>
-  </div>
+<div class="canvas">
 
-  <!-- 连接：花 ← 干 -->
-  <div class="connector">
-    <div class="connector-inner">
-      <div class="rel">阵地承接竞猜流量 · 竞猜出圈反哺阵地感知</div>
-      <div class="arrow-up">▲</div>
+  <!-- ═══════ 花 ═══════ -->
+  <div class="layer f-flower">
+    <div class="layer-head">
+      <div class="layer-ico">🎉</div>
+      <span class="layer-name">竞猜</span>
+      <span class="layer-role">X因素 · 出圈的胜负手</span>
+      <span class="layer-q">唯一的「用户侧」产品</span>
     </div>
-  </div>
-
-  <!-- ========== 干：阵地 ========== -->
-  <div class="layer trunk">
-    <div class="layer-title-row">
-      <span class="layer-num">② 全站感知</span>
-      <h2>热点阵地建设<span class="hl"> · 让用户感知到</span></h2>
-      <span class="tagline">把散装的热点能力整合成一个阵地——用户从"被动推荐来"变"主动来访"</span>
-    </div>
-    <div class="body-grid">
-      <div class="col">
-        <h4>阵地的组成</h4>
-        <div class="surfaces">
-          <span class="surface">热搜榜（改版）</span>
-          <span class="surface">热议页 + 评论区热议卡</span>
-          <span class="surface">搜索热点卡</span>
-          <span class="surface">天马热点样式</span>
-          <span class="surface">黄条/热点标</span>
+    <div class="dual">
+      <div>
+        <div class="col-t">机 理</div>
+        <div class="flow">
+          <div class="node"><div class="n-t">押注</div><div class="n-d">下场玩·不只看</div></div>
+          <div class="arr">▶</div>
+          <div class="node"><div class="n-t">回访钩子</div><div class="n-d">沉没成本<br>回来看结果</div></div>
+          <div class="arr">▶</div>
+          <div class="node"><div class="n-t">裂变</div><div class="n-d">结果能晒<br>能拉人对赌</div></div>
         </div>
-        <div class="mind" style="margin-top:12px">
-          心智：<span class="hl">你热爱的事正在发生，最懂的人就在B站</span><br>
-          解读（内容优势）+ 热议（社区优势）—— 抖音热榜告诉你什么最火，B站告诉你这件事怎么回事
-        </div>
+        <div style="margin-top:8px;font-size:0.64rem;color:#aaa;text-align:center;letter-spacing:0.5px">别家做热点是「看」，B站可以做「<span style="color:var(--gold);font-weight:600">玩</span>」——如弹幕之于视频</div>
       </div>
-      <div class="col">
-        <h4>用户路径</h4>
-        <div class="chain">
-          <div class="chain-item">发现 —— 热搜/黄条/天马样式：知道有事发生</div>
-          <div class="chain-item">解读 —— 热点卡聚合深度内容：搞懂怎么回事</div>
-          <div class="chain-item">热议 —— 评论区/弹幕：参与讨论（B站独有）</div>
-          <div class="chain-item">沉淀 —— 关注UP主/追更：热点结束不走</div>
+      <div>
+        <div class="col-t">Q4 天然窗口</div>
+        <div class="window">
+          <div class="win-item"><span class="d">10-11月</span>S16决赛周 — 比赛即竞猜</div>
+          <div class="win-item"><span class="d">11/19</span>GTA6 — 评分·销量竞猜</div>
+          <div class="win-item"><span class="d">12/31</span>跨晚 + NBA开赛</div>
+          <div class="win-item" style="border-style:solid;border-color:var(--gold)66;justify-content:center"><span style="color:var(--gold);font-weight:700;font-size:0.78rem">峰值≥300万UV</span><span style="color:#888;font-size:0.6rem">/ 累计≥1000万</span></div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- 连接：干 ← 根 -->
-  <div class="connector">
-    <div class="connector-inner">
-      <div class="rel">留存链路通，阵地才接得住流量 · 参与用户沉淀为留存</div>
-      <div class="arrow-up">▲</div>
+  <!-- 关系：花↔干 -->
+  <div class="link">
+    <div class="stem"></div>
+    <div class="grp">
+      <div class="a-up">▲</div>
+      <div class="lbl">阵地承接竞猜流量&nbsp;·&nbsp;竞猜出圈反哺阵地感知</div>
+      <div class="a-dn">▼</div>
+    </div>
+    <div class="stem up"></div>
+  </div>
+
+  <!-- ═══════ 干 ═══════ -->
+  <div class="layer f-trunk">
+    <div class="layer-head">
+      <div class="layer-ico">🏛</div>
+      <span class="layer-name">阵地</span>
+      <span class="layer-role">全站感知 · 主动来访</span>
+      <span class="layer-q">从「被动推荐来」→「主动来B站」</span>
+    </div>
+    <div class="flow">
+      <div class="node"><div class="n-t">发现</div><div class="n-d">热搜榜·黄条<br>天马样式</div></div>
+      <div class="arr">▶</div>
+      <div class="node"><div class="n-t">解读</div><div class="n-d">搜索热点卡<br>聚合深度内容</div></div>
+      <div class="arr">▶</div>
+      <div class="node"><div class="n-t">热议</div><div class="n-d">评论区热议卡<br>弹幕（独有）</div></div>
+      <div class="arr">▶</div>
+      <div class="node"><div class="n-t">沉淀</div><div class="n-d">关注UP主<br>持续追更</div></div>
+    </div>
+    <div class="path-note">心智：你热爱的事正在发生，最懂的人就在B站 —— 解读（内容优势）× 热议（社区优势）</div>
+  </div>
+
+  <!-- 关系：干↔根 -->
+  <div class="link">
+    <div class="stem"></div>
+    <div class="grp">
+      <div class="a-up">▲</div>
+      <div class="lbl">链路通才接得住流量&nbsp;·&nbsp;竞猜参与者沉淀为留存</div>
+      <div class="a-dn">▼</div>
+    </div>
+    <div class="stem up"></div>
+  </div>
+
+  <!-- ═══════ 根 ═══════ -->
+  <div class="layer f-root">
+    <div class="layer-head">
+      <div class="layer-ico">🌱</div>
+      <span class="layer-name">留存</span>
+      <span class="layer-role">价值证明 · 业务成立</span>
+      <span class="layer-q">H1证明拉得来 · H2证明留得住</span>
+    </div>
+    <div class="root-grid">
+      <div>
+        <div class="flow">
+          <div class="node"><div class="n-t">内容理解</div><div class="n-d">模型9月上线<br>（前导）</div></div>
+          <div class="arr">▶</div>
+          <div class="node"><div class="n-t">加热恢复</div><div class="n-d">高留存加权<br>修复Q2缺口</div></div>
+          <div class="arr">▶</div>
+          <div class="node"><div class="n-t">优质内容<br>被推出</div><div class="n-d">召回&lt;20%→80%</div></div>
+          <div class="arr">▶</div>
+          <div class="node"><div class="n-t">用户<br>主动回来</div><div class="n-d">搞懂·追看·关注</div></div>
+        </div>
+      </div>
+      <div>
+        <div class="flow" style="margin-bottom:8px">
+          <div class="node" style="flex:none;width:100%"><div class="n-t" style="color:var(--blue)">LT30&nbsp;&nbsp;0.82 → 1.23</div></div>
+        </div>
+        <div class="lt-bars">
+          <div class="lt-bar"><div class="v">+0.164</div><div class="t">运营·供给</div></div>
+          <div class="lt-bar"><div class="v">+0.082</div><div class="t">产品·工具</div></div>
+          <div class="lt-bar"><div class="v">+0.164</div><div class="t">算法·分发</div></div>
+        </div>
+      </div>
     </div>
   </div>
 
-  <!-- ========== 根：留存 ========== -->
-  <div class="layer root">
-    <div class="layer-title-row">
-      <span class="layer-num">① 价值证明</span>
-      <h2>留存建设<span class="hl"> · 证明业务成立</span></h2>
-      <span class="tagline">H1证明了热点能把人拉来，H2要证明能把人留住</span>
-    </div>
-    <div class="body-grid">
-      <div class="col">
-        <h4>关键链路（Q3必须跑通）</h4>
-        <div class="chain">
-          <div class="chain-item">内容理解模型（9月上线，前导）—— 算法识别什么是优质热点内容</div>
-          <div class="chain-item">加热恢复 + 高留存加权 —— 优质内容被推出去（Q2召回&lt;20%、加热-62%的修复）</div>
-          <div class="chain-item">用户搞懂/追看/关注 —— 有理由自己回来</div>
-        </div>
-      </div>
-      <div class="col">
-        <h4>目标拆解</h4>
-        <div class="metric-row">
-          <div class="metric"><div class="m-num">0.82→1.23</div><div class="m-label">LT30净增</div></div>
-          <div class="metric"><div class="m-num">+0.164</div><div class="m-label">运营（供给）</div></div>
-          <div class="metric"><div class="m-num">+0.082</div><div class="m-label">产品（工具）</div></div>
-          <div class="metric"><div class="m-num">+0.164</div><div class="m-label">算法（分发）</div></div>
-        </div>
-        <div class="chain" style="margin-top:10px">
-          <div class="chain-item">Q3跑通链路 → Q4拿收益</div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ========== 时间轴 ========== -->
-  <div class="timeline">
-    <h3>下半年节奏</h3>
+  <!-- ═══════ 时间轴 ═══════ -->
+  <div class="tl">
+    <div class="tl-t">节奏</div>
     <div class="tl-track">
-      <div class="tl-node"><div class="t-time">8月</div><div class="t-event">稿件标注完成<br>黑神话钟馗 820</div><span class="t-cat">留存前导 · 游戏S级</span></div>
-      <div class="tl-node"><div class="t-time">9月</div><div class="t-event">内容理解模型上线<br>热议页上线</div><span class="t-cat">关键路径 · 阵地起点</span></div>
-      <div class="tl-node"><div class="t-time">Q3收官</div><div class="t-event">留存链路跑通<br>阵地方案对齐拍板</div><span class="t-cat">根 · 干</span></div>
-      <div class="tl-node hot"><div class="t-time">10-11月</div><div class="t-event">S16决赛周<br>GTA6上线</div><span class="t-cat">竞猜爆发窗口 · 花</span></div>
-      <div class="tl-node"><div class="t-time">12月</div><div class="t-event">跨晚竞猜<br>LT30冲1.23</div><span class="t-cat">全年收官</span></div>
+      <div class="tl-seg s-root"><div class="tt">8月</div><div class="te">稿件标注<br>黑神话820</div><div class="tc">根·前导</div></div>
+      <div class="tl-seg s-root"><div class="tt">9月</div><div class="te">模型上线<br>热议页上线</div><div class="tc">根+干·关键路径</div></div>
+      <div class="tl-seg s-trunk"><div class="tt">Q3收官</div><div class="te">链路跑通<br>阵地拍板</div><div class="tc">干·对齐睿总</div></div>
+      <div class="tl-seg s-flower"><div class="tt">10-11月</div><div class="te">S16 · GTA6<br>竞猜爆发</div><div class="tc">花·胜负手</div></div>
+      <div class="tl-seg s-flower"><div class="tt">12月</div><div class="te">跨晚竞猜<br>冲 1.23</div><div class="tc">全年收官</div></div>
     </div>
   </div>
 
-  <!-- ========== 北极星 ========== -->
-  <div class="north">
-    <div class="n-label">北极星</div>
-    <div class="n-main">DAU净增-LT30 <span class="num">143.3万</span>/天</div>
-    <div class="n-sub">留存链路跑通拿收益（根）· 阵地上线建感知（干）· 大节点竞猜搏出圈（花）</div>
-  </div>
+  <div class="loop">根做对的事 · 干建承接 · 花搏爆发 —— <b>竞猜参与者回流为留存用户，出圈流量被阵地承接，反哺北极星</b></div>
 
 </div>
 </body>
