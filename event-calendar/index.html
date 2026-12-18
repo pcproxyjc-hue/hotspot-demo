@@ -1,0 +1,82 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>全品类大事件日历</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f6f9;color:#20283c;font:14px/1.55 -apple-system,"PingFang SC",sans-serif}button,input,select{font:inherit;color:inherit;background:white;border:1px solid #dfe3ec;border-radius:9px;padding:8px 13px;cursor:pointer}button:hover,select:hover{background:#eff1ff;color:#4338ca}button:focus-visible,input:focus,select:focus{outline:2px solid #6863ef}header,.bar,nav,.row{display:flex;align-items:center;gap:8px}header{padding:18px 3vw;background:white;border-bottom:1px solid #e6e8ef}h1,h2,h3,p{margin:0}h1{font-size:20px;letter-spacing:.5px}h2{font-size:22px;letter-spacing:-.5px}h3{font-size:16px;line-height:1.55}small,.muted{color:#69758b;font-size:12px}.grow{flex:1}.logo{display:grid;place-items:center;background:#5246df;color:white;width:36px;height:36px;border-radius:11px;margin-right:5px}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#19a57c;margin-right:6px}main{max-width:1800px;margin:auto;padding:24px 3vw}.bar{flex-wrap:wrap;margin-bottom:16px}nav{background:#e8eaf2;border-radius:11px;padding:4px;gap:2px}nav button{background:none;border:0;padding:7px 15px;color:#58637a}nav .on{background:white;box-shadow:0 1px 4px #27304b18;color:#4738d2;font-weight:600}input{width:220px;cursor:text}#filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px}#filters button{border-radius:30px;padding:5px 8px;font-size:12px}#filters .on,.primary{background:#292d48;color:white;border-color:#292d48}.panel,aside{background:white;border:1px solid #e2e6ef;border-radius:16px;overflow:hidden}.layout{display:grid;grid-template-columns:minmax(0,1fr) clamp(290px,25vw,400px);gap:18px;align-items:start}.row{padding:17px 20px;flex-wrap:wrap}.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));background:#e8ebf2;gap:1px;border-top:1px solid #e8ebf2}.dow{background:#fafbfe;color:#66728a;text-align:center;padding:9px;font-size:12px}.cell{min-height:108px;padding:6px;text-align:left;border:0;border-radius:0;display:flex;flex-direction:column;gap:3px;overflow:hidden}.outside{background:#fafbfd;color:#9da7bb}.selected{background:#f4f3ff;box-shadow:inset 0 0 0 2px #6254ea}.num{display:grid;place-items:center;width:25px;height:25px;font-weight:600;font-size:13px}.today{background:#5949e9;color:white;border-radius:50%}.event{display:block;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;width:100%;padding:3px 5px;border-radius:4px;background:color-mix(in srgb,var(--c) 10%,white);color:color-mix(in srgb,var(--c) 66%,#17213b);font-size:12px;border-left:3px solid var(--c)}aside{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto}aside .row{background:#282844;color:white;position:sticky;top:0}article{padding:19px 20px;border-top:1px solid #e8ebf2;overflow-wrap:anywhere}article p{color:#526078;margin:9px 0;font-size:13px;line-height:1.8}article a{color:#5144d7;text-decoration:none;margin-right:12px}article button{padding:3px 8px;font-size:12px;margin:6px 6px 0 0}.tag{display:inline-block;font-size:12px;margin:0 7px 8px 0;color:#59637b}.badge{background:#f1f3f9;border-radius:5px;padding:2px 6px}.empty{padding:38px 20px;text-align:center;color:#768096}.list article{display:grid;grid-template-columns:126px 1fr;gap:16px}.list article:hover{background:#fafaff}.list .date{font-weight:600;color:#5144d7}.list{max-height:72vh;overflow:auto}.more{font-size:11px;color:#6558cc;padding-left:4px}.link{border:none;color:#5546db;background:none}.date{font-variant-numeric:tabular-nums}footer{margin-top:16px;color:#727e91;font-size:12px}#q{min-width:120px}#focus.on{color:#5342dd;border-color:#968cff;background:#f2f0ff}
+@media(max-width:1060px){.layout{display:block}aside{position:static;max-height:none;margin-top:14px}.bar .grow{display:none}.bar{gap:6px}#q{flex:1}}
+@media(max-width:720px){header{padding:14px 12px}h1{font-size:16px}header small{font-size:10px}main{padding:14px 9px}.bar nav{width:100%;justify-content:space-between}.bar nav button{font-size:13px;padding:7px 9px;flex:1;white-space:nowrap}.bar input,.bar select,.bar>button{font-size:12px;padding:8px}#filters{flex-wrap:nowrap;overflow:auto;padding-bottom:5px;margin-bottom:6px}#filters button{white-space:nowrap}.row{padding:12px;gap:5px}.row button{padding:5px 9px}h2{font-size:18px}.cell{min-height:68px;display:block;align-content:start;padding:3px;vertical-align:top}.event{display:inline-block;font-size:0;width:7px;height:7px;margin:2px;padding:0;border:none;background:var(--c)}.more{display:block}.list article{display:block}.list .date{margin-bottom:6px}.list{max-height:none}.dow{padding:7px 0}.logo{width:29px;height:29px}.row small{font-size:11px}}
+</style>
+<header><span class="logo"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M8 15h3m3 0h2"/></svg></span><h1>全品类大事件日历</h1><span class="grow"></span><small id="stamp"></small></header>
+<main><div class="bar"><nav id="tabs"></nav><span class="grow"></span><input type="search" id="q" placeholder="搜索事件、人物、来源" aria-label="搜索全部月份"><select id="conf" aria-label="可信度"><option value="">全部可信度</option><option value="official">官方确认</option><option value="reported">媒体报道</option><option value="rumor">待确认</option></select><button id="focus" title="仅显示官方确认的事件">仅看官宣</button><button class="link" id="reset">重置</button></div><div id="filters"></div><div id="view"></div><footer>日期按北京时间显示 · 档期可能调整，请以官方最新公告为准 · 跨日活动在月历中逐日展示，列表中仅计一次。</footer></main>
+<script src="data.js"></script><script>
+  var CATS = {
+    game:    {label:"游戏", color:"#2f6bff"},
+    anime:   {label:"番剧 / 动画", color:"#e11d74"},
+    guochuang:{label:"国创", color:"#f43f5e"},
+    film:    {label:"电影 / 影视", color:"#8b5cf6"},
+    variety: {label:"综艺 / 娱乐", color:"#d946ef"},
+    music:   {label:"音乐 / 舞蹈", color:"#06b6d4"},
+    sports:  {label:"体育运动", color:"#84cc16"},
+    ai:      {label:"AI / 机器人", color:"#0ea5e9"},
+    tech:    {label:"科技数码", color:"#f97316"},
+    auto:    {label:"汽车", color:"#eab308"},
+    space:   {label:"航空航天", color:"#0e7490"},
+    festival:{label:"跨品类节点", color:"#b91c1c"},
+    life:    {label:"生活 / 消费", color:"#0d7a56"},
+    other:   {label:"其他", color:"#94a3b8"}
+  };
+  var CONF = {
+    official:{label:"官方确认", cls:"official"},
+    reported:{label:"媒体报道", cls:"reported"},
+    rumor:{label:"待确认", cls:"rumor"}
+  };
+  var WEEK = ["周日","周一","周二","周三","周四","周五","周六"];
+CATS.people={label:'人物动向',color:'#aa5c22'}
+const $=id=>document.getElementById(id),esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const day=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Shanghai'}).format(new Date()),dt=s=>new Date(s+'T00:00Z'),key=d=>d.toISOString().slice(0,10),add=(s,n)=>key(new Date(+dt(s)+86400000*n)),md=s=>s.slice(5).replace('-','/'),week=s=>WEEK[dt(s).getUTCDay()]
+let sel=day(),mode=0,stars=false,cats=new Set(),q=$('q'),conf=$('conf'),version=TECH_CAL_META.version
+const cat=e=>CATS[e.cat]||CATS.other,hot=e=>e.conf==='official',people=e=>e.who||[],active=(e,s)=>e.date.length===10&&e.date<=s&&(e.endDate||e.date)>=s
+const rank=(e,d)=>e.date===d?0:1
+function card(e,list=false){
+let date=e.date+(e.date.length===7?' 待定':(e.endDate?' 至 '+e.endDate:'')),c=cat(e)
+return '<article>'+(list?'<div class="date">'+esc(date)+'</div>':'')+'<div><div><span class="tag badge"><i class="dot" style="background:'+c.color+'"></i>'+c.label+'</span><span class="tag">'+esc(e.kind)+'</span><span class="tag" style="color:'+(e.conf==='official'?'#08765a':'#996118')+'">'+esc(CONF[e.conf]?.label||'待确认')+'</span>'+'</div><h3>'+esc(e.title)+'</h3><small>'+esc((!list&&e.endDate?date+' ':'')+(e.time||''))+'</small>'+people(e).map(n=>'<button data-person="'+esc(n)+'">'+esc(n)+' '+esc([TECH_CAL_PEOPLE[n]?.org,TECH_CAL_PEOPLE[n]?.role].filter(Boolean).join(' · '))+'</button>').join('')+'<div><small>'+esc(e.source)+'</small></div>'+(e.links||[]).filter(l=>/^https?:\/\//i.test(l.url)).map(l=>'<a rel="noopener noreferrer" target="_blank" href="'+esc(l.url)+'">'+esc(l.text||'来源')+' ↗</a>').join('')+'</div></article>'
+}
+function render(){
+const today=day(),month=sel.slice(0,7),first=month+'-01',term=q.value.trim().toLowerCase(),E=TECH_CAL_EVENTS.filter(e=>(!stars||hot(e))&&(!conf.value||conf.value===e.conf)&&(!cats.size||cats.has(e.cat)||cats.has('people')&&people(e).length)&&[e.title,e.source,e.kind,e.date,cat(e).label,...people(e)].join(' ').toLowerCase().includes(term)).sort((a,b)=>a.date.localeCompare(b.date))
+const M=E.filter(e=>e.date.slice(0,7)<=month&&(e.endDate||e.date).slice(0,7)>=month),up=E.filter(e=>e.date.length===10&&e.date<=add(today,6)&&(e.endDate||e.date)>=today),tbd=E.filter(e=>e.date.length===7),who=E.filter(e=>people(e).length||e.cat==='people')
+$('stamp').innerHTML='<i class="dot"></i>'+esc(TECH_CAL_META.updated)+' 更新'
+$('tabs').innerHTML=['月历','未来 7 天','全部事件','档期待定','人物日程'].map((t,i)=>'<button data-mode="'+i+'" class="'+(mode===i?'on':'')+'">'+t+'</button>').join('')
+$('filters').innerHTML=[['',{label:'全部品类'}],...Object.entries(CATS)].map(([k,c])=>'<button data-cat="'+k+'" class="'+((k?cats.has(k):!cats.size)?'on':'')+'">'+(k?'<i class="dot" style="background:'+c.color+'"></i>':'')+c.label+'</button>').join('')
+$('focus').className=stars?'on':''
+const empty='<div class="empty">暂无匹配事件<br><button class="link" data-action="clear">清除筛选</button></div>'
+if(mode){
+let arr=[M,up,E,tbd,who][mode],title=['',md(today)+' — '+md(add(today,6)),'全部月份','档期待定','人物日程'][mode]
+if(mode===2||mode===4)arr=[...arr.filter(e=>(e.endDate||e.date)>=today.slice(0,e.date.length)),...arr.filter(e=>(e.endDate||e.date)<today.slice(0,e.date.length)).reverse()]
+$('view').innerHTML='<div class="panel"><div class="row"><h2>'+title+'</h2><small>'+arr.length+' 项</small></div><div class="list">'+(arr.map(e=>card(e,true)).join('')||empty)+'</div></div>';return}
+let start=add(first,-((dt(first).getUTCDay()+6)%7)),grid=[1,2,3,4,5,6,0].map(i=>'<div class="dow">'+WEEK[i]+'</div>').join('')
+for(let i=0;i<42;i++){
+let d=add(start,i);if(i>=28&&i%7===0&&d.slice(0,7)>month)break
+let a=E.filter(e=>active(e,d)).sort((x,y)=>rank(x,d)-rank(y,d))
+grid+='<button data-date="'+d+'" aria-label="'+d+' '+a.length+'项" class="cell '+(d===sel?'selected ':'')+(d.startsWith(month)?'':'outside')+'"><span class="num '+(d===today?'today':'')+'">'+Number(d.slice(-2))+'</span>'+a.slice(0,3).map(e=>'<span class="event" style="--c:'+cat(e).color+'" title="'+esc(e.title)+'">'+esc(e.title)+'</span>').join('')+(a.length>3?'<span class="more">+'+(a.length-3)+' 项</span>':'')+'</button>'
+}
+let a=E.filter(e=>active(e,sel)).sort((x,y)=>rank(x,sel)-rank(y,sel)),next=E.find(e=>e.date.length===10&&e.date>sel)
+$('view').innerHTML='<div class="layout"><section class="panel"><div class="row"><h2>'+month.slice(0,4)+' 年 '+Number(month.slice(5))+' 月</h2><small>'+M.length+' 项</small><span class="grow"></span><button data-action="prev" aria-label="上月">‹</button><button data-action="today">今天</button><button data-action="next" aria-label="下月">›</button></div><div class="grid">'+grid+'</div><div class="row"><small>本月官宣 '+M.filter(hot).length+' 项</small><span class="grow"></span><button class="link" data-mode="3">档期待定 '+tbd.length+' 项 ↗</button></div></section><aside><div class="row"><h2>'+md(sel)+' '+week(sel)+'</h2>'+(sel===today?'今天':'')+'<span class="grow"></span>'+a.length+' 项</div>'+(a.map(e=>card(e)).join('')||'<div class="empty">当天暂无匹配事件<br>'+(next?'<button class="link" data-date="'+next.date+'">下一场 · '+md(next.date)+' →</button>':empty)+'</div>')+'</aside></div>'
+}
+function clearAll(){sel=day();mode=0;q.value=conf.value='';cats.clear();stars=false}
+document.onclick=e=>{
+let b=e.target.closest('button');if(!b)return
+let {action,person,date,cat,mode:m}=b.dataset
+if(m!==undefined)mode=+m
+if(cat!==undefined){if(!cat)cats.clear();else if(cats.has(cat))cats.delete(cat);else cats.add(cat)}
+if(person){q.value=person;mode=4}
+if(date)sel=date
+if(action==='today')sel=day()
+if(action==='prev'||action==='next'){let d=dt(sel.slice(0,7)+'-01');d.setUTCMonth(d.getUTCMonth()+(action==='prev'?-1:1));sel=key(d)}
+if(b.id==='focus')stars=!stars
+if(b.id==='reset'||action==='clear')clearAll()
+render();if(date&&innerWidth<=1060)document.querySelector('aside')?.scrollIntoView({behavior:'smooth',block:'nearest'})
+}
+q.oninput=()=>{mode=q.value.trim()?2:0;render()};conf.onchange=render
+let busy=false,last=Date.now()
+function refresh(){if(busy||Date.now()-last<30000||location.protocol==='file:')return
+busy=true;let s=document.createElement('script');s.src='data.js?t='+Date.now();s.onload=s.onerror=()=>{busy=false;last=Date.now();s.remove();if(version!==TECH_CAL_META.version){version=TECH_CAL_META.version;render()}};document.body.append(s)}
+setInterval(refresh,600000);window.addEventListener('focus',refresh);window.addEventListener('online',refresh);render()
+</script></html>
