@@ -32,7 +32,12 @@
 CATS.people={label:'人物动向',color:'#aa5c22'}
 const $=id=>document.getElementById(id),esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const day=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Shanghai'}).format(new Date()),dt=s=>new Date(s+'T00:00Z'),key=d=>d.toISOString().slice(0,10),add=(s,n)=>key(new Date(+dt(s)+86400000*n)),md=s=>s.slice(5).replace('-','/'),week=s=>WEEK[dt(s).getUTCDay()]
-let sel=day(),mode=0,stars=false,cats=new Set(),q=$('q'),conf=$('conf'),version=TECH_CAL_META.version
+let sel=day(),mode=0,stars=false,cats=new Set(),q=$('q'),conf=$('conf')
+function dataKey(){
+  const {updated,version,dataHash}=TECH_CAL_META
+  return JSON.stringify([updated,version,dataHash??[TECH_CAL_EVENTS,TECH_CAL_PEOPLE]])
+}
+let lastDataKey=dataKey()
 const cat=e=>CATS[e.cat]||CATS.other,hot=e=>e.conf==='official',people=e=>e.who||[],active=(e,s)=>e.date.length===10&&e.date<=s&&(e.endDate||e.date)>=s
 const rank=(e,d)=>e.date===d?0:1
 function card(e,list=false){
@@ -77,6 +82,6 @@ render();if(date&&innerWidth<=1060)document.querySelector('aside')?.scrollIntoVi
 q.oninput=()=>{mode=q.value.trim()?2:0;render()};conf.onchange=render
 let busy=false,last=Date.now()
 function refresh(){if(busy||Date.now()-last<30000||location.protocol==='file:')return
-busy=true;let s=document.createElement('script');s.src='data.js?t='+Date.now();s.onload=s.onerror=()=>{busy=false;last=Date.now();s.remove();if(version!==TECH_CAL_META.version){version=TECH_CAL_META.version;render()}};document.body.append(s)}
+busy=true;let s=document.createElement('script');s.src='data.js?t='+Date.now();s.onload=s.onerror=()=>{busy=false;last=Date.now();s.remove();const next=dataKey();if(lastDataKey!==next){render();lastDataKey=next}};document.body.append(s)}
 setInterval(refresh,600000);window.addEventListener('focus',refresh);window.addEventListener('online',refresh);render()
 </script></html>
